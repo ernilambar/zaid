@@ -3,18 +3,74 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
   pull_request:
     branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
-  test:
+  checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Check formatting
+        run: |
+          unformatted=$(gofmt -l $(git ls-files '*.go'))
+          if [ -n "$unformatted" ]; then
+            echo "gofmt required for:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./cmd/...
+
+      # node_modules/flatted ships a Go package; scope to our tree until cutover.
+      - name: Lint (Go)
+        uses: golangci/golangci-lint-action@v8
+        with:
+          version: v2.15.0
+          args: ./cmd/...
+
+      - name: Test (Go)
+        run: go test ./cmd/...
+
+      - name: Version injection smoke test
+        run: |
+          mkdir -p dist
+          go build -trimpath -ldflags "-X main.version=v9.9.9" -o dist/zaid ./cmd/zaid
+          test "$(./dist/zaid --version)" = "v9.9.9"
+
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
 
-      - run: bun install
-      - run: bun test
+      - name: Install dependencies (JS)
+        run: bun install
+
+      - name: Lint (JS)
+        run: bun run lint
+
+      - name: Test (JS)
+        run: bun test

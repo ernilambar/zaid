@@ -45,3 +45,5 @@ Thumbs.db
 
 # Compiled binary
 /zaid
+/dist/
+/.bin/
