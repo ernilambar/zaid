@@ -9,7 +9,6 @@ import (
 )
 
 // version is injected at build time via -ldflags "-X main.version=<version>".
-// It replaces src/lib/meta.mjs and easy-replace.json.
 var version = "dev"
 
 func main() {

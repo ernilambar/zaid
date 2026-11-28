@@ -2,15 +2,11 @@
 
 ## Overview
 
-zaid is an AI-powered CLI toolkit — a single Node.js binary that dispatches subcommands (ask, shell-cmd, summarize, regex, etc.) to an OpenAI-compatible endpoint via yargs.
+zaid is an AI-powered CLI toolkit — a single Go binary that dispatches subcommands (ask, shell-cmd, summarize, regex, etc.) to an OpenAI-compatible endpoint via cobra.
 
 ## Setup
 
-```bash
-bun install
-```
-
-Requires Node.js >=22 and [Bun](https://bun.sh). Configure an endpoint:
+Requires Go (version in `go.mod`). Configure an endpoint:
 
 ```bash
 export ZAID_BASE_URL="<endpoint-url>"
@@ -21,25 +17,36 @@ export ZAID_MODEL="<model-name>"   # optional if --model is passed per command
 ## Commands
 
 ```bash
-bun test           # run test suite (node:test)
-bun run lint       # lint (standard)
-bun run format     # auto-fix formatting (standard --fix)
-bun run compile    # build standalone ./zaid binary
-bun run src/index.mjs <command> ...   # run CLI from source
+make build                     # build ./zaid (version from git describe)
+make test                      # go test ./cmd/... ./internal/... (includes golden contract suite)
+make lint                      # go vet + gofmt check + golangci-lint
+make fmt                       # gofmt -w
+make tools                     # install pinned golangci-lint into .bin/
+make changelog                 # validate CHANGELOG.md via npx flatlog
+go run ./cmd/zaid <command> ...   # run CLI from source
 ```
+
+## Layout
+
+- `cmd/zaid` — entry point; `main.version` set via `-ldflags "-X main.version=…"`. `contract_test.go` replays `testdata/cases.json` against a built binary and a mock OpenAI server.
+- `internal/ai` — hand-rolled OpenAI-compatible client: config, URL join, headers, retries, non-stream `Complete`, SSE `Stream`, `GET /models`.
+- `internal/cli` — cobra root, common flags, input resolution, output (`PrintJSON`, `Fail`, `EchoInput`), spinner.
+- `internal/commands` — one file per command.
+- `internal/extract` — readability wrapper for `summarize`.
+- `testdata/` — `CONTRACT.md` (behavioral contract), `cases.json`, `fixtures/`, `golden/`.
 
 ## Conventions
 
-- One command per file in `src/commands/*.mjs` — each exports `command`, `describe`, `builder(yargs)`, `handler(argv)`.
-- Free-text commands use variadic positional (`ask [text..]`) and read `argv.text`, never `argv._`.
-- `zx/globals` provides `chalk`, `fs`, `$` per command file (declared as standard globals).
+- One command per file in `internal/commands/*.go`, registered in `All()` (`internal/commands/ai.go`).
 - Every command MUST support `--json` for single-line machine-readable output — this is a hard contract.
-- `src/lib/meta.mjs` holds `version`/`description` as plain JS constants kept in sync with `package.json` (Bun and standard's parser both reject JSON-import syntax).
+- `--json` payloads use structs, not maps, so key order is fixed. No HTML escaping.
+- Errors and usage go to stdout; stderr carries only the spinner and parse errors (see `testdata/CONTRACT.md`).
+- System prompts are part of the contract — change them only deliberately and regenerate goldens (`UPDATE_GOLDEN=1 go test ./cmd/zaid -run TestContract`).
 
 ## Quality gate
 
-Run both before declaring any task complete — these must exit 0:
+Run before declaring any task complete — must exit 0:
 
 ```bash
-bun run lint && bun test
+make lint && make test
 ```

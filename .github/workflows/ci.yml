@@ -45,38 +45,18 @@ jobs:
           fi
 
       - name: Vet
-        run: go vet ./cmd/... ./internal/...
+        run: go vet ./...
 
-      # node_modules/flatted ships a Go package; scope to our tree until cutover.
-      - name: Lint (Go)
+      - name: Lint
         uses: golangci/golangci-lint-action@v8
         with:
           version: v2.15.0
-          args: ./cmd/... ./internal/...
 
-      - name: Test (Go)
-        run: go test ./cmd/... ./internal/...
+      - name: Test
+        run: go test ./...
 
       - name: Version injection smoke test
         run: |
           mkdir -p dist
           go build -trimpath -ldflags "-X main.version=v9.9.9" -o dist/zaid ./cmd/zaid
           test "$(./dist/zaid --version)" = "v9.9.9"
-
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
-
-      - name: Install dependencies (JS)
-        run: bun install
-
-      - name: Lint (JS)
-        run: bun run lint
-
-      - name: Test (JS)
-        run: bun test
-
-      - name: Contract (Go binary)
-        run: ZAID_BIN="$PWD/dist/zaid" node --test test/contract.test.mjs
-
-      - name: Differential (JS vs Go)
-        run: ZAID_GO_BIN="$PWD/dist/zaid" node --test test/differential.mjs

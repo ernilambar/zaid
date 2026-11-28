@@ -1,11 +1,11 @@
 # zaid Behavioral Contract
 
-Frozen from v2.0.1 under the Bun runtime (the shipped artifact). Enforced by `test/contract.test.mjs`.
+Frozen from v2.0.1 under the Bun runtime (the JS implementation). Enforced against the Go binary by `cmd/zaid/contract_test.go`.
 
 | # | Area | Contract | Evidence |
 |---|---|---|---|
 | 1 | Runtime | Contract is Bun's behavior. Node gives different transport errors (`bad port` vs `ECONNREFUSED: Unable to connect…`) | `errors/refused-*` |
-| 2 | Streams | All command output **and all errors** (`fail()`, usage) go to **stdout**. stderr carries only the spinner and framework (yargs) parse errors | every golden `stderr: ""` |
+| 2 | Streams | All command output **and all errors** (`fail()`, usage) go to **stdout**. stderr carries only the spinner and framework parse errors | every golden `stderr: ""` |
 | 3 | Exit codes | Success `0`. Empty input → usage, **exit 0**. Config, network, and validation errors → exit 1. Framework parse errors → exit 1 | `*/empty-*`, `config/*` |
 | 4 | `--json` | One compact line + `\n`. No HTML escaping (`<b>`, `&` stay literal). Non-ASCII stays literal (no `\u` escapes). Key order is fixed per command | `*/json` |
 | 5 | `--json` error | `{"error":"<msg>"}`, exit 1. Empty input under `--json` → `{"error":"Usage: …"}` with **exit 0** | `ask/empty-json` |
@@ -40,10 +40,9 @@ Frozen from v2.0.1 under the Bun runtime (the shipped artifact). Enforced by `te
 
 | Task | Command |
 |---|---|
-| Run | `bun test` or `node --test` (the CLI is always spawned under Bun) |
-| Regenerate goldens | `UPDATE_GOLDEN=1 node --test test/contract.test.mjs` |
-| Check another binary | `ZAID_BIN=/path/to/zaid node --test test/contract.test.mjs` (`lenient` cases compare exit code only) |
-| Differential (JS vs Go) | `make diff` or `ZAID_GO_BIN=/path/to/zaid node --test test/differential.mjs`. Every command × {arg, piped stdin, empty} × {text, `--json`} × {success, 401, 500, refused}; compares stdout, stderr, exit code and requests. Allowlisted diffs: CONTRACT #1 (transport text), #31 (help/usage/completion/framework parse errors) |
+| Run | `make test` or `go test ./cmd/zaid` (builds the binary into a temp dir) |
+| Regenerate goldens | `UPDATE_GOLDEN=1 go test ./cmd/zaid -run TestContract` |
+| Check another binary | `ZAID_BIN=/path/to/zaid go test ./cmd/zaid` (`lenient` cases compare exit code only) |
 | Mock routing | `ZAID_BASE_URL={{BASE}}/<scenario>`. Scenarios: `ok`, `sse-edge`, `unauthorized`, `server-error`, `not-found`, `slow`. `{{REFUSED}}` = closed port |
-| Repo setups | `empty`, `unrelated`, `feature`, `origin-head`, `trunk-dirty`, defined in `setupRepo()` |
+| Repo setups | `empty`, `unrelated`, `feature`, `origin-head`, `trunk-dirty`, defined in `setupRepo()` (`cmd/zaid/contract_test.go`) |
 | Normalization | `{{BASE}}`, `{{REFUSED}}`, `{{FIXTURES}}`, `{{CWD}}`; session ids → `ses_<hex32 #n>` |

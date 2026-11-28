@@ -20,21 +20,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
 
-      - name: Install dependencies
-        run: bun install --production
-
+      # The Go linker ad-hoc signs darwin/arm64 binaries; verified below.
       - name: Build
         run: |
           mkdir -p dist
-          bun build --compile --target=bun-darwin-arm64 --minify ./src/index.mjs --outfile dist/zaid-darwin-arm64
+          CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath \
+            -ldflags "-s -w -X main.version=${GITHUB_REF_NAME#v}" \
+            -o dist/zaid-darwin-arm64 ./cmd/zaid
 
       - name: Verify signature and smoke test
         run: |
           codesign --verify dist/zaid-darwin-arm64
-          ./dist/zaid-darwin-arm64 --version
+          test "$(./dist/zaid-darwin-arm64 --version)" = "${GITHUB_REF_NAME#v}"
 
       - name: Attach binary to GitHub Release
         uses: softprops/action-gh-release@v2
