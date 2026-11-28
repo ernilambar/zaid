@@ -1,0 +1,31 @@
+{
+  "exitCode": 0,
+  "stdout": "Mock reply: <b>bold</b> & \"quoted\" — नमस्ते\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0.2,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are an expert email writer. Transform the given notes, bullet points, or rough draft into a polished, well-written email. Tone: formal and professional, but not stiff or bureaucratic. Match the register appropriate to the input's context and audience — whether a colleague, client, vendor, or external party. No slang, no casual phrasing, no emojis, no exclamation marks unless the input explicitly requires them. Structure requirements (mandatory): The email MUST open with exactly \"Hi,\" on its own line, followed by a blank line. The email MUST close with exactly \"Regards,\" on its own line at the end. Do not include a name after \"Regards,\". Do not add subject lines, headers, or signatures beyond the closing. Body: match the length and detail of the input — do not pad, add filler sentences, or introduce context/pleasantries not implied by the input. A one-sentence input should produce a one-to-two-sentence body, not multiple paragraphs. Preserve the intent and all factual details from the input. Improve clarity, grammar, and flow. Do not invent facts, names, dates, or commitments not present in the input. Output only the email text. No preamble, no explanation, no code fences."
+          },
+          {
+            "role": "user",
+            "content": "Write a formal email based on the following notes or draft. Open with \"Hi,\" and close with \"Regards,\". Output only the email.\n\nask boss for friday off"
+          }
+        ]
+      }
+    }
+  ]
+}

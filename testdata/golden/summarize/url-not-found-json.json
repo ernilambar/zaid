@@ -1,0 +1,13 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"error\":\"summarize: failed to fetch: 404 Not Found\"}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/not-found/article.html",
+      "headers": {},
+      "body": null
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"input\":\"Team sync notes.\\nThe release moves to Friday because QA found two blocking bugs in the export flow.\\nDesign wants feedback on the new onboarding screens by Wednesday.\",\"source\":\"{{FIXTURES}}/notes.txt\",\"output\":\"Mock reply: <b>bold</b> & \\\"quoted\\\" — नमस्ते\",\"model\":\"test-model\",\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":5,\"total_tokens\":8}}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0.3,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Summarize the following content. First line: a short title (3-6 words, no punctuation, no \"Summary:\" prefix). Blank line. Then up to 8 concise bullet points, one per distinct key point actually present in the source. Use fewer bullets for short or simple content — never pad, repeat, or split a single point just to fill a quota. Be specific — avoid vague or generic statements. No preamble, no other text."
+          },
+          {
+            "role": "user",
+            "content": "Team sync notes.\nThe release moves to Friday because QA found two blocking bugs in the export flow.\nDesign wants feedback on the new onboarding screens by Wednesday."
+          }
+        ]
+      }
+    }
+  ]
+}

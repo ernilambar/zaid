@@ -1,0 +1,31 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"input\":\"an email address\",\"output\":\"Mock reply: <b>bold</b> & \\\"quoted\\\" — नमस्ते\",\"model\":\"test-model\",\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":5,\"total_tokens\":8}}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0.2,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a regex expert. Convert the user description into a regex pattern. Respond with exactly two lines: the regex pattern on the first line, then a one-line note explaining what it matches. No markdown, no backticks, no extra sections."
+          },
+          {
+            "role": "user",
+            "content": "an email address"
+          }
+        ]
+      }
+    }
+  ]
+}

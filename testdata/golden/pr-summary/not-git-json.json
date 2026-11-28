@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"error\":\"pr-summary: not inside a git repository.\"}\n",
+  "stderr": "",
+  "requests": []
+}

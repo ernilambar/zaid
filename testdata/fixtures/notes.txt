@@ -1,0 +1,3 @@
+Team sync notes.
+The release moves to Friday because QA found two blocking bugs in the export flow.
+Design wants feedback on the new onboarding screens by Wednesday.

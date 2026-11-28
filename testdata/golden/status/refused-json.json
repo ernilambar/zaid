@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"baseUrl\":\"{{REFUSED}}\",\"configuredModel\":\"test-model\",\"connected\":false,\"error\":\"ECONNREFUSED: Unable to connect. Is the computer able to access the url?\"}\n",
+  "stderr": "",
+  "requests": []
+}

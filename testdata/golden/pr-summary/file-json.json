@@ -1,0 +1,31 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"input\":\"diff --git a/src/greet.js b/src/greet.js\\nindex 3b18e51..b1c2a4f 100644\\n--- a/src/greet.js\\n+++ b/src/greet.js\\n@@ -1,3 +1,5 @@\\n-function greet (name) {\\n-  return 'Hello ' + name\\n+function greet (name, punctuation = '!') {\\n+  if (!name) throw new Error('name is required')\\n+  return `Hello ${name}${punctuation}`\\n }\\n+\\n module.exports = greet\",\"source\":\"{{FIXTURES}}/sample.diff\",\"base\":null,\"compare\":null,\"output\":\"Mock reply: <b>bold</b> & \\\"quoted\\\" — नमस्ते\",\"model\":\"test-model\",\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":5,\"total_tokens\":8}}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0.4,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are an expert developer. Given a git diff, output a PR description in exactly this format:\n\n# <pull-request-title>\n\n## Summary\n\n- point one\n- point two\n\nRules: title under 60 chars. Each bullet under 14 words — action verb + what changed, nothing else. 4 bullets max. No sub-bullets, no explanations, no preamble, no trailing text."
+          },
+          {
+            "role": "user",
+            "content": "diff --git a/src/greet.js b/src/greet.js\nindex 3b18e51..b1c2a4f 100644\n--- a/src/greet.js\n+++ b/src/greet.js\n@@ -1,3 +1,5 @@\n-function greet (name) {\n-  return 'Hello ' + name\n+function greet (name, punctuation = '!') {\n+  if (!name) throw new Error('name is required')\n+  return `Hello ${name}${punctuation}`\n }\n+\n module.exports = greet"
+          }
+        ]
+      }
+    }
+  ]
+}

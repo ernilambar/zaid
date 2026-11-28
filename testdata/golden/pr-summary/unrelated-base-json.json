@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"error\":\"pr-summary: could not compute merge-base with 'base-branch' (no shared history?).\"}\n",
+  "stderr": "",
+  "requests": []
+}

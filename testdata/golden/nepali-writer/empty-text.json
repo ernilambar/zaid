@@ -1,0 +1,6 @@
+{
+  "exitCode": 0,
+  "stdout": "Usage: zaid nepali-writer \"<text>\" [--model <name>] [--temperature <n>] [--json]\n",
+  "stderr": "",
+  "requests": []
+}
