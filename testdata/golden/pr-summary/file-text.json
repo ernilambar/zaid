@@ -22,7 +22,7 @@
           },
           {
             "role": "user",
-            "content": "diff --git a/src/greet.js b/src/greet.js\nindex 3b18e51..b1c2a4f 100644\n--- a/src/greet.js\n+++ b/src/greet.js\n@@ -1,3 +1,5 @@\n-function greet (name) {\n-  return 'Hello ' + name\n+function greet (name, punctuation = '!') {\n+  if (!name) throw new Error('name is required')\n+  return `Hello ${name}${punctuation}`\n }\n+\n module.exports = greet"
+            "content": "diff --git a/greet.go b/greet.go\nindex 3b18e51..b1c2a4f 100644\n--- a/greet.go\n+++ b/greet.go\n@@ -1,5 +1,11 @@\n package greet\n \n-func Greet(name string) string {\n-\treturn \"Hello \" + name\n+import \"errors\"\n+\n+// Greet returns a greeting for name, ending with punctuation.\n+func Greet(name, punctuation string) (string, error) {\n+\tif name == \"\" {\n+\t\treturn \"\", errors.New(\"name is required\")\n+\t}\n+\treturn \"Hello \" + name + punctuation, nil\n }"
           }
         ]
       }
