@@ -43,6 +43,7 @@ Frozen from v2.0.1 under the Bun runtime (the shipped artifact). Enforced by `te
 | Run | `bun test` or `node --test` (the CLI is always spawned under Bun) |
 | Regenerate goldens | `UPDATE_GOLDEN=1 node --test test/contract.test.mjs` |
 | Check another binary | `ZAID_BIN=/path/to/zaid node --test test/contract.test.mjs` (`lenient` cases compare exit code only) |
+| Differential (JS vs Go) | `make diff` or `ZAID_GO_BIN=/path/to/zaid node --test test/differential.mjs`. Every command × {arg, piped stdin, empty} × {text, `--json`} × {success, 401, 500, refused}; compares stdout, stderr, exit code and requests. Allowlisted diffs: CONTRACT #1 (transport text), #31 (help/usage/completion/framework parse errors) |
 | Mock routing | `ZAID_BASE_URL={{BASE}}/<scenario>`. Scenarios: `ok`, `sse-edge`, `unauthorized`, `server-error`, `not-found`, `slow`. `{{REFUSED}}` = closed port |
 | Repo setups | `empty`, `unrelated`, `feature`, `origin-head`, `trunk-dirty`, defined in `setupRepo()` |
 | Normalization | `{{BASE}}`, `{{REFUSED}}`, `{{FIXTURES}}`, `{{CWD}}`; session ids → `ses_<hex32 #n>` |

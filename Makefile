@@ -13,7 +13,7 @@ GOLANGCI_LINT_VERSION ?= v2.15.0
 BIN_DIR               := .bin
 GOLANGCI_LINT         := $(shell command -v golangci-lint 2>/dev/null || echo $(BIN_DIR)/golangci-lint)
 
-.PHONY: all build install test contract fmt vet lint check tools clean
+.PHONY: all build install test contract diff fmt vet lint check tools clean
 
 all: check
 
@@ -29,6 +29,10 @@ test:
 # Golden contract suite (testdata/) run against the Go binary; needs bun and node.
 contract: build
 	ZAID_BIN=$(CURDIR)/$(BINARY) node --test test/contract.test.mjs
+
+# Differential suite: JS CLI vs Go binary, same mock server and inputs.
+diff: build
+	ZAID_GO_BIN=$(CURDIR)/$(BINARY) node --test test/differential.mjs
 
 fmt:
 	gofmt -w $(GO_FILES)

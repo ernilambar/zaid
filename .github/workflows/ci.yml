@@ -77,3 +77,6 @@ jobs:
 
       - name: Contract (Go binary)
         run: ZAID_BIN="$PWD/dist/zaid" node --test test/contract.test.mjs
+
+      - name: Differential (JS vs Go)
+        run: ZAID_GO_BIN="$PWD/dist/zaid" node --test test/differential.mjs
