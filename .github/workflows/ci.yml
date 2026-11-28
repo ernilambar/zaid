@@ -45,17 +45,17 @@ jobs:
           fi
 
       - name: Vet
-        run: go vet ./cmd/...
+        run: go vet ./cmd/... ./internal/...
 
       # node_modules/flatted ships a Go package; scope to our tree until cutover.
       - name: Lint (Go)
         uses: golangci/golangci-lint-action@v8
         with:
           version: v2.15.0
-          args: ./cmd/...
+          args: ./cmd/... ./internal/...
 
       - name: Test (Go)
-        run: go test ./cmd/...
+        run: go test ./cmd/... ./internal/...
 
       - name: Version injection smoke test
         run: |

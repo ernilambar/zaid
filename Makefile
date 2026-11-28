@@ -4,9 +4,9 @@ PKG     := ./cmd/zaid
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 LDFLAGS := -X main.version=$(VERSION)
 
-# Package patterns for vet, lint and test. Keep this relative so golangci-lint can
-# consume it too; node_modules/flatted ships a Go package, so it is never matched.
-GO_PKGS := ./cmd/...
+# Package patterns for vet, lint and test. Keep these relative so golangci-lint can
+# consume them too; node_modules/flatted ships a Go package, so it is never matched.
+GO_PKGS := ./cmd/... ./internal/...
 GO_FILES := $(shell git ls-files -co --exclude-standard '*.go')
 
 GOLANGCI_LINT_VERSION ?= v2.15.0
