@@ -211,7 +211,7 @@ Not an AI completion — it only checks endpoint connectivity, so it does not us
 |---|---|---|
 | `baseUrl` | string | `ZAID_BASE_URL`. |
 | `configuredModel` | string \| null | The `ZAID_MODEL` env value — **not verified against the endpoint**, just echoed. Distinct from other commands' `model`, which is a model actually queried. |
-| `connected` | boolean | Whether `client.models.list()` succeeded. |
+| `connected` | boolean | Whether `GET /models` succeeded. |
 | `modelCount` | number | Only present when `connected: true`. |
 | `models` | string[] | Only present with `--models` and `connected: true`. List of model IDs. |
 | `error` | string | Only present when `connected: false`. |
@@ -226,7 +226,7 @@ Any command that fails validation before hitting the network emits:
 
 and exits with status **1**. This is the universal error shape — always exactly `{ "error": string }`, no other keys, regardless of command.
 
-This contract covers errors raised *after* argv has parsed successfully (inside a command's handler). It does not cover argument-syntax errors — an unknown command, an unknown flag, or an invalid choice value (e.g. `--os bogus`) — which are yargs parse-time failures, not command-level errors. Those print yargs' usual plain-text usage dump and exit **1** regardless of `--json`. This matches how other `--json`/`--output json` CLIs (`gh`, `aws`) behave: a mistyped flag is a syntax error the parser catches before it knows what output format was requested, not something the command gets a chance to format.
+This contract covers errors raised *after* argv has parsed successfully (inside a command's handler). It does not cover argument-syntax errors — an unknown command, an unknown flag, or an invalid choice value (e.g. `--os bogus`) — which are parse-time failures, not command-level errors. Those print a plain-text error to stderr and exit **1** regardless of `--json`. This matches how other `--json`/`--output json` CLIs (`gh`, `aws`) behave: a mistyped flag is a syntax error the parser catches before it knows what output format was requested, not something the command gets a chance to format.
 
 ## Exit code 0 with an `error`-shaped payload
 

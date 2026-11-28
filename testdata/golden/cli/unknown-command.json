@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "unknown command \"bogus-command\" for \"zaid\"\n",
+  "requests": []
+}

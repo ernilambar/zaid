@@ -22,13 +22,12 @@ sudo mv zaid /usr/local/bin/
 zaid --version
 ```
 
-**From source** (requires Node.js 22+ and [Bun](https://bun.sh)):
+**From source** (requires [Go](https://go.dev), version in `go.mod`):
 
 ```bash
 git clone https://github.com/ernilambar/zaid.git
 cd zaid
-bun install
-bun run compile
+make build
 sudo mv zaid /usr/local/bin/
 ```
 
@@ -85,33 +84,35 @@ See [docs/DOCS.md](docs/DOCS.md) for detailed examples of every command.
 
 ## Development
 
-After cloning and `bun install`, run `bun link` to make the `zaid` command available on your PATH pointing at the source, instead of `bun run compile`.
-
 ```bash
-bun test           # run tests (node:test)
-bun run lint        # check code style (standard)
-bun run format      # auto-fix code style (standard --fix)
-bun run compile     # build a standalone binary (./zaid)
+make build          # build ./zaid
+make test           # run tests, including the golden contract suite (testdata/)
+make lint           # go vet, gofmt check, golangci-lint
+make fmt            # gofmt -w
+make tools          # install pinned golangci-lint into .bin/
+make changelog      # validate CHANGELOG.md (needs npx)
 ```
+
+Shell completion: `zaid completion <bash|zsh|fish|powershell> --help`.
 
 ### Manual Testing
 
 Before opening a PR, verify the key commands against the real CLI:
 
 ```bash
-bun src/index.mjs ask "What is the capital of Nepal?"
-bun src/index.mjs shell-cmd "list files ordered by file size"
-bun src/index.mjs function-info "wp_head()"
-bun src/index.mjs pr-summary
-bun src/index.mjs proofread "Their are many reasons why this is importent."
-bun src/index.mjs proofread "hey sorry i missed your email" --style formal
-bun src/index.mjs email-writer "tell client the deadline moved to friday"
-bun src/index.mjs regex "a date in YYYY-MM-DD format"
-bun src/index.mjs nepali-writer "Hello, how are you? Nice to meet you."
-bun src/index.mjs summarize https://example.com/article
-bun src/index.mjs explain-error "npm ERR! code ENOENT"
-bun src/index.mjs man "git log"
-bun src/index.mjs status
+go run ./cmd/zaid ask "What is the capital of Nepal?"
+go run ./cmd/zaid shell-cmd "list files ordered by file size"
+go run ./cmd/zaid function-info "wp_head()"
+go run ./cmd/zaid pr-summary
+go run ./cmd/zaid proofread "Their are many reasons why this is importent."
+go run ./cmd/zaid proofread "hey sorry i missed your email" --style formal
+go run ./cmd/zaid email-writer "tell client the deadline moved to friday"
+go run ./cmd/zaid regex "a date in YYYY-MM-DD format"
+go run ./cmd/zaid nepali-writer "Hello, how are you? Nice to meet you."
+go run ./cmd/zaid summarize https://example.com/article
+go run ./cmd/zaid explain-error "npm ERR! code ENOENT"
+go run ./cmd/zaid man "git log"
+go run ./cmd/zaid status
 ```
 
 ## Release

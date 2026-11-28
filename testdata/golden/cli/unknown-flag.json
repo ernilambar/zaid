@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "unknown flag: --bogus\n",
+  "requests": []
+}

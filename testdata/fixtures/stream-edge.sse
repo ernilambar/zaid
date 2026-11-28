@@ -1,0 +1,11 @@
+: keep-alive
+
+data:{"id":"c2","object":"chat.completion.chunk","created":0,"model":"server-model","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
+
+: ping
+data: {"id":"c2","object":"chat.completion.chunk","created":0,"model":"server-model","choices":[{"index":0,"delta":{"content":"Edge"},"finish_reason":null}]}
+
+data:{"id":"c2","object":"chat.completion.chunk","created":0,"model":"server-model","choices":[{"index":0,"delta":{"content":" case ✓"},"finish_reason":null}]}
+
+data: [DONE]
+

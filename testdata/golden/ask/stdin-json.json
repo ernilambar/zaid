@@ -1,0 +1,31 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"input\":\"piped question\",\"system\":null,\"output\":\"Mock reply: <b>bold</b> & \\\"quoted\\\" — नमस्ते\",\"model\":\"test-model\",\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":5,\"total_tokens\":8}}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0.3,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer directly and concisely. No preamble, no filler, no unnecessary hedging. Use short paragraphs or bullet points when it aids clarity. Stay on topic."
+          },
+          {
+            "role": "user",
+            "content": "piped question"
+          }
+        ]
+      }
+    }
+  ]
+}

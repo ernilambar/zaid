@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"error\":\"pr-summary: not a valid file: {{FIXTURES}}\"}\n",
+  "stderr": "",
+  "requests": []
+}

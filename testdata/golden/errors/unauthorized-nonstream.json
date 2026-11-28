@@ -1,0 +1,31 @@
+{
+  "exitCode": 1,
+  "stdout": "failed to reach the endpoint: 401 Invalid API key\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/unauthorized/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0.2,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a regex expert. Convert the user description into a regex pattern. Respond with exactly two lines: the regex pattern on the first line, then a one-line note explaining what it matches. No markdown, no backticks, no extra sections."
+          },
+          {
+            "role": "user",
+            "content": "hello"
+          }
+        ]
+      }
+    }
+  ]
+}

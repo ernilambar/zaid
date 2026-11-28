@@ -1,0 +1,16 @@
+{
+  "exitCode": 1,
+  "stdout": "Base URL: {{BASE}}/unauthorized\nModel: test-model\nzaid status: failed to reach {{BASE}}/unauthorized: 401 Invalid API key\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/unauthorized/models",
+      "headers": {
+        "authorization": "Bearer local",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": null
+    }
+  ]
+}

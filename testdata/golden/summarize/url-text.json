@@ -1,0 +1,37 @@
+{
+  "exitCode": 0,
+  "stdout": "Mock reply: <b>bold</b> & \"quoted\" — नमस्ते\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/ok/article.html",
+      "headers": {},
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": true,
+        "temperature": 0.3,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Summarize the following content. First line: a short title (3-6 words, no punctuation, no \"Summary:\" prefix). Blank line. Then up to 8 concise bullet points, one per distinct key point actually present in the source. Use fewer bullets for short or simple content — never pad, repeat, or split a single point just to fill a quota. Be specific — avoid vague or generic statements. No preamble, no other text."
+          },
+          {
+            "role": "user",
+            "content": "Command-line tools survive for decades because they do one job and compose with everything else. A program that reads standard input and writes standard output can be chained with any other program that follows the same convention, which means its usefulness grows with the ecosystem rather than with its own feature list.\nSmall tools are also easier to trust. When a binary has few dependencies, an engineer can audit what it does, predict how it fails, and reason about its performance without a profiler. Large frameworks hide behaviour behind layers of abstraction, and every layer is a place where surprising behaviour can creep in over time.\nDistribution matters too. A single static binary copies onto a server, a laptop, or a container image without an installer. Runtimes that require a package manager, a specific interpreter version, or network access at install time add friction that users notice immediately and remember for a long time.\nFinally, small tools age well. Their interfaces change rarely, so scripts written years ago still work. That stability is the real feature: people build habits and automation on top of tools they can rely on, and those habits are what keep a tool alive."
+          }
+        ]
+      }
+    }
+  ]
+}

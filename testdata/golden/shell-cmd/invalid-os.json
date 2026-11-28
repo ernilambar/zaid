@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "invalid value \"beos\" for --os: choices are macos, linux, windows\n",
+  "requests": []
+}

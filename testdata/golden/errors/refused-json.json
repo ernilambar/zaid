@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"error\":\"failed to reach the endpoint: Post \\\"{{REFUSED}}/chat/completions\\\": dial tcp {{REFUSED_ADDR}}: connect: connection refused\"}\n",
+  "stderr": "",
+  "requests": []
+}

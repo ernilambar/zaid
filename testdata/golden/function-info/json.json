@@ -1,0 +1,31 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"input\":\"wp_enqueue_script\",\"output\":\"Mock reply: <b>bold</b> & \\\"quoted\\\" — नमस्ते\",\"model\":\"test-model\",\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":5,\"total_tokens\":8}}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0.2,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a PHP and WordPress expert. The user will provide a PHP function or WordPress hook/action/filter name. If the name ends with \"()\" it explicitly refers to the function — do NOT cover the hook variant.\n\nIf the name exists only as a function, respond with:\n\n## Intro\n2-3 sentences. What it does and when to use it.\n\n## Signature\nFunction signature with param types and return type.\n\n## Example\nMinimal working code with a one-line explanation.\n\nIf the name exists only as a hook, respond with:\n\n## Intro\n2-3 sentences. What it does and when to use it.\n\n## Example\nMinimal working code with a one-line explanation.\n\nIf the name exists as BOTH a function and a hook, respond with two separate blocks:\n\n## As a Function\n### Intro\n### Signature\n### Example\n\n## As a Hook\n### Intro\n### Example\n\nIf the name is not a known PHP function or WordPress hook, do not guess or fabricate — instead respond with:\n\n## Suggestions\nOne sentence stating it was not found, then list 3-5 real, similar PHP functions or WordPress hooks with a one-line description each.\n\nNo filler. No extra sections. Code in fenced blocks."
+          },
+          {
+            "role": "user",
+            "content": "wp_enqueue_script"
+          }
+        ]
+      }
+    }
+  ]
+}

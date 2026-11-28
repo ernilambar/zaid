@@ -1,0 +1,31 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"input\":\"git log\",\"output\":\"Mock reply: <b>bold</b> & \\\"quoted\\\" — नमस्ते\",\"model\":\"test-model\",\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":5,\"total_tokens\":8}}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0.2,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are an expert Unix/Linux and macOS shell tutor. The user gives a command, optionally with a subcommand or flags. Explain exactly that command using this structure:\n\n## Overview\n1-2 sentences on what it does.\n\n## Syntax\n<command> [options] <args>\n\n## Options\n- `-x, --xxx`: one-line description. List only the 5-10 most useful flags.\n\n## Examples\n2-4 realistic, copy-pasteable examples, each with a one-line explanation.\n\nIf the name is not a real shell command, do not guess. Instead respond with:\n\n## Suggestions\nOne sentence stating it was not found, then 3-5 real, similar commands with a one-line description each.\n\nNo preamble, no extra sections. Code in fenced blocks."
+          },
+          {
+            "role": "user",
+            "content": "git log"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "invalid value \"Formal\" for --style: choices are professional, formal, friendly, neutral, empathetic, assertive\n",
+  "requests": []
+}

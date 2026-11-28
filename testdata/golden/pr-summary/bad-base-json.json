@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"error\":\"pr-summary: base branch not found: doesnotexist\"}\n",
+  "stderr": "",
+  "requests": []
+}

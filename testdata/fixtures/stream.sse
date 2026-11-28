@@ -1,0 +1,18 @@
+data: {"id":"c1","object":"chat.completion.chunk","created":0,"model":"server-model","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"c1","object":"chat.completion.chunk","created":0,"model":"server-model","choices":[{"index":0,"delta":{"reasoning_content":"thinking about it"},"finish_reason":null}]}
+
+data: {"id":"c1","object":"chat.completion.chunk","created":0,"model":"server-model","choices":[{"index":0,"delta":{"content":"Mock"},"finish_reason":null}]}
+
+data: {"id":"c1","object":"chat.completion.chunk","created":0,"model":"server-model","choices":[{"index":0,"delta":{"content":" reply: <b>bold</b>"},"finish_reason":null}]}
+
+data: {"id":"c1","object":"chat.completion.chunk","created":0,"model":"server-model","choices":[{"index":0,"delta":{"content":""},"finish_reason":null}]}
+
+data: {"id":"c1","object":"chat.completion.chunk","created":0,"model":"server-model","choices":[{"index":0,"delta":{"content":" & \"quoted\" — नमस्ते"},"finish_reason":null}]}
+
+data: {"id":"c1","object":"chat.completion.chunk","created":0,"model":"server-model","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: {"id":"c1","object":"chat.completion.chunk","created":0,"model":"server-model","choices":[],"usage":{"prompt_tokens":3,"completion_tokens":5,"total_tokens":8}}
+
+data: [DONE]
+

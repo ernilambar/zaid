@@ -1,0 +1,31 @@
+{
+  "exitCode": 0,
+  "stdout": "Comparing: main..HEAD\nMock reply: <b>bold</b> & \"quoted\" — नमस्ते\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": true,
+        "temperature": 0.4,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are an expert developer. Given a git diff, output a PR description in exactly this format:\n\n# <pull-request-title>\n\n## Summary\n\n- point one\n- point two\n\nRules: title under 60 chars. Each bullet under 14 words — action verb + what changed, nothing else. 4 bullets max. No sub-bullets, no explanations, no preamble, no trailing text."
+          },
+          {
+            "role": "user",
+            "content": "diff --git a/a.txt b/a.txt\nindex 4a58007..fbbee86 100644\n--- a/a.txt\n+++ b/a.txt\n@@ -1 +1,2 @@\n alpha\n+beta\ndiff --git a/b.txt b/b.txt\nnew file mode 100644\nindex 0000000..fa49b07\n--- /dev/null\n+++ b/b.txt\n@@ -0,0 +1 @@\n+new file"
+          }
+        ]
+      }
+    }
+  ]
+}
