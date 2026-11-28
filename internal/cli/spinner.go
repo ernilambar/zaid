@@ -11,7 +11,7 @@ const spinnerFrames = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
 
 const spinnerInterval = 100 * time.Millisecond
 
-// Spinner mirrors zx's spinner: frames on stderr every 100ms, then the line is
+// Spinner draws frames on stderr every 100ms, then the line is
 // blanked with Width-1 spaces and a carriage return.
 type Spinner struct {
 	io   *IO

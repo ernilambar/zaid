@@ -1,6 +1,5 @@
 // Package ai is the OpenAI-compatible endpoint client shared by every zaid
-// command. It mirrors the HTTP behavior of the JS CLI (openai-node): URL join,
-// headers, retries, SSE parsing and error messages.
+// command: URL join, headers, retries, SSE parsing and error messages.
 package ai
 
 import (

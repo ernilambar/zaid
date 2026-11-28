@@ -1,9 +1,9 @@
 [
-  { "name": "cli/version", "args": ["--version"], "lenient": "version string changes at cutover" },
-  { "name": "cli/help", "args": ["--help"], "lenient": "help text is framework-formatted" },
-  { "name": "cli/no-command", "args": [], "lenient": "framework error text" },
-  { "name": "cli/unknown-command", "args": ["bogus-command"], "lenient": "framework error text" },
-  { "name": "cli/unknown-flag", "args": ["ask", "hello", "--bogus"], "lenient": "framework error text" },
+  { "name": "cli/version", "args": ["--version"], "lenient": "version is injected at build time" },
+  { "name": "cli/help", "args": ["--help"] },
+  { "name": "cli/no-command", "args": [] },
+  { "name": "cli/unknown-command", "args": ["bogus-command"] },
+  { "name": "cli/unknown-flag", "args": ["ask", "hello", "--bogus"] },
 
   { "name": "config/no-base-url-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": null } },
   { "name": "config/no-base-url-text", "args": ["ask", "hello"], "env": { "ZAID_BASE_URL": null } },
@@ -25,8 +25,8 @@
   { "name": "errors/unauthorized-nonstream", "args": ["regex", "hello"], "env": { "ZAID_BASE_URL": "{{BASE}}/unauthorized" } },
   { "name": "errors/server-error-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/server-error" } },
   { "name": "errors/server-error-stream", "args": ["ask", "hello"], "env": { "ZAID_BASE_URL": "{{BASE}}/server-error" } },
-  { "name": "errors/refused-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": "{{REFUSED}}" }, "lenient": "transport error text is runtime-specific" },
-  { "name": "errors/refused-stream", "args": ["ask", "hello"], "env": { "ZAID_BASE_URL": "{{REFUSED}}" }, "lenient": "transport error text is runtime-specific" },
+  { "name": "errors/refused-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": "{{REFUSED}}" } },
+  { "name": "errors/refused-stream", "args": ["ask", "hello"], "env": { "ZAID_BASE_URL": "{{REFUSED}}" } },
 
   { "name": "stream/edge-sse", "args": ["ask", "hello"], "env": { "ZAID_BASE_URL": "{{BASE}}/sse-edge" } },
 
@@ -42,7 +42,7 @@
   { "name": "shell-cmd/text", "args": ["shell-cmd", "list files", "--os", "linux"] },
   { "name": "shell-cmd/macos-json", "args": ["shell-cmd", "list files", "--os", "macos", "--json"] },
   { "name": "shell-cmd/windows-json", "args": ["shell-cmd", "list files", "--os", "windows", "--json"] },
-  { "name": "shell-cmd/invalid-os", "args": ["shell-cmd", "list files", "--os", "beos"], "lenient": "framework error text" },
+  { "name": "shell-cmd/invalid-os", "args": ["shell-cmd", "list files", "--os", "beos"] },
   { "name": "shell-cmd/empty-text", "args": ["shell-cmd"] },
   { "name": "shell-cmd/empty-json", "args": ["shell-cmd", "--json"] },
 
@@ -55,7 +55,7 @@
   { "name": "proofread/text", "args": ["proofread", "their going home"] },
   { "name": "proofread/style-json", "args": ["proofread", "their going home", "--style", "formal", "--json"] },
   { "name": "proofread/style-text", "args": ["proofread", "their going home", "--style", "friendly"] },
-  { "name": "proofread/invalid-style", "args": ["proofread", "hello", "--style", "Formal"], "lenient": "framework error text" },
+  { "name": "proofread/invalid-style", "args": ["proofread", "hello", "--style", "Formal"] },
   { "name": "proofread/empty-text", "args": ["proofread"] },
   { "name": "proofread/empty-json", "args": ["proofread", "--json"] },
 
@@ -91,8 +91,8 @@
   { "name": "summarize/inline-json", "args": ["summarize", "Short", "inline", "text", "--json"] },
   { "name": "summarize/single-word-json", "args": ["summarize", "nonexistent-file.txt", "--json"] },
   { "name": "summarize/truncate-json", "args": ["summarize", "{{FIXTURES}}/long.txt", "--json"] },
-  { "name": "summarize/url-json", "args": ["summarize", "{{BASE}}/ok/article.html", "--json"], "lenient": "readability extraction whitespace differs by library" },
-  { "name": "summarize/url-text", "args": ["summarize", "{{BASE}}/ok/article.html"], "lenient": "readability extraction whitespace differs by library" },
+  { "name": "summarize/url-json", "args": ["summarize", "{{BASE}}/ok/article.html", "--json"] },
+  { "name": "summarize/url-text", "args": ["summarize", "{{BASE}}/ok/article.html"] },
   { "name": "summarize/url-not-found-json", "args": ["summarize", "{{BASE}}/not-found/article.html", "--json"] },
   { "name": "summarize/empty-json", "args": ["summarize", "--json"] },
   { "name": "summarize/empty-text", "args": ["summarize"] },
@@ -123,7 +123,7 @@
   { "name": "status/no-model-text", "args": ["status"], "env": { "ZAID_MODEL": null } },
   { "name": "status/unauthorized-json", "args": ["status", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/unauthorized" } },
   { "name": "status/unauthorized-text", "args": ["status"], "env": { "ZAID_BASE_URL": "{{BASE}}/unauthorized" } },
-  { "name": "status/refused-json", "args": ["status", "--json"], "env": { "ZAID_BASE_URL": "{{REFUSED}}" }, "lenient": "transport error text is runtime-specific" },
+  { "name": "status/refused-json", "args": ["status", "--json"], "env": { "ZAID_BASE_URL": "{{REFUSED}}" } },
   { "name": "status/no-base-url-json", "args": ["status", "--json"], "env": { "ZAID_BASE_URL": null } },
   { "name": "status/no-base-url-text", "args": ["status"], "env": { "ZAID_BASE_URL": null } }
 ]

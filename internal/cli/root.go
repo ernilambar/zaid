@@ -30,7 +30,7 @@ func NewRoot(s *IO, version string, cmds ...*cobra.Command) *cobra.Command {
 				return fmt.Errorf("unknown command %q for %q", args[0], cmd.CommandPath())
 			}
 			_, _ = fmt.Fprintln(s.Err, cmd.UsageString())
-			return errors.New(`Run "zaid --help" to see available commands.`) //nolint:staticcheck // yargs demandCommand text
+			return errors.New(`Run "zaid --help" to see available commands.`) //nolint:staticcheck // user-facing sentence
 		},
 	}
 
@@ -65,7 +65,7 @@ func Execute(ctx context.Context, s *IO, root *cobra.Command, args []string) int
 }
 
 // Main runs zaid against the real process. On SIGINT it clears any spinner and
-// exits 130, like Node's default handler.
+// exits 130.
 func Main(s *IO, root *cobra.Command) int {
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, os.Interrupt)

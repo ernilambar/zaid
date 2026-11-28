@@ -143,8 +143,8 @@ func (m *mockServer) handle(w http.ResponseWriter, r *http.Request) {
 	body := json.RawMessage("null")
 	if len(raw) > 0 {
 		if json.Valid(raw) {
-			// encoding/json escapes <, > and & on the wire; unescape so regenerated
-			// goldens keep the literal characters the JS harness recorded.
+			// encoding/json escapes <, > and & on the wire; unescape so goldens
+			// keep the literal characters.
 			body = json.RawMessage(htmlUnescaper.Replace(string(raw)))
 		} else {
 			body, _ = json.Marshal(string(raw))
@@ -321,7 +321,8 @@ func runCase(t *testing.T, bin string, spec contractCase, id string, srv *mockSe
 
 	base := srv.URL + "/c/" + id
 	sub := strings.NewReplacer("{{BASE}}", base, "{{REFUSED}}", refused, "{{FIXTURES}}", fixtures).Replace
-	norm := strings.NewReplacer(base, "{{BASE}}", refused, "{{REFUSED}}", fixtures, "{{FIXTURES}}", cwd, "{{CWD}}").Replace
+	norm := strings.NewReplacer(base, "{{BASE}}", refused, "{{REFUSED}}", strings.TrimPrefix(refused, "http://"), "{{REFUSED_ADDR}}",
+		fixtures, "{{FIXTURES}}", cwd, "{{CWD}}").Replace
 
 	// CI=1 disables the spinner so stderr is deterministic; spinner behaviour
 	// has its own tests below.

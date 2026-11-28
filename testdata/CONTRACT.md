@@ -1,11 +1,11 @@
 # zaid Behavioral Contract
 
-Frozen from v2.0.1 under the Bun runtime (the JS implementation). Enforced against the Go binary by `cmd/zaid/contract_test.go`.
+Enforced by `cmd/zaid/contract_test.go` against a built binary.
 
 | # | Area | Contract | Evidence |
 |---|---|---|---|
-| 1 | Runtime | Contract is Bun's behavior. Node gives different transport errors (`bad port` vs `ECONNREFUSED: Unable to connect…`) | `errors/refused-*` |
-| 2 | Streams | All command output **and all errors** (`fail()`, usage) go to **stdout**. stderr carries only the spinner and framework parse errors | every golden `stderr: ""` |
+| 1 | Transport errors | Connection failures surface the underlying net error, e.g. `dial tcp <addr>: connect: connection refused` | `errors/refused-*` |
+| 2 | Streams | All command output **and all errors** (command failures, usage) go to **stdout**. stderr carries only the spinner and parse errors (unknown command or flag, invalid choice) | every golden `stderr: ""` |
 | 3 | Exit codes | Success `0`. Empty input → usage, **exit 0**. Config, network, and validation errors → exit 1. Framework parse errors → exit 1 | `*/empty-*`, `config/*` |
 | 4 | `--json` | One compact line + `\n`. No HTML escaping (`<b>`, `&` stay literal). Non-ASCII stays literal (no `\u` escapes). Key order is fixed per command | `*/json` |
 | 5 | `--json` error | `{"error":"<msg>"}`, exit 1. Empty input under `--json` → `{"error":"Usage: …"}` with **exit 0** | `ask/empty-json` |
@@ -21,10 +21,10 @@ Frozen from v2.0.1 under the Bun runtime (the JS implementation). Enforced again
 | 15 | HTTP error text | `failed to reach the endpoint: <status> <error.message>` | `errors/unauthorized-*` |
 | 16 | Stream vs non-stream | **Stream** in text mode: `ask`, `man`, `function-info`, `summarize`, `pr-summary`. **Non-stream** always: `shell-cmd`, `regex`, `proofread`, `email-writer`, `nepali-writer`, `explain-error`. `--json` always uses non-stream | request `body.stream` |
 | 17 | Streaming output | Skip chunks until the first non-empty `delta.content` (role-only, empty, and `reasoning_content` deltas are dropped). Write deltas raw, untrimmed, then one `\n`. Ignore `:` comments, accept CRLF and `data:` without a space, stop at `[DONE]`, tolerate `choices: []` | `ask/text`, `stream/edge-sse` |
-| 18 | Non-stream output | `content` is trimmed. Text mode prints it via `console.log` (shell-cmd in cyan when TTY) | `regex/text` |
+| 18 | Non-stream output | `content` is trimmed. Text mode prints it plus `\n` (shell-cmd in cyan when TTY) | `regex/text` |
 | 19 | Echo | Input echoed as bold cyan `\n<text>\n` **only when stdout is a TTY** and never with `--json`. Order: before the reply for `ask`, `man`, `function-info`; **after** the reply for `proofread`, `email-writer`. None for `regex`, `shell-cmd`, `nepali-writer`, `explain-error` | TTY tests |
 | 20 | Spinner | Writes to **stderr**, **not TTY-gated**. Disabled when the `CI` env var is set or with `--json`. Clears the line with `\r` when done | spinner tests |
-| 21 | Color | chalk auto-detect on stdout: off when piped, off under `CI` unless a known CI vendor is detected, on for TTY + color `TERM` | TTY tests |
+| 21 | Color | Auto-detected on stdout: off when piped or `TERM=dumb`, off under `CI` unless a known CI vendor is detected, on for TTY + color `TERM` | TTY tests |
 | 22 | shell-cmd | `--os` ∈ `macos\|linux\|windows` (case-sensitive), default from platform (`darwin→macos`, `win32→windows`, else `linux`). Labels `macOS`/`Linux`/`Windows` in the prompt | `shell-cmd/*` |
 | 23 | proofread | `--style` ∈ `professional\|formal\|friendly\|neutral\|empathetic\|assertive`, case-sensitive. JSON `style` is `null` when unset | `proofread/*` |
 | 24 | summarize | One arg matching `^https?://` (case-insensitive) → fetch + Readability `textContent`. One arg that is an existing **file** → read it. Otherwise all args joined = inline text (`source:"text"`). Trim, cap at **8000 UTF-16 units**. Empty → `summarize: no readable text found.` exit 1 (**not** the usage exit 0). Fetch non-2xx → `summarize: failed to fetch: <status> <statusText>` | `summarize/*` |
@@ -33,8 +33,8 @@ Frozen from v2.0.1 under the Bun runtime (the JS implementation). Enforced again
 | 27 | pr-summary: base | Auto-detect order: `origin/HEAD` target → `origin/main` → `origin/master` → `main` → `master`. Diff = `git diff <merge-base>` (working tree vs merge-base). No base found → `git diff`, label `working-tree (<reason> — pass --base to diff against a branch)` | `auto-base-*`, `origin-head-json`, `working-tree-fallback-*` |
 | 28 | pr-summary: output | Text mode prints `Comparing: <label>` (dim) first. Empty diff → `pr-summary: no diff found.` Cap at **12000 UTF-16 units**. JSON adds `source` (`git`\|path), `base`, `compare` | `pr-summary/*` |
 | 29 | Temperatures | 0.2: shell-cmd, regex, man, proofread, nepali-writer, function-info, explain-error. 0.3: ask, summarize, email-writer. 0.4: pr-summary | request `body.temperature` |
-| 30 | Prompts | System prompts are part of the contract. Copy them verbatim | request `body.messages` |
-| 31 | Lenient | Help, version, completion and framework parse-error text may change. Exit codes may not. Readability whitespace and transport error text may differ | `lenient` in `cases.json` |
+| 30 | Prompts | System prompts are part of the contract. Change them only deliberately and regenerate goldens | request `body.messages` |
+| 31 | Lenient | Version is injected at build time, so only its exit code is compared | `lenient` in `cases.json` |
 
 ## Harness
 
@@ -45,4 +45,4 @@ Frozen from v2.0.1 under the Bun runtime (the JS implementation). Enforced again
 | Check another binary | `ZAID_BIN=/path/to/zaid go test ./cmd/zaid` (`lenient` cases compare exit code only) |
 | Mock routing | `ZAID_BASE_URL={{BASE}}/<scenario>`. Scenarios: `ok`, `sse-edge`, `unauthorized`, `server-error`, `not-found`, `slow`. `{{REFUSED}}` = closed port |
 | Repo setups | `empty`, `unrelated`, `feature`, `origin-head`, `trunk-dirty`, defined in `setupRepo()` (`cmd/zaid/contract_test.go`) |
-| Normalization | `{{BASE}}`, `{{REFUSED}}`, `{{FIXTURES}}`, `{{CWD}}`; session ids → `ses_<hex32 #n>` |
+| Normalization | `{{BASE}}`, `{{REFUSED}}`, `{{REFUSED_ADDR}}`, `{{FIXTURES}}`, `{{CWD}}`; session ids → `ses_<hex32 #n>` |

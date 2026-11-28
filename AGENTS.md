@@ -18,7 +18,7 @@ export ZAID_MODEL="<model-name>"   # optional if --model is passed per command
 
 ```bash
 make build                     # build ./zaid (version from git describe)
-make test                      # go test ./cmd/... ./internal/... (includes golden contract suite)
+make test                      # go test ./... (includes golden contract suite)
 make lint                      # go vet + gofmt check + golangci-lint
 make fmt                       # gofmt -w
 make tools                     # install pinned golangci-lint into .bin/

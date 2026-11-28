@@ -37,8 +37,7 @@ type Client struct {
 }
 
 // NewClient builds a client from cfg. The session id is created once per
-// client (i.e. once per process) and reused across retries, matching the JS
-// CLI's defaultHeaders().
+// client (i.e. once per process) and reused across retries.
 func NewClient(cfg Config) *Client {
 	apiKey := cfg.APIKey
 	if apiKey == "" {
@@ -66,14 +65,13 @@ func NewSessionID() string {
 	return "ses_" + hex.EncodeToString(buf[:])
 }
 
-// endpoint joins the base URL and a path the way openai-node does: all
-// trailing slashes are trimmed and no version prefix is injected.
+// endpoint joins the base URL and a path: all trailing slashes are trimmed and
+// no version prefix is injected.
 func endpoint(baseURL, path string) string {
 	return strings.TrimRight(baseURL, "/") + path
 }
 
-// do sends the request, retrying transient failures like the JS SDK: two
-// retries on 408/409/429/5xx and connection errors, never on other 4xx.
+// do sends the request, retrying transient failures: two retries on 408/409/429/5xx and connection errors, never on other 4xx.
 func (c *Client) do(ctx context.Context, method, path string, payload any) (*http.Response, error) {
 	var body []byte
 	if payload != nil {

@@ -40,7 +40,7 @@ func refExists(ref string) bool {
 // main and master. It returns "" when none resolves.
 func autoDetectBase() string {
 	if out, ok := git("symbolic-ref", "refs/remotes/origin/HEAD"); ok {
-		ref := strings.Replace(cli.TrimJS(out), "refs/remotes/", "", 1)
+		ref := strings.Replace(cli.Trim(out), "refs/remotes/", "", 1)
 		if refExists(ref) {
 			return ref
 		}
@@ -96,7 +96,7 @@ func PRSummary(s *cli.IO) *cobra.Command {
 			}
 		}
 
-		diff = cli.TrimJS(diff)
+		diff = cli.Trim(diff)
 		if diff == "" {
 			return s.Fail(c.JSON, "pr-summary: no diff found.")
 		}
@@ -140,7 +140,7 @@ func gitDiff(s *cli.IO, jsonOut bool, base string) (string, *string, *string, er
 	reason := "no base branch detected"
 	if base != "" {
 		if mergeBase, ok := git("merge-base", "HEAD", base); ok {
-			diff, ok := git("diff", cli.TrimJS(mergeBase))
+			diff, ok := git("diff", cli.Trim(mergeBase))
 			if !ok {
 				return "", nil, nil, s.Fail(jsonOut, "pr-summary: git diff failed.")
 			}

@@ -72,7 +72,7 @@ func Summarize(s *cli.IO) *cobra.Command {
 			text = strings.Join(args, " ")
 		}
 
-		text = truncateUTF16(cli.TrimJS(text), summarizeLimit)
+		text = truncateUTF16(cli.Trim(text), summarizeLimit)
 		if text == "" {
 			return s.Fail(c.JSON, "summarize: no readable text found.")
 		}

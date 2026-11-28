@@ -22,9 +22,9 @@ Thumbs.db
 
 # Ignored extensions
 *.bak
-*.bun-build
 *.cache
 *.diff
+!/testdata/fixtures/*.diff
 *.err
 *.log
 *.log.*
@@ -40,7 +40,6 @@ Thumbs.db
 # Project folders
 /build/
 /deploy/
-/node_modules/
 /vendor/
 
 # Compiled binary

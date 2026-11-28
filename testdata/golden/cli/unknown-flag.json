@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "\n",
-  "stderr": "Usage:\nzaid ask \"<question>\" [--system \"<prompt>\"] [--model <name>] [--temperature <n>] [--json]\n\nPositionals:\n  text  Question to ask                                                        [array] [default: []]\n\nOptions:\n  -h, --help         Show help                                                             [boolean]\n  -v, --version      Show version number                                                   [boolean]\n      --model        Model name to use for this request                                     [string]\n      --temperature  Sampling temperature (0-2)                                             [number]\n      --json         Print a single-line JSON object instead of formatted output\n                                                                          [boolean] [default: false]\n      --system       Override the default system prompt                                     [string]\n\nExamples:\n  zaid ask \"What is the difference between TCP and UDP?\"\n  zaid ask \"Rewrite this sentence formally: hey can u send the file\" --system \"You are a concise\n  editor.\"\nUnknown argument: bogus\n",
+  "stdout": "",
+  "stderr": "unknown flag: --bogus\n",
   "requests": []
 }

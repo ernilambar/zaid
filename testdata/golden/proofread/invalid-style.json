@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "\n",
-  "stderr": "Usage:\nzaid proofread \"<text>\" [--style <style>] [--model <name>] [--temperature <n>] [--json]\n\nPositionals:\n  text  Text to proofread                                                      [array] [default: []]\n\nOptions:\n  -h, --help         Show help                                                             [boolean]\n  -v, --version      Show version number                                                   [boolean]\n      --model        Model name to use for this request                                     [string]\n      --temperature  Sampling temperature (0-2)                                             [number]\n      --json         Print a single-line JSON object instead of formatted output\n                                                                          [boolean] [default: false]\n      --style        Rewrite in a specific tone while proofreading\n      [string] [choices: \"professional\", \"formal\", \"friendly\", \"neutral\", \"empathetic\", \"assertive\"]\n\nExamples:\n  zaid proofread \"Their are many reasons why this is importent.\"\n  zaid proofread \"hey sorry i missed your email\" --style formal\n  cat draft.md | zaid proofread\nInvalid values:\n  Argument: style, Given: \"Formal\", Choices: \"professional\", \"formal\", \"friendly\", \"neutral\", \"empathetic\", \"assertive\"\n",
+  "stdout": "",
+  "stderr": "invalid value \"Formal\" for --style: choices are professional, formal, friendly, neutral, empathetic, assertive\n",
   "requests": []
 }

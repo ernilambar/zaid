@@ -53,7 +53,7 @@ func TestEchoInput(t *testing.T) {
 
 	s.OutTTY, s.Color = true, true
 	s.EchoInput("hi")
-	// chalk closes and reopens styles around every line break.
+	// Styles are closed and reopened around every line break.
 	want := "\x1b[1m\x1b[36m\x1b[39m\x1b[22m\n\x1b[1m\x1b[36mhi\x1b[39m\x1b[22m\n\x1b[1m\x1b[36m\x1b[39m\x1b[22m\n"
 	if out.String() != want {
 		t.Errorf("got  %q\nwant %q", out.String(), want)

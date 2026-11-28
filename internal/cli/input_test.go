@@ -63,15 +63,15 @@ func TestGetInputStdinError(t *testing.T) {
 	}
 }
 
-func TestTrimJS(t *testing.T) {
+func TestTrim(t *testing.T) {
 	cases := map[string]string{
 		" \t\n\v\f\r x \u00a0\u2028\u2029\u3000": "x",
 		"\ufeffx\ufeff":                          "x",
 		"\u0085x\u0085":                          "\u0085x\u0085",
 	}
 	for in, want := range cases {
-		if got := TrimJS(in); got != want {
-			t.Errorf("TrimJS(%q) = %q, want %q", in, got, want)
+		if got := Trim(in); got != want {
+			t.Errorf("Trim(%q) = %q, want %q", in, got, want)
 		}
 	}
 }

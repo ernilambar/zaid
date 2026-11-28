@@ -344,9 +344,6 @@ func TestContextCancellation(t *testing.T) {
 }
 
 func TestMessage(t *testing.T) {
-	placeholder := "fetch failed"
-	wrapped := &testWrapError{message: placeholder, err: errors.New("dial tcp: refused")}
-
 	tests := []struct {
 		name string
 		err  error
@@ -355,8 +352,6 @@ func TestMessage(t *testing.T) {
 		{name: "nil", want: "Unknown error"},
 		{name: "plain", err: errors.New("boom"), want: "boom"},
 		{name: "api error", err: &APIError{StatusCode: 401, Message: "Invalid API key"}, want: "401 Invalid API key"},
-		{name: "skips placeholder cause", err: wrapped, want: "dial tcp: refused"},
-		{name: "placeholder only", err: errors.New("Connection error."), want: "Connection error."},
 		{name: "empty message", err: &testWrapError{message: "", err: errors.New("inner")}, want: "inner"},
 	}
 

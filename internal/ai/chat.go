@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-// chatMessage is one chat message. Field order matches the JS payload.
+// chatMessage is one chat message. Field order is part of the request contract.
 type chatMessage struct {
 	Role    string `json:"role"`
 	Content string `json:"content"`

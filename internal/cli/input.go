@@ -17,7 +17,7 @@ func (s *IO) GetInput(args []string, jsonOut bool, usage string) (string, error)
 		if err != nil {
 			return "", s.Fail(jsonOut, err.Error())
 		}
-		text = TrimJS(string(data))
+		text = Trim(string(data))
 	}
 
 	if text == "" {
@@ -32,9 +32,9 @@ func (s *IO) GetInput(args []string, jsonOut bool, usage string) (string, error)
 	return text, nil
 }
 
-// TrimJS trims like String.prototype.trim: Unicode White_Space plus U+FEFF,
-// but not U+0085, which Go's unicode.IsSpace includes and JS does not.
-func TrimJS(s string) string {
+// Trim strips Unicode White_Space and U+FEFF from both ends, but not U+0085,
+// which unicode.IsSpace includes.
+func Trim(s string) string {
 	return strings.TrimFunc(s, func(r rune) bool {
 		return r == '\ufeff' || (unicode.IsSpace(r) && r != '\u0085')
 	})

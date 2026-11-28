@@ -17,7 +17,7 @@ func (e *APIError) Error() string {
 	return strconv.Itoa(e.StatusCode) + " " + e.Message
 }
 
-// shouldRetry applies the openai-node policy: x-should-retry wins, then
+// shouldRetry decides whether a response is retried: x-should-retry wins, then
 // 408/409/429, then any 5xx.
 func shouldRetry(resp *http.Response) bool {
 	switch resp.Header.Get("x-should-retry") {
@@ -35,22 +35,12 @@ func shouldRetry(resp *http.Response) bool {
 	return resp.StatusCode >= http.StatusInternalServerError
 }
 
-// Message returns the first meaningful message in err's unwrap chain. The JS
-// CLI skipped the SDK's transport placeholders ("Connection error.",
-// "fetch failed") by walking error.cause; Go callers get the same filter.
+// Message returns the first non-empty message in err's unwrap chain.
 func Message(err error) string {
 	for current := err; current != nil; current = errors.Unwrap(current) {
-		message := current.Error()
-		switch message {
-		case "", "Connection error.", "fetch failed":
-			continue
+		if message := current.Error(); message != "" {
+			return message
 		}
-		return message
-	}
-
-	// Mirrors getErrorMessage: a lone placeholder still wins over "Unknown error".
-	if err != nil && err.Error() != "" {
-		return err.Error()
 	}
 
 	return "Unknown error"

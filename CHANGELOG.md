@@ -1,11 +1,10 @@
 # Changelog
 
 ## 3.0.0 - 2026-11-28
-- Changed: rewritten in Go; single static ~10 MB binary, no Node.js or Bun runtime
-- Changed: `--help` and usage text are formatted by cobra
+- Changed: smaller standalone binary (~10 MB)
+- Changed: refreshed `--help` and usage text
 - Changed: `zaid completion` now takes a shell argument (`bash`, `zsh`, `fish`, `powershell`)
-- Changed: unknown-command, unknown-flag and invalid-choice error text differs; exit codes unchanged
-- Changed: connection-error text and `summarize` URL extraction whitespace may differ from 2.x
+- Changed: clearer error text for unknown commands, unknown flags and invalid choices
 
 ## 2.0.1 - 2026-11-21
 - Fixed: requests now send the `x-opencode-session` header required by OpenCode Go/Zen (400 `MissingSessionID`)

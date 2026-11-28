@@ -1,0 +1,13 @@
+diff --git a/src/greet.js b/src/greet.js
+index 3b18e51..b1c2a4f 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,3 +1,5 @@
+-function greet (name) {
+-  return 'Hello ' + name
++function greet (name, punctuation = '!') {
++  if (!name) throw new Error('name is required')
++  return `Hello ${name}${punctuation}`
+ }
++
+ module.exports = greet

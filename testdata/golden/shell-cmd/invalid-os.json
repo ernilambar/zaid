@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "\n",
-  "stderr": "Usage:\nzaid shell-cmd \"<description>\" [--os <macos|linux|windows>] [--model <name>] [--temperature <n>]\n[--json]\n\nPositionals:\n  text  Description of the desired command                                     [array] [default: []]\n\nOptions:\n  -h, --help         Show help                                                             [boolean]\n  -v, --version      Show version number                                                   [boolean]\n      --model        Model name to use for this request                                     [string]\n      --temperature  Sampling temperature (0-2)                                             [number]\n      --json         Print a single-line JSON object instead of formatted output\n                                                                          [boolean] [default: false]\n      --os           Target OS for the generated command (default: auto-detected)\n                                                     [string] [choices: \"macos\", \"linux\", \"windows\"]\n\nExamples:\n  zaid shell-cmd \"list all files modified in the last 7 days\"\n  zaid shell-cmd \"find duplicate lines in a file\"\n  zaid shell-cmd \"recursively set file permissions to 644\" --os linux\nInvalid values:\n  Argument: os, Given: \"beos\", Choices: \"macos\", \"linux\", \"windows\"\n",
+  "stdout": "",
+  "stderr": "invalid value \"beos\" for --os: choices are macos, linux, windows\n",
   "requests": []
 }

@@ -62,9 +62,9 @@ func envSet(lookup func(string) (string, bool), key string) bool {
 
 var colorTerm = regexp.MustCompile(`(?i)^screen|^xterm|^vt100|^vt220|^rxvt|color|ansi|cygwin|linux`)
 
-// supportsColor mirrors chalk's supports-color detection for stdout (CONTRACT
-// #21): off when piped or TERM=dumb, off under CI unless a known vendor is
-// detected, otherwise on for a color-capable TERM or when COLORTERM is set.
+// supportsColor detects color support for stdout (CONTRACT #21): off when
+// piped or TERM=dumb, off under CI unless a known vendor is detected,
+// otherwise on for a color-capable TERM or when COLORTERM is set.
 func supportsColor(tty bool, lookup func(string) (string, bool)) bool {
 	if !tty {
 		return false
@@ -88,15 +88,15 @@ func supportsColor(tty bool, lookup func(string) (string, bool)) bool {
 	return colorTerm.MatchString(termName) || envSet(lookup, "COLORTERM")
 }
 
-// ANSI open/close pairs, matching chalk's.
+// ANSI open/close pairs.
 const (
 	bold   = "\x1b[1m"
 	unbold = "\x1b[22m"
 	reset  = "\x1b[39m"
 )
 
-// paint wraps text the way chalk does: styles are closed before and reopened
-// after every line break so each line is styled on its own.
+// paint wraps text in a style. Styles are closed before and reopened after
+// every line break so each line is styled on its own.
 func (s *IO) paint(text, open, close string) string {
 	if !s.Color || text == "" {
 		return text
@@ -132,14 +132,14 @@ func (s *IO) Red(text string) string      { return s.paint(text, "\x1b[31m", res
 func (s *IO) Dim(text string) string      { return s.paint(text, "\x1b[2m", unbold) }
 func (s *IO) BoldCyan(text string) string { return s.paint(text, bold+"\x1b[36m", reset+unbold) }
 
-// Println writes one line to stdout, like console.log. Write errors on a CLI
+// Println writes one line to stdout. Write errors on a CLI
 // stream are not actionable, so they are dropped.
 func (s *IO) Println(text string) {
 	_, _ = fmt.Fprintln(s.Out, text)
 }
 
-// PrintJSON writes v as one compact line. HTML characters stay literal to match
-// JSON.stringify (CONTRACT #4).
+// PrintJSON writes v as one compact line. HTML characters stay literal
+// (CONTRACT #4).
 func (s *IO) PrintJSON(v any) {
 	enc := json.NewEncoder(s.Out)
 	enc.SetEscapeHTML(false)

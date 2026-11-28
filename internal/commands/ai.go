@@ -66,7 +66,7 @@ func client(s *cli.IO, jsonOut bool, model string) (*ai.Client, error) {
 	return ai.NewClient(cfg), nil
 }
 
-// complete mirrors aiRequest: a non-streaming call behind a spinner.
+// complete makes a non-streaming call behind a spinner.
 func complete(ctx context.Context, s *cli.IO, c *cli.Common, req ai.Request, spinnerText string) (ai.Result, error) {
 	cl, err := client(s, c.JSON, c.Model)
 	if err != nil {
@@ -82,7 +82,7 @@ func complete(ctx context.Context, s *cli.IO, c *cli.Common, req ai.Request, spi
 	return result, nil
 }
 
-// stream mirrors aiStreamRequest: under --json it is a non-streaming call;
+// stream streams the reply. Under --json it is a non-streaming call;
 // otherwise deltas go straight to stdout and the spinner runs until the first.
 func stream(ctx context.Context, s *cli.IO, c *cli.Common, req ai.Request, spinnerText string) (ai.Result, error) {
 	if c.JSON {
@@ -109,8 +109,8 @@ func stream(ctx context.Context, s *cli.IO, c *cli.Common, req ai.Request, spinn
 	return ai.Result{}, nil
 }
 
-// checkChoice validates a string flag against its allowed values, like yargs
-// choices. Unset flags pass.
+// checkChoice validates a string flag against its allowed values. Unset flags
+// pass.
 func checkChoice(cmd *cobra.Command, flag, value string, choices []string) error {
 	if !cmd.Flags().Changed(flag) || slices.Contains(choices, value) {
 		return nil
@@ -118,9 +118,8 @@ func checkChoice(cmd *cobra.Command, flag, value string, choices []string) error
 	return fmt.Errorf("invalid value %q for --%s: choices are %s", value, flag, strings.Join(choices, ", "))
 }
 
-// truncateUTF16 keeps at most n UTF-16 code units, like JS String.slice(0, n).
-// A surrogate pair that would be split is dropped whole: Go strings cannot
-// hold the lone high surrogate JS would keep.
+// truncateUTF16 keeps at most n UTF-16 code units. A surrogate pair that would
+// be split is dropped whole.
 func truncateUTF16(s string, n int) string {
 	units := 0
 	for i, r := range s {
