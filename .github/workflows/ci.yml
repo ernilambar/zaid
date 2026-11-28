@@ -74,3 +74,6 @@ jobs:
 
       - name: Test (JS)
         run: bun test
+
+      - name: Contract (Go binary)
+        run: ZAID_BIN="$PWD/dist/zaid" node --test test/contract.test.mjs

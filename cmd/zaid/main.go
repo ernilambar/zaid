@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/ernilambar/zaid/internal/cli"
+	"github.com/ernilambar/zaid/internal/commands"
 )
 
 // version is injected at build time via -ldflags "-X main.version=<version>".
@@ -13,5 +14,5 @@ var version = "dev"
 
 func main() {
 	s := cli.SystemIO()
-	os.Exit(cli.Main(s, cli.NewRoot(s, version)))
+	os.Exit(cli.Main(s, cli.NewRoot(s, version, commands.All(s)...)))
 }
