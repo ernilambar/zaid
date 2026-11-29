@@ -2,59 +2,18 @@
 
 AI-powered CLI toolkit.
 
-## Install / Upgrade
-
-**macOS** — Homebrew:
+## Quick start
 
 ```bash
 brew tap ernilambar/tap
 brew trust ernilambar/tap
 brew install ernilambar/tap/zaid
-```
 
-**macOS** — prebuilt binary (Apple Silicon):
-
-```bash
-curl -fL -o zaid https://github.com/ernilambar/zaid/releases/latest/download/zaid-darwin-arm64
-xattr -d com.apple.quarantine zaid 2>/dev/null || true
-chmod +x zaid
-sudo mv zaid /usr/local/bin/
-zaid --version
-```
-
-**From source** (requires [Go](https://go.dev), version in `go.mod`):
-
-```bash
-git clone https://github.com/ernilambar/zaid.git
-cd zaid
-make build
-sudo mv zaid /usr/local/bin/
-```
-
-## Configure
-
-Uses an OpenAI-compatible endpoint.
-
-```bash
 export ZAID_BASE_URL="<endpoint-url>"
-export ZAID_API_KEY="<api-key>"   # optional, defaults to "local"
-export ZAID_MODEL="<model-name>"  # optional if passing --model per command
+export ZAID_MODEL="<model-name>"
 ```
 
-**OpenAI:**
-
-```bash
-export ZAID_BASE_URL="https://api.openai.com/v1"
-export ZAID_API_KEY="<openai-api-key>"
-export ZAID_MODEL="gpt-4o-mini"
-```
-
-**Ollama** (local):
-
-```bash
-export ZAID_BASE_URL="http://localhost:11434/v1"
-export ZAID_MODEL="llama3.1"
-```
+`ZAID_API_KEY` is optional and defaults to `"local"`. Prebuilt binaries, building from source, OpenAI/Ollama examples, endpoint checks, and shell completion: [docs/install.md](docs/install.md).
 
 ## Commands
 
@@ -80,8 +39,6 @@ All commands accept `--model <name>` and `--temperature <n>`. All commands accep
 Commands that take free-text input also accept it piped via stdin when no argument is given, e.g. `cat error.log | zaid explain-error`.
 
 See [docs/DOCS.md](docs/DOCS.md) for examples, flags, and the `--json` output reference for every command.
-
-Shell completion: `zaid completion <bash|zsh|fish|powershell> --help`.
 
 ## Contributing
 
