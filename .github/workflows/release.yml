@@ -19,6 +19,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history so the previous release tag can be resolved.
+          fetch-depth: 0
 
       - name: Set up Go
         uses: actions/setup-go@v5
@@ -39,8 +42,18 @@ jobs:
           codesign --verify dist/zaid-darwin-arm64
           test "$(./dist/zaid-darwin-arm64 --version)" = "${GITHUB_REF_NAME#v}"
 
+      - name: Resolve diff URL against previous tag
+        id: diff
+        run: |
+          prev="$(git tag --sort=-v:refname | grep -vx "${GITHUB_REF_NAME}" | head -n 1)"
+          if [ -n "${prev}" ]; then
+            echo "url=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${prev}...${GITHUB_REF_NAME}" >> "${GITHUB_OUTPUT}"
+          else
+            echo "url=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${GITHUB_REF_NAME}" >> "${GITHUB_OUTPUT}"
+          fi
+
       - name: Attach binary to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*
-          generate_release_notes: true
+          body: ${{ steps.diff.outputs.url }}
