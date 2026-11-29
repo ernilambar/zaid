@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "stdout": "{\"baseUrl\":\"{{BASE}}/ok\",\"configuredModel\":\"model-alpha\",\"connected\":true,\"modelCount\":3}\n",
+  "stdout": "{\"baseUrl\":\"{{BASE}}/ok\",\"configuredModel\":\"model-alpha\",\"apiKey\":\"default\",\"connected\":true,\"modelCount\":3,\"modelListed\":true,\"generationWorks\":true}\n",
   "stderr": "",
   "requests": [
     {
@@ -11,6 +11,26 @@
         "x-opencode-session": "ses_<hex32 #1>"
       },
       "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "model-alpha",
+        "stream": false,
+        "temperature": 0,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK"
+          }
+        ]
+      }
     }
   ]
 }

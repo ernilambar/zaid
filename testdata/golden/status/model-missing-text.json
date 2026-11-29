@@ -1,0 +1,36 @@
+{
+  "exitCode": 1,
+  "stdout": "Base URL: {{BASE}}/chat-fails\nModel:    ghost\nAPI key:  default (local)\n\n✓ Server reachable\n⚠ Model not listed       ghost is not in /models\n✗ Generation failed      404 model ghost does not exist\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/chat-fails/models",
+      "headers": {
+        "authorization": "Bearer local",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/chat-fails/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "ghost",
+        "stream": false,
+        "temperature": 0,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK"
+          }
+        ]
+      }
+    }
+  ]
+}

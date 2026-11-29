@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "{\"baseUrl\":\"{{REFUSED}}\",\"configuredModel\":\"test-model\",\"connected\":false,\"error\":\"Get \\\"{{REFUSED}}/models\\\": dial tcp {{REFUSED_ADDR}}: connect: connection refused\"}\n",
+  "stdout": "{\"baseUrl\":\"{{REFUSED}}\",\"configuredModel\":\"test-model\",\"apiKey\":\"default\",\"connected\":false,\"modelCount\":null,\"modelListed\":null,\"generationWorks\":null,\"error\":\"Get \\\"{{REFUSED}}/models\\\": dial tcp {{REFUSED_ADDR}}: connect: connection refused\"}\n",
   "stderr": "",
   "requests": []
 }

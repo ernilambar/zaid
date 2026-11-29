@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "stdout": "{\"baseUrl\":\"{{BASE}}/ok\",\"configuredModel\":null,\"connected\":true,\"modelCount\":3}\n",
+  "stdout": "{\"baseUrl\":\"{{BASE}}/ok\",\"configuredModel\":null,\"apiKey\":\"default\",\"connected\":true,\"modelCount\":3,\"modelListed\":null,\"generationWorks\":null}\n",
   "stderr": "",
   "requests": [
     {
