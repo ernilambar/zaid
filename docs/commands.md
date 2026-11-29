@@ -192,29 +192,56 @@ zaid summarize "paste your text here"
 
 ## status
 
-Check that the configured endpoint is reachable, optionally listing available model IDs.
+Check that the configured endpoint and model work, optionally listing available model IDs.
 
 ```bash
 zaid status
 zaid status --models
+zaid status --model gpt-4o-mini
 ```
 
-Not an AI completion — it only checks endpoint connectivity, so it does not use the `input`/`output`/`usage` shape above.
+Runs `GET /models` (5s limit), then, when a model is set (`--model` or `ZAID_MODEL`), sends one short completion (`"Reply with OK"`, 60s limit). It uses a handful of tokens.
+
+```
+Base URL: http://localhost:1234/v1
+Model:    gpt-4o-mini
+API key:  default (local)
+
+✓ Server reachable
+✓ Model listed
+✓ Generation works
+```
+
+**Exit code:**
+
+| `/models` | Model set | Exit |
+|---|---|---|
+| connection error or timeout | any | 1 |
+| 2xx | no | 0 |
+| HTTP error (401, 404, …) | no | 1 |
+| 2xx or HTTP error | yes | 0 if the completion works, else 1 |
+
+A model missing from `/models`, or a `/models` HTTP error when a model is set, is only a warning — many providers and proxies list models unreliably or not at all.
 
 **JSON output:**
 
 ```json
-{ "baseUrl": "http://localhost:1234/v1", "configuredModel": "gpt-4o-mini", "connected": true, "modelCount": 12 }
+{ "baseUrl": "http://localhost:1234/v1", "configuredModel": "gpt-4o-mini", "apiKey": "default", "connected": true, "modelCount": 12, "modelListed": true, "generationWorks": true }
 ```
 
 | Field | Type | Meaning |
 |---|---|---|
 | `baseUrl` | string | `ZAID_BASE_URL`. |
-| `configuredModel` | string \| null | The `ZAID_MODEL` env value — **not verified against the endpoint**, just echoed. Distinct from other commands' `model`, which is a model actually queried. |
-| `connected` | boolean | Whether `GET /models` succeeded. |
-| `modelCount` | number | Only present when `connected: true`. |
-| `models` | string[] | Only present with `--models` and `connected: true`. List of model IDs. |
-| `error` | string | Only present when `connected: false`. |
+| `configuredModel` | string \| null | `--model`, else `ZAID_MODEL`, else `null`. |
+| `apiKey` | string | `"set"` when `ZAID_API_KEY` is set, `"default"` when zaid sends `local`. Never the key itself. |
+| `connected` | boolean | Whether `GET /models` returned 2xx. |
+| `modelCount` | number \| null | `null` when `connected: false`. |
+| `modelListed` | boolean \| null | Whether the model is in `/models`. `null` when no model is set or `connected: false`. |
+| `generationWorks` | boolean \| null | Whether the completion succeeded. `null` when not attempted. |
+| `models` | string[] | Only present with `--models` and `connected: true`. |
+| `error` | string | Only present when exit code is 1. |
+
+`connected: false` with exit 0 is valid: the endpoint lacks `/models` but completions work. Check the exit code or `generationWorks`, not `connected`.
 
 ## Errors
 
@@ -224,7 +251,7 @@ Any command that fails validation before hitting the network emits:
 { "error": "pr-summary: not a valid file: /nonexistent/path.diff" }
 ```
 
-and exits with status **1**. This is the universal error shape — always exactly `{ "error": string }`, no other keys, regardless of command.
+and exits with status **1**. This is the universal error shape — always exactly `{ "error": string }`, no other keys. The one exception is `status`: once config resolves, its failures use the full status payload above.
 
 This contract covers errors raised *after* argv has parsed successfully (inside a command's handler). It does not cover argument-syntax errors — an unknown command, an unknown flag, or an invalid choice value (e.g. `--os bogus`) — which are parse-time failures, not command-level errors. Those print a plain-text error to stderr and exit **1** regardless of `--json`. This matches how other `--json`/`--output json` CLIs (`gh`, `aws`) behave: a mistyped flag is a syntax error the parser catches before it knows what output format was requested, not something the command gets a chance to format.
 

@@ -32,9 +32,9 @@ All commands run through the single `zaid` binary: `zaid <command> ...`. Run `za
 | `zaid nepali-writer "<text>"` | Translate text into Nepali (Devanagari script) |
 | `zaid summarize <url\|file\|"text">` | Summarize a URL, local text file, or direct text as bullet points |
 | `zaid explain-error "<error output>"` | Analyze error output and get a concise explanation with a fix |
-| `zaid status [--models]` | Check that the configured endpoint is reachable, optionally listing model IDs |
+| `zaid status [--models] [--model <name>]` | Check that the configured endpoint and model work, optionally listing model IDs |
 
-All commands accept `--model <name>` and `--temperature <n>`. All commands accept `--json` to print a single-line JSON object (no spinner, no streaming) instead of formatted output.
+All AI commands accept `--model <name>` and `--temperature <n>`. All commands accept `--json` to print a single-line JSON object (no spinner, no streaming) instead of formatted output.
 
 Commands that take free-text input also accept it piped via stdin when no argument is given, e.g. `cat error.log | zaid explain-error`.
 

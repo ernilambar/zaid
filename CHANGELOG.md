@@ -1,5 +1,12 @@
 # Changelog
 
+## X.X.X - YYYY-MM-DD
+- Added: `status --model` to check a model before exporting it
+- Added: `status` shows whether an API key is set, and warns when the model is not listed in `/models`
+- Changed: `status` sends a test completion and exits 1 when the model cannot generate
+- Changed: `status` treats a `/models` HTTP error as a warning when a model is set, so providers without `/models` pass
+- Changed: `status --json` uses one payload for every outcome, adding `apiKey`, `modelListed` and `generationWorks`
+
 ## 3.0.0 - 2026-11-28
 - Changed: smaller standalone binary (~10 MB)
 - Changed: refreshed `--help` and usage text
