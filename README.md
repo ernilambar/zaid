@@ -34,11 +34,7 @@ All commands run through the single `zaid` binary: `zaid <command> ...`. Run `za
 | `zaid explain-error "<error output>"` | Analyze error output and get a concise explanation with a fix |
 | `zaid status` | Check that the configured endpoint and model work |
 
-All AI commands accept `--model <name>`, `--temperature <n>` and `--reasoning-effort <level>`. Reasoning effort (e.g. `low`, `medium`, `high`) is passed through to the endpoint as `reasoning_effort`; set `ZAID_REASONING_EFFORT` to apply it to every command, including the `status` probe. When an effort is set, the command's default temperature is not sent (reasoning models reject or ignore it); an explicit `--temperature` is still sent. All commands accept `--json` to print a single-line JSON object (no spinner, no streaming) instead of formatted output.
-
-Commands that take free-text input also accept it piped via stdin when no argument is given, e.g. `cat error.log | zaid explain-error`.
-
-See [docs/commands.md](docs/commands.md) for examples, flags, and the `--json` output reference for every command.
+All AI commands accept `--model <name>`, `--temperature <n>`, `--reasoning-effort <level>`, and `--json`; `zaid status` accepts `--json`. See [docs/commands.md](docs/commands.md) for stdin support, examples, flags, and the `--json` output reference for every command.
 
 ## Examples
 

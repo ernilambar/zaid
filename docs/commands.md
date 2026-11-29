@@ -1,8 +1,10 @@
 # Commands
 
-All commands run through the single `zaid` binary: `zaid <command> ...`. All commands accept `--model <name>`, `--temperature <n>`, and `--json` (single-line JSON output, no spinner/streaming). Use `zaid <command> --help` for usage.
+All commands run through the single `zaid` binary: `zaid <command> ...`. All AI commands accept `--model <name>`, `--temperature <n>`, `--reasoning-effort <level>`, and `--json` (single-line JSON output, no spinner/streaming); `status` accepts only `--json`. Use `zaid <command> --help` for usage.
 
-Commands that take free-text input also accept it piped via stdin when no argument is given.
+`--reasoning-effort` is passed through as `reasoning_effort`; `ZAID_REASONING_EFFORT` provides the default, and the flag overrides it. When an effort is set, the command's default temperature is not sent; an explicit `--temperature` is still sent. `status` reads `ZAID_MODEL` and `ZAID_REASONING_EFFORT` from the environment and has no `--model`, `--temperature`, or `--reasoning-effort` flag.
+
+Free-text commands (`ask`, `email-writer`, `explain-error`, `function-info`, `man`, `nepali-writer`, `proofread`, `regex`, `shell-cmd`) also accept input piped via stdin when no argument is given. `summarize` reads a URL, a file, or positional text — not stdin.
 
 ## `--json` field reference
 
@@ -77,6 +79,21 @@ zaid function-info wp_head
 { "input": "...", "output": "...", "model": "gpt-4o-mini", "usage": { "prompt_tokens": 12, "completion_tokens": 34, "total_tokens": 46 } }
 ```
 
+## man
+
+Explain a shell command and its common flags.
+
+```bash
+zaid man "git log"
+zaid man "tar -czf"
+```
+
+**JSON output:**
+
+```json
+{ "input": "...", "output": "...", "model": "gpt-4o-mini", "usage": { "prompt_tokens": 12, "completion_tokens": 34, "total_tokens": 46 } }
+```
+
 ## nepali-writer
 
 Translate text into Nepali (Devanagari script).
@@ -126,18 +143,21 @@ The base branch is auto-detected from `origin/HEAD` (falling back to `origin/mai
 
 ## proofread
 
-Proofread text and return corrected output, preserving format.
+Proofread text and return corrected output, preserving format. Optionally rewrite the tone with `--style <professional|formal|friendly|neutral|empathetic|assertive>`.
 
 ```bash
 zaid proofread "Their are many reasons why this is importent."
+zaid proofread "hey sorry i missed your email" --style formal
 cat draft.md | zaid proofread
 ```
 
 **JSON output:**
 
 ```json
-{ "input": "...", "output": "...", "model": "gpt-4o-mini", "usage": { "prompt_tokens": 12, "completion_tokens": 34, "total_tokens": 46 } }
+{ "input": "...", "style": null, "output": "...", "model": "gpt-4o-mini", "usage": { "prompt_tokens": 12, "completion_tokens": 34, "total_tokens": 46 } }
 ```
+
+`style` — the `--style` value, or `null` when no style was requested.
 
 ## regex
 
@@ -196,10 +216,10 @@ Check that the configured endpoint and model work.
 
 ```bash
 zaid status
-zaid status --model gpt-4o-mini
+ZAID_MODEL=gpt-4o-mini zaid status
 ```
 
-Runs `GET /models` (5s limit), then, when a model is set (`--model` or `ZAID_MODEL`), sends one short completion (`"Reply with OK"`, 60s limit). It uses a handful of tokens.
+`status` has no `--model` flag; it checks `ZAID_MODEL` from the environment and does not require one. Runs `GET /models` (5s limit), then, when `ZAID_MODEL` is set, sends one short completion (`"Reply with OK"`, 60s limit). With `ZAID_REASONING_EFFORT` set, the probe sends that effort and no temperature. It uses a handful of tokens.
 
 ```
 Base URL: http://localhost:1234/v1
@@ -213,14 +233,14 @@ API key:  default (local)
 
 **Exit code:**
 
-| `/models` | Model set | Exit |
+| `/models` | `ZAID_MODEL` set | Exit |
 |---|---|---|
 | connection error or timeout | any | 1 |
 | 2xx | no | 0 |
 | HTTP error (401, 404, …) | no | 1 |
 | 2xx or HTTP error | yes | 0 if the completion works, else 1 |
 
-A model missing from `/models`, or a `/models` HTTP error when a model is set, is only a warning — many providers and proxies list models unreliably or not at all.
+A model missing from `/models`, or a `/models` HTTP error when `ZAID_MODEL` is set, is only a warning — many providers and proxies list models unreliably or not at all.
 
 **JSON output:**
 
@@ -231,7 +251,7 @@ A model missing from `/models`, or a `/models` HTTP error when a model is set, i
 | Field | Type | Meaning |
 |---|---|---|
 | `baseUrl` | string | `ZAID_BASE_URL`. |
-| `configuredModel` | string \| null | `--model`, else `ZAID_MODEL`, else `null`. |
+| `configuredModel` | string \| null | `ZAID_MODEL`, else `null`. |
 | `apiKey` | string | `"set"` when `ZAID_API_KEY` is set, `"default"` when zaid sends `local`. Never the key itself. |
 | `connected` | boolean | Whether `GET /models` returned 2xx. |
 | `modelCount` | number \| null | `null` when `connected: false`. |
@@ -255,4 +275,6 @@ This contract covers errors raised *after* argv has parsed successfully (inside 
 
 ## Exit code 0 with an `error`-shaped payload
 
-One deliberate exception: if a text command (`ask`, `email-writer`, `explain-error`, `function-info`, `nepali-writer`, `pr-summary`, `proofread`, `regex`, `shell-cmd`, `summarize`) is invoked with no positional args and no piped stdin, it prints `{ "error": "<usage string>" }` and exits **0**. This is usage-hint behavior (equivalent to `--help`), not a failure — the command was not given enough to run, but nothing went wrong. Don't treat exit code 0 as proof the `error` key is absent; check the key itself.
+One deliberate exception: if a free-text command (`ask`, `email-writer`, `explain-error`, `function-info`, `man`, `nepali-writer`, `proofread`, `regex`, `shell-cmd`) is invoked with no positional args and no piped stdin, it prints `{ "error": "<usage string>" }` and exits **0**. This is usage-hint behavior (equivalent to `--help`), not a failure — the command was not given enough to run, but nothing went wrong. Don't treat exit code 0 as proof the `error` key is absent; check the key itself.
+
+`pr-summary` and `summarize` do not use this path: with no usable input they emit a normal command error and exit **1** (`pr-summary: no diff found.` in an empty repo; `summarize: no readable text found.`).
