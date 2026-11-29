@@ -17,8 +17,8 @@ func TestModels(t *testing.T) {
 		t.Fatalf("Models() error = %v", err)
 	}
 
-	if len(ids) != 2 || ids[0] != "model-alpha" || ids[1] != "model-beta" {
-		t.Errorf("Models() = %v, want [model-alpha model-beta]", ids)
+	if len(ids) != 3 || ids[0] != "model-alpha" || ids[1] != "model-beta" || ids[2] != "test-model" {
+		t.Errorf("Models() = %v, want [model-alpha model-beta test-model]", ids)
 	}
 
 	requests := rec.all()

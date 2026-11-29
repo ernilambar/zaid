@@ -205,6 +205,16 @@ func respond(w http.ResponseWriter, scenario, uri string, stream bool) {
 		time.Sleep(500 * time.Millisecond)
 		respond(w, "ok", uri, stream)
 		return
+	case "no-models":
+		if strings.HasSuffix(uri, "/models") {
+			send(http.StatusNotFound, "text/plain", []byte("nope"))
+			return
+		}
+	case "chat-fails":
+		if strings.HasSuffix(uri, "/chat/completions") {
+			apiError(http.StatusNotFound, "model ghost does not exist")
+			return
+		}
 	}
 
 	switch {

@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "stdout": "{\"baseUrl\":\"{{BASE}}/ok/v1\",\"configuredModel\":\"test-model\",\"connected\":true,\"modelCount\":2}\n",
+  "stdout": "{\"baseUrl\":\"{{BASE}}/ok/v1\",\"configuredModel\":\"test-model\",\"connected\":true,\"modelCount\":3}\n",
   "stderr": "",
   "requests": [
     {
