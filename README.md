@@ -32,7 +32,7 @@ All commands run through the single `zaid` binary: `zaid <command> ...`. Run `za
 | `zaid nepali-writer "<text>"` | Translate text into Nepali (Devanagari script) |
 | `zaid summarize <url\|file\|"text">` | Summarize a URL, local text file, or direct text as bullet points |
 | `zaid explain-error "<error output>"` | Analyze error output and get a concise explanation with a fix |
-| `zaid status [--models] [--model <name>]` | Check that the configured endpoint and model work, optionally listing model IDs |
+| `zaid status [--model <name>]` | Check that the configured endpoint and model work |
 
 All AI commands accept `--model <name>`, `--temperature <n>` and `--reasoning-effort <level>`. Reasoning effort (e.g. `low`, `medium`, `high`) is passed through to the endpoint as `reasoning_effort`; set `ZAID_REASONING_EFFORT` to apply it to every command, including the `status` probe. When an effort is set, the command's default temperature is not sent (reasoning models reject or ignore it); an explicit `--temperature` is still sent. All commands accept `--json` to print a single-line JSON object (no spinner, no streaming) instead of formatted output.
 
@@ -66,9 +66,6 @@ zaid regex "a semantic version like v1.2.3"
 
 # Summarize an article's main points
 zaid summarize https://example.com/article
-
-# Script against the endpoint: list available models as plain lines
-zaid status --json --models | jq -r '.models[]'
 ```
 
 ## License

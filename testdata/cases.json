@@ -121,9 +121,7 @@
 
   { "name": "status/json", "args": ["status", "--json"] },
   { "name": "status/reasoning-effort-json", "args": ["status", "--json"], "env": { "ZAID_REASONING_EFFORT": "low" } },
-  { "name": "status/json-models", "args": ["status", "--models", "--json"] },
   { "name": "status/text", "args": ["status"] },
-  { "name": "status/text-models", "args": ["status", "--models"] },
   { "name": "status/no-model-json", "args": ["status", "--json"], "env": { "ZAID_MODEL": null } },
   { "name": "status/no-model-text", "args": ["status"], "env": { "ZAID_MODEL": null } },
   { "name": "status/model-flag-json", "args": ["status", "--json", "--model", "model-alpha"], "env": { "ZAID_MODEL": null } },

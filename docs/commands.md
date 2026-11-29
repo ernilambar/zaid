@@ -192,11 +192,10 @@ zaid summarize "paste your text here"
 
 ## status
 
-Check that the configured endpoint and model work, optionally listing available model IDs.
+Check that the configured endpoint and model work.
 
 ```bash
 zaid status
-zaid status --models
 zaid status --model gpt-4o-mini
 ```
 
@@ -238,7 +237,6 @@ A model missing from `/models`, or a `/models` HTTP error when a model is set, i
 | `modelCount` | number \| null | `null` when `connected: false`. |
 | `modelListed` | boolean \| null | Whether the model is in `/models`. `null` when no model is set or `connected: false`. |
 | `generationWorks` | boolean \| null | Whether the completion succeeded. `null` when not attempted. |
-| `models` | string[] | Only present with `--models` and `connected: true`. |
 | `error` | string | Only present when exit code is 1. |
 
 `connected: false` with exit 0 is valid: the endpoint lacks `/models` but completions work. Check the exit code or `generationWorks`, not `connected`.

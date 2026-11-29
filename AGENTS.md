@@ -41,6 +41,7 @@ go run ./cmd/zaid <command> ...   # run CLI from source
 - Every command MUST support `--json` for single-line machine-readable output — this is a hard contract.
 - `--json` payloads use structs, not maps, so key order is fixed. No HTML escaping.
 - Errors and usage go to stdout; stderr carries only the spinner and parse errors (see `testdata/CONTRACT.md`).
+- Changelog edits go through flatlog (`npx --yes @nilambar/flatlog@2`), never by hand. If the top entry is a released version, run `next` first to add the `X.X.X - YYYY-MM-DD` placeholder, then `bullet "Changed: …"` (only `Added`, `Changed`, `Fixed` are allowed; a removal is `Changed: removed …`). `release <version>` turns the placeholder into a version. Run `validate` after every change (`--fix` reorders bullets by prefix; `validate <version>` checks the top version matches). `make changelog` must pass.
 - System prompts are part of the contract — change them only deliberately and regenerate goldens (`UPDATE_GOLDEN=1 go test ./cmd/zaid -run TestContract`).
 
 ## Quality gate

@@ -87,7 +87,6 @@ export ZAID_MODEL="llama3.1"
 
 ```bash
 zaid status
-zaid status --models
 ```
 
 ## Shell completion
