@@ -71,10 +71,6 @@ zaid summarize https://example.com/article
 zaid status --json --models | jq -r '.models[]'
 ```
 
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, the quality gate, test conventions, and the release process.
-
 ## License
 
 [MIT](LICENSE) © [Nilambar Sharma](https://www.nilambar.net)
