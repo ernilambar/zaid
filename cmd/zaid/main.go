@@ -1,4 +1,3 @@
-// Command zaid is an AI-powered CLI toolkit.
 package main
 
 import (

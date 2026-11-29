@@ -2,7 +2,7 @@
 
 ## Overview
 
-zaid is an AI-powered CLI toolkit — a single Go binary that dispatches subcommands (ask, shell-cmd, summarize, regex, etc.) to an OpenAI-compatible endpoint via cobra.
+zaid is an AI-powered CLI toolkit for everyday tasks — a single Go binary that dispatches subcommands (ask, shell-cmd, summarize, regex, etc.) to an OpenAI-compatible endpoint via cobra.
 
 ## Setup
 
