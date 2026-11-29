@@ -1,6 +1,6 @@
 # zaid
 
-AI-powered CLI toolkit.
+AI-powered CLI toolkit for everyday tasks, using any OpenAI-compatible model.
 
 ## Quick start
 

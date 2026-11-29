@@ -11,7 +11,7 @@ import (
 )
 
 // Description is the root command's one-line summary.
-const Description = "AI-powered CLI toolkit."
+const Description = "AI-powered CLI toolkit for everyday tasks, using any OpenAI-compatible model."
 
 // NewRoot builds the zaid root command. Help and version go to stdout;
 // framework errors (unknown command or flag) are printed to stderr by Execute.
