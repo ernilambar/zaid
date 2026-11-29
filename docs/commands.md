@@ -1,4 +1,4 @@
-# Scripts
+# Commands
 
 All commands run through the single `zaid` binary: `zaid <command> ...`. All commands accept `--model <name>`, `--temperature <n>`, and `--json` (single-line JSON output, no spinner/streaming). Use `zaid <command> --help` for usage.
 

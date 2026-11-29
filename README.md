@@ -38,7 +38,7 @@ All commands accept `--model <name>` and `--temperature <n>`. All commands accep
 
 Commands that take free-text input also accept it piped via stdin when no argument is given, e.g. `cat error.log | zaid explain-error`.
 
-See [docs/DOCS.md](docs/DOCS.md) for examples, flags, and the `--json` output reference for every command.
+See [docs/commands.md](docs/commands.md) for examples, flags, and the `--json` output reference for every command.
 
 ## Contributing
 
