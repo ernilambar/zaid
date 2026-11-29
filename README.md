@@ -40,6 +40,37 @@ Commands that take free-text input also accept it piped via stdin when no argume
 
 See [docs/commands.md](docs/commands.md) for examples, flags, and the `--json` output reference for every command.
 
+## Examples
+
+```bash
+# Diagnose a failing build from its log
+cat build.log | zaid explain-error
+
+# Get a shell command for what you want to do, targeting this OS
+zaid shell-cmd "find the 10 largest files under this directory"
+
+# Learn a command and its useful flags before running it
+zaid man "rsync -av"
+
+# Fix grammar and typos without changing the formatting
+zaid proofread "Their are many reasons why this is importent."
+
+# Draft a PR title and description from your branch diff
+zaid pr-summary --base main
+
+# Check a WordPress hook's signature and usage
+zaid function-info "wp_enqueue_script"
+
+# Generate a regex, then use it
+zaid regex "a semantic version like v1.2.3"
+
+# Summarize an article's main points
+zaid summarize https://example.com/article
+
+# Script against the endpoint: list available models as plain lines
+zaid status --json --models | jq -r '.models[]'
+```
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, the quality gate, test conventions, and the release process.
