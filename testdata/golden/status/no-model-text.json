@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "stdout": "Base URL: {{BASE}}/ok\nModel: not set\nConnected. 3 model(s) available.\n",
+  "stdout": "Base URL: {{BASE}}/ok\nModel:    not set\nAPI key:  default (local)\nConnected. 3 model(s) available.\n",
   "stderr": "",
   "requests": [
     {

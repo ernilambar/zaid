@@ -42,6 +42,16 @@ func TestEveryCommandHelpAndJSONFlag(t *testing.T) {
 	}
 }
 
+func TestStatusFlags(t *testing.T) {
+	_, out, _ := run(t, "status", "--help")
+	if !strings.Contains(out, "--model") {
+		t.Error("status does not accept --model")
+	}
+	if strings.Contains(out, "--temperature") {
+		t.Error("status accepts --temperature")
+	}
+}
+
 func TestInvalidChoices(t *testing.T) {
 	cases := [][]string{
 		{"shell-cmd", "list files", "--os", "beos"},

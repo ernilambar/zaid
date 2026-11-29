@@ -1,0 +1,16 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"baseUrl\":\"{{BASE}}/ok\",\"configuredModel\":\"model-alpha\",\"connected\":true,\"modelCount\":3}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/ok/models",
+      "headers": {
+        "authorization": "Bearer local",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": null
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 package commands
 
 import (
+	"context"
 	"os"
 	"strconv"
+	"time"
 
 	"github.com/spf13/cobra"
 
@@ -27,18 +29,23 @@ type statusErrorPayload struct {
 	Error           string  `json:"error"`
 }
 
+// modelsTimeout bounds GET /models, retries included.
+const modelsTimeout = 5 * time.Second
+
 // Status builds "zaid status".
 func Status(s *cli.IO) *cobra.Command {
 	var jsonOut, showModels bool
+	var modelFlag string
 
 	cmd := &cobra.Command{
 		Use:     "status",
 		Short:   "Check that the configured endpoint is reachable.",
 		Args:    cobra.NoArgs,
-		Example: "  zaid status\n  zaid status --models",
+		Example: "  zaid status\n  zaid status --models\n  zaid status --model gpt-4o-mini",
 	}
 	cmd.Flags().BoolVar(&jsonOut, "json", false, "Print a single-line JSON object instead of formatted output")
 	cmd.Flags().BoolVar(&showModels, "models", false, "Also list available model IDs")
+	cmd.Flags().StringVar(&modelFlag, "model", "", "Model name to check instead of ZAID_MODEL")
 
 	cmd.RunE = func(cmd *cobra.Command, _ []string) error {
 		cfg, err := ai.RequireBaseURL()
@@ -46,23 +53,36 @@ func Status(s *cli.IO) *cobra.Command {
 			return s.Fail(jsonOut, err.Error())
 		}
 
-		envModel := os.Getenv("ZAID_MODEL")
+		cfg.Model = modelFlag
+		if cfg.Model == "" {
+			cfg.Model = os.Getenv("ZAID_MODEL")
+		}
 		var configured *string
-		if envModel != "" {
-			configured = &envModel
+		if cfg.Model != "" {
+			configured = &cfg.Model
 		}
 
 		if !jsonOut {
 			s.Println("Base URL: " + cfg.BaseURL)
-			model := envModel
+			model := cfg.Model
 			if model == "" {
 				model = s.Dim("not set")
 			}
-			s.Println("Model: " + model)
+			s.Println("Model:    " + model)
+			apiKey := "set"
+			if os.Getenv("ZAID_API_KEY") == "" {
+				apiKey = "default (" + ai.DefaultAPIKey + ")"
+			}
+			s.Println("API key:  " + apiKey)
 		}
 
+		// One client for the whole run: one session id per process.
+		client := ai.NewClient(cfg)
+
 		sp := s.StartSpinner("Connecting...", jsonOut)
-		models, err := ai.NewClient(cfg).Models(cmd.Context())
+		modelsCtx, cancelModels := context.WithTimeout(cmd.Context(), modelsTimeout)
+		models, err := client.Models(modelsCtx)
+		cancelModels()
 		sp.Stop()
 
 		if err != nil {
