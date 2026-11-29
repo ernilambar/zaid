@@ -41,9 +41,7 @@ export ZAID_API_KEY="<api-key>"   # optional, defaults to "local"
 export ZAID_MODEL="<model-name>"  # optional if passing --model per command
 ```
 
-### Examples
-
-**OpenAI**
+**OpenAI:**
 
 ```bash
 export ZAID_BASE_URL="https://api.openai.com/v1"
@@ -51,7 +49,7 @@ export ZAID_API_KEY="<openai-api-key>"
 export ZAID_MODEL="gpt-4o-mini"
 ```
 
-**Ollama** (local)
+**Ollama** (local):
 
 ```bash
 export ZAID_BASE_URL="http://localhost:11434/v1"
@@ -66,6 +64,7 @@ All commands run through the single `zaid` binary: `zaid <command> ...`. Run `za
 | --- | --- |
 | `zaid ask "<question>" [--system "<prompt>"]` | Ask a general question, optionally overriding the system prompt |
 | `zaid shell-cmd "<description>" [--os <macos\|linux\|windows>]` | Convert plain English into a shell command, targeting your OS by default |
+| `zaid man "<command>"` | Explain a shell command and its common flags |
 | `zaid function-info <name>` | Explain a PHP function or WordPress hook/action/filter |
 | `zaid pr-summary [diff-file]` | Generate a PR title and summary from a git diff |
 | `zaid proofread "<text>"` | Proofread text and return corrected output, preserving format |
@@ -80,49 +79,13 @@ All commands accept `--model <name>` and `--temperature <n>`. All commands accep
 
 Commands that take free-text input also accept it piped via stdin when no argument is given, e.g. `cat error.log | zaid explain-error`.
 
-See [docs/DOCS.md](docs/DOCS.md) for detailed examples of every command.
-
-## Development
-
-```bash
-make build          # build ./zaid
-make test           # run tests, including the golden contract suite (testdata/)
-make lint           # go vet, gofmt check, golangci-lint
-make fmt            # gofmt -w
-make tools          # install pinned golangci-lint into .bin/
-make changelog      # validate CHANGELOG.md (needs npx)
-```
+See [docs/DOCS.md](docs/DOCS.md) for examples, flags, and the `--json` output reference for every command.
 
 Shell completion: `zaid completion <bash|zsh|fish|powershell> --help`.
 
-### Manual Testing
+## Contributing
 
-Before opening a PR, verify the key commands against the real CLI:
-
-```bash
-go run ./cmd/zaid ask "What is the capital of Nepal?"
-go run ./cmd/zaid shell-cmd "list files ordered by file size"
-go run ./cmd/zaid function-info "wp_head()"
-go run ./cmd/zaid pr-summary
-go run ./cmd/zaid proofread "Their are many reasons why this is importent."
-go run ./cmd/zaid proofread "hey sorry i missed your email" --style formal
-go run ./cmd/zaid email-writer "tell client the deadline moved to friday"
-go run ./cmd/zaid regex "a date in YYYY-MM-DD format"
-go run ./cmd/zaid nepali-writer "Hello, how are you? Nice to meet you."
-go run ./cmd/zaid summarize https://example.com/article
-go run ./cmd/zaid explain-error "npm ERR! code ENOENT"
-go run ./cmd/zaid man "git log"
-go run ./cmd/zaid status
-```
-
-## Release
-
-Tags must be prefixed with `v` (e.g. `v1.0.1`). The release workflow triggers on `v*` tags only — an unprefixed tag like `1.0.1` will not build or publish binaries.
-
-```bash
-git tag v1.0.1
-git push origin v1.0.1
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, the quality gate, test conventions, and the release process.
 
 ## License
 
