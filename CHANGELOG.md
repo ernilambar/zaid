@@ -2,7 +2,6 @@
 
 ## 3.0.1 - 2026-11-29
 - Added: `--reasoning-effort` flag and `ZAID_REASONING_EFFORT` env var for reasoning models
-- Added: `status --model` to check a model before exporting it
 - Changed: the default temperature is not sent when a reasoning effort is set
 - Changed: `status` sends a test completion and exits 1 when the model cannot generate
 - Changed: `status` treats a `/models` HTTP error as a warning when a model is set

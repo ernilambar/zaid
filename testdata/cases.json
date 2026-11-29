@@ -124,8 +124,6 @@
   { "name": "status/text", "args": ["status"] },
   { "name": "status/no-model-json", "args": ["status", "--json"], "env": { "ZAID_MODEL": null } },
   { "name": "status/no-model-text", "args": ["status"], "env": { "ZAID_MODEL": null } },
-  { "name": "status/model-flag-json", "args": ["status", "--json", "--model", "model-alpha"], "env": { "ZAID_MODEL": null } },
-  { "name": "status/model-flag-text", "args": ["status", "--model", "model-alpha"] },
   { "name": "status/api-key-text", "args": ["status"], "env": { "ZAID_API_KEY": "sk-test-secret" } },
   { "name": "status/model-missing-json", "args": ["status", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/chat-fails", "ZAID_MODEL": "ghost" } },
   { "name": "status/model-missing-text", "args": ["status"], "env": { "ZAID_BASE_URL": "{{BASE}}/chat-fails", "ZAID_MODEL": "ghost" } },

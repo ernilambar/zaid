@@ -50,16 +50,14 @@ func probeRequest() ai.Request {
 // Status builds "zaid status".
 func Status(s *cli.IO) *cobra.Command {
 	var jsonOut bool
-	var modelFlag string
 
 	cmd := &cobra.Command{
 		Use:     "status",
 		Short:   "Check that the configured endpoint and model work.",
 		Args:    cobra.NoArgs,
-		Example: "  zaid status\n  zaid status --model gpt-4o-mini",
+		Example: "  zaid status",
 	}
 	cmd.Flags().BoolVar(&jsonOut, "json", false, "Print a single-line JSON object instead of formatted output")
-	cmd.Flags().StringVar(&modelFlag, "model", "", "Model name to check instead of ZAID_MODEL")
 
 	cmd.RunE = func(cmd *cobra.Command, _ []string) error {
 		cfg, err := ai.RequireBaseURL()
@@ -67,10 +65,7 @@ func Status(s *cli.IO) *cobra.Command {
 			return s.Fail(jsonOut, err.Error())
 		}
 
-		cfg.Model = modelFlag
-		if cfg.Model == "" {
-			cfg.Model = os.Getenv("ZAID_MODEL")
-		}
+		cfg.Model = os.Getenv("ZAID_MODEL")
 
 		payload := statusPayload{BaseURL: cfg.BaseURL, APIKey: "set"}
 		if cfg.Model != "" {
