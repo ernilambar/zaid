@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "{\"baseUrl\":\"{{BASE}}/unauthorized\",\"configuredModel\":\"test-model\",\"connected\":false,\"error\":\"401 Invalid API key\"}\n",
+  "stdout": "{\"baseUrl\":\"{{BASE}}/unauthorized\",\"configuredModel\":\"test-model\",\"apiKey\":\"default\",\"connected\":false,\"modelCount\":null,\"modelListed\":null,\"generationWorks\":false,\"error\":\"401 Invalid API key\"}\n",
   "stderr": "",
   "requests": [
     {
@@ -11,6 +11,26 @@
         "x-opencode-session": "ses_<hex32 #1>"
       },
       "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/unauthorized/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK"
+          }
+        ]
+      }
     }
   ]
 }

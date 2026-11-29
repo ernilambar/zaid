@@ -1,0 +1,36 @@
+{
+  "exitCode": 0,
+  "stdout": "Base URL: {{BASE}}/ok\nModel:    model-alpha\nAPI key:  default (local)\n\n✓ Server reachable\n✓ Model listed\n✓ Generation works\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/ok/models",
+      "headers": {
+        "authorization": "Bearer local",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "model-alpha",
+        "stream": false,
+        "temperature": 0,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,1 +1,1 @@
-{"object":"list","data":[{"id":"model-alpha","object":"model","created":0,"owned_by":"mock"},{"id":"model-beta","object":"model","created":0,"owned_by":"mock"}]}
+{"object":"list","data":[{"id":"model-alpha","object":"model","created":0,"owned_by":"mock"},{"id":"model-beta","object":"model","created":0,"owned_by":"mock"},{"id":"test-model","object":"model","created":0,"owned_by":"mock"}]}

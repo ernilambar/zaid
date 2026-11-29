@@ -1,0 +1,16 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"baseUrl\":\"{{BASE}}/no-models\",\"configuredModel\":null,\"apiKey\":\"default\",\"connected\":false,\"modelCount\":null,\"modelListed\":null,\"generationWorks\":null,\"error\":\"404 nope\"}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/no-models/models",
+      "headers": {
+        "authorization": "Bearer local",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": null
+    }
+  ]
+}

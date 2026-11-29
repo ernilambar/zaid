@@ -1,0 +1,36 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"baseUrl\":\"{{BASE}}/chat-fails\",\"configuredModel\":\"test-model\",\"apiKey\":\"default\",\"connected\":true,\"modelCount\":3,\"modelListed\":true,\"generationWorks\":false,\"error\":\"404 model ghost does not exist\"}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/chat-fails/models",
+      "headers": {
+        "authorization": "Bearer local",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/chat-fails/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK"
+          }
+        ]
+      }
+    }
+  ]
+}
