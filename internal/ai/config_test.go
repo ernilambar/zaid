@@ -119,3 +119,17 @@ func TestConfigErrorMessages(t *testing.T) {
 		t.Errorf("ErrModelNotSet = %q, want %q", got, want)
 	}
 }
+
+func TestReasoningEffort(t *testing.T) {
+	t.Setenv("ZAID_REASONING_EFFORT", "")
+	if got := ReasoningEffort(""); got != "" {
+		t.Errorf("unset = %q, want empty", got)
+	}
+	t.Setenv("ZAID_REASONING_EFFORT", "medium")
+	if got := ReasoningEffort(""); got != "medium" {
+		t.Errorf("env = %q, want medium", got)
+	}
+	if got := ReasoningEffort("high"); got != "high" {
+		t.Errorf("flag = %q, want high", got)
+	}
+}

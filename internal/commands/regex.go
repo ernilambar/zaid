@@ -11,7 +11,7 @@ func Regex(s *cli.IO) *cobra.Command {
 	return simpleCommand(s, simpleSpec{
 		name:  "regex",
 		short: "Convert a plain-English description into a regex pattern.",
-		usage: `zaid regex "<description>" [--model <name>] [--temperature <n>] [--json]`,
+		usage: `zaid regex "<description>" [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]`,
 		examples: []string{
 			`zaid regex "a date in YYYY-MM-DD format"`,
 			`zaid regex "a valid email address"`,

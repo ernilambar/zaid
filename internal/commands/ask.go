@@ -7,7 +7,7 @@ import (
 	"github.com/ernilambar/zaid/internal/cli"
 )
 
-const askUsage = `zaid ask "<question>" [--system "<prompt>"] [--model <name>] [--temperature <n>] [--json]`
+const askUsage = `zaid ask "<question>" [--system "<prompt>"] [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]`
 
 const askSystem = "Answer directly and concisely. No preamble, no filler, no unnecessary hedging. " +
 	"Use short paragraphs or bullet points when it aids clarity. Stay on topic."

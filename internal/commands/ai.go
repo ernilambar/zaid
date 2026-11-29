@@ -73,6 +73,7 @@ func complete(ctx context.Context, s *cli.IO, c *cli.Common, req ai.Request, spi
 		return ai.Result{}, err
 	}
 
+	req.ReasoningEffort = c.ReasoningEffort()
 	sp := s.StartSpinner(spinnerText, c.JSON)
 	result, err := cl.Complete(ctx, req)
 	sp.Stop()
@@ -94,6 +95,7 @@ func stream(ctx context.Context, s *cli.IO, c *cli.Common, req ai.Request, spinn
 		return ai.Result{}, err
 	}
 
+	req.ReasoningEffort = c.ReasoningEffort()
 	sp := s.StartSpinner(spinnerText, false)
 	err = cl.Stream(ctx, req, func(delta string) error {
 		sp.Stop()

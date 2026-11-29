@@ -39,7 +39,7 @@ func TestComplete(t *testing.T) {
 	result, err := client.Complete(context.Background(), Request{
 		System:      "Be terse.",
 		Prompt:      "hello",
-		Temperature: 0.3,
+		Temperature: temp(0.3),
 	})
 	if err != nil {
 		t.Fatalf("Complete() error = %v", err)
@@ -129,7 +129,7 @@ func TestCompleteTemperatureZeroIsSent(t *testing.T) {
 		writeJSON(w, http.StatusOK, `{"choices":[{"message":{"content":"ok"}}]}`)
 	})
 
-	if _, err := client.Complete(context.Background(), Request{Prompt: "hello", Temperature: 0}); err != nil {
+	if _, err := client.Complete(context.Background(), Request{Prompt: "hello", Temperature: temp(0)}); err != nil {
 		t.Fatalf("Complete() error = %v", err)
 	}
 
@@ -202,5 +202,36 @@ func TestCompleteInvalidResponse(t *testing.T) {
 
 	if _, err := client.Complete(context.Background(), Request{Prompt: "hello"}); err == nil {
 		t.Fatal("Complete() error = nil, want JSON decode error")
+	}
+}
+
+func TestCompleteOmitsUnsetFields(t *testing.T) {
+	client, rec := newTestClient(t, func(w http.ResponseWriter, _ *http.Request) {
+		writeJSON(w, http.StatusOK, `{"choices":[{"message":{"content":"ok"}}]}`)
+	})
+
+	if _, err := client.Complete(context.Background(), Request{Prompt: "hello"}); err != nil {
+		t.Fatalf("Complete() error = %v", err)
+	}
+
+	body := decodeBody(t, rec.all()[0].Body)
+	for _, key := range []string{"temperature", "reasoning_effort"} {
+		if _, ok := body[key]; ok {
+			t.Errorf("body has %q, want it omitted", key)
+		}
+	}
+}
+
+func TestCompleteSendsReasoningEffort(t *testing.T) {
+	client, rec := newTestClient(t, func(w http.ResponseWriter, _ *http.Request) {
+		writeJSON(w, http.StatusOK, `{"choices":[{"message":{"content":"ok"}}]}`)
+	})
+
+	if _, err := client.Complete(context.Background(), Request{Prompt: "hello", ReasoningEffort: "low"}); err != nil {
+		t.Fatalf("Complete() error = %v", err)
+	}
+
+	if got := decodeBody(t, rec.all()[0].Body)["reasoning_effort"]; got != "low" {
+		t.Errorf("reasoning_effort = %v, want low", got)
 	}
 }

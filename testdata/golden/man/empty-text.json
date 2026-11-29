@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "stdout": "Usage: zaid man \"<command>\" [--model <name>] [--temperature <n>] [--json]\n",
+  "stdout": "Usage: zaid man \"<command>\" [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]\n",
   "stderr": "",
   "requests": []
 }

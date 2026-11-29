@@ -69,3 +69,5 @@ func writeJSON(w http.ResponseWriter, status int, body string) {
 	w.WriteHeader(status)
 	_, _ = io.WriteString(w, body)
 }
+
+func temp(v float64) *float64 { return &v }

@@ -157,24 +157,45 @@ func TestExitErrorPassthrough(t *testing.T) {
 func TestTemperature(t *testing.T) {
 	cases := []struct {
 		args []string
-		want float64
+		env  string
+		want *float64
 	}{
-		{nil, 0.3},
-		{[]string{"--temperature", "0"}, 0},
-		{[]string{"--temperature=1.5"}, 1.5},
+		{nil, "", ptr(0.3)},
+		{[]string{"--temperature", "0"}, "", ptr(0)},
+		{[]string{"--temperature=1.5"}, "", ptr(1.5)},
+		{[]string{"--reasoning-effort", "low"}, "", nil},
+		{nil, "low", nil},
+		{[]string{"--reasoning-effort", "low", "--temperature", "0.7"}, "", ptr(0.7)},
 	}
 	for _, tc := range cases {
+		t.Setenv("ZAID_REASONING_EFFORT", tc.env)
 		cmd := &cobra.Command{Use: "x", RunE: func(*cobra.Command, []string) error { return nil }}
 		common := AddCommon(cmd)
 		cmd.SetArgs(tc.args)
 		if err := cmd.Execute(); err != nil {
 			t.Fatalf("%v: %v", tc.args, err)
 		}
-		if got := common.Temperature(0.3); got != tc.want {
-			t.Errorf("%v: Temperature = %v, want %v", tc.args, got, tc.want)
+		got := common.Temperature(0.3)
+		if (got == nil) != (tc.want == nil) || (got != nil && *got != *tc.want) {
+			t.Errorf("%v env=%q: Temperature = %v, want %v", tc.args, tc.env, got, tc.want)
 		}
 	}
 }
+
+func TestReasoningEffortFlagOverridesEnv(t *testing.T) {
+	t.Setenv("ZAID_REASONING_EFFORT", "medium")
+	cmd := &cobra.Command{Use: "x", RunE: func(*cobra.Command, []string) error { return nil }}
+	common := AddCommon(cmd)
+	cmd.SetArgs([]string{"--reasoning-effort", "high"})
+	if err := cmd.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	if got := common.ReasoningEffort(); got != "high" {
+		t.Errorf("ReasoningEffort = %q, want high", got)
+	}
+}
+
+func ptr(v float64) *float64 { return &v }
 
 func TestCommonModelAndJSON(t *testing.T) {
 	cmd := &cobra.Command{Use: "x", RunE: func(*cobra.Command, []string) error { return nil }}

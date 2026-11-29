@@ -11,7 +11,7 @@ func EmailWriter(s *cli.IO) *cobra.Command {
 	return simpleCommand(s, simpleSpec{
 		name:  "email-writer",
 		short: "Compose a formal email from notes or a rough draft.",
-		usage: `zaid email-writer "<notes or draft>" [--model <name>] [--temperature <n>] [--json]`,
+		usage: `zaid email-writer "<notes or draft>" [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]`,
 		examples: []string{
 			`zaid email-writer "tell client the deadline moved to friday, need their assets by wednesday"`,
 			`cat notes.txt | zaid email-writer`,

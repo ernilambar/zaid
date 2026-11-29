@@ -9,7 +9,7 @@ import (
 	"github.com/ernilambar/zaid/internal/cli"
 )
 
-const shellCmdUsage = `zaid shell-cmd "<description>" [--os <macos|linux|windows>] [--model <name>] [--temperature <n>] [--json]`
+const shellCmdUsage = `zaid shell-cmd "<description>" [--os <macos|linux|windows>] [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]`
 
 var shellOSes = []string{"macos", "linux", "windows"}
 

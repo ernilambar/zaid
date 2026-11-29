@@ -11,7 +11,7 @@ func NepaliWriter(s *cli.IO) *cobra.Command {
 	return simpleCommand(s, simpleSpec{
 		name:  "nepali-writer",
 		short: "Translate text into Nepali (Devanagari script).",
-		usage: `zaid nepali-writer "<text>" [--model <name>] [--temperature <n>] [--json]`,
+		usage: `zaid nepali-writer "<text>" [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]`,
 		examples: []string{
 			`zaid nepali-writer "Hello, how are you?"`,
 			`zaid nepali-writer "The meeting is scheduled for tomorrow."`,

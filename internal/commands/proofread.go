@@ -7,7 +7,7 @@ import (
 	"github.com/ernilambar/zaid/internal/cli"
 )
 
-const proofreadUsage = `zaid proofread "<text>" [--style <style>] [--model <name>] [--temperature <n>] [--json]`
+const proofreadUsage = `zaid proofread "<text>" [--style <style>] [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]`
 
 // proofreadStyles keeps the choices in their documented order.
 var proofreadStyles = []struct{ name, instruction string }{

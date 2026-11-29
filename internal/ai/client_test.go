@@ -51,7 +51,7 @@ func TestRequestHeadersAndURLJoin(t *testing.T) {
 	})
 	client.BaseURL += "/v1/"
 
-	if _, err := client.Complete(context.Background(), Request{Prompt: "hello", Temperature: 0.3}); err != nil {
+	if _, err := client.Complete(context.Background(), Request{Prompt: "hello", Temperature: temp(0.3)}); err != nil {
 		t.Fatalf("Complete() error = %v", err)
 	}
 

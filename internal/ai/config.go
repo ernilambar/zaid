@@ -59,3 +59,12 @@ func RequireAIConfig(modelOverride string) (Config, error) {
 	cfg.Model = model
 	return cfg, nil
 }
+
+// ReasoningEffort returns flag when non-empty, else ZAID_REASONING_EFFORT.
+// The value is passed through unchecked; empty means unset.
+func ReasoningEffort(flag string) string {
+	if flag != "" {
+		return flag
+	}
+	return os.Getenv("ZAID_REASONING_EFFORT")
+}

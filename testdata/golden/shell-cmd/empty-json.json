@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "stdout": "{\"error\":\"Usage: zaid shell-cmd \\\"<description>\\\" [--os <macos|linux|windows>] [--model <name>] [--temperature <n>] [--json]\"}\n",
+  "stdout": "{\"error\":\"Usage: zaid shell-cmd \\\"<description>\\\" [--os <macos|linux|windows>] [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]\"}\n",
   "stderr": "",
   "requests": []
 }

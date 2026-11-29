@@ -43,7 +43,7 @@ func collectDeltas(t *testing.T, client *Client, req Request) (string, int, erro
 func TestStreamFixture(t *testing.T) {
 	client, rec := sseServer(t, readFixture(t, "stream.sse"), 16)
 
-	content, deltas, err := collectDeltas(t, client, Request{System: "Be terse.", Prompt: "hello", Temperature: 0.3})
+	content, deltas, err := collectDeltas(t, client, Request{System: "Be terse.", Prompt: "hello", Temperature: temp(0.3)})
 	if err != nil {
 		t.Fatalf("Stream() error = %v", err)
 	}

@@ -14,6 +14,10 @@
   { "name": "config/api-key-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_API_KEY": "sk-test" } },
   { "name": "config/temperature-json", "args": ["ask", "hello", "--json", "--temperature", "0.9"] },
   { "name": "config/temperature-zero-json", "args": ["ask", "hello", "--json", "--temperature", "0"] },
+  { "name": "config/reasoning-effort-json", "args": ["ask", "hello", "--json", "--reasoning-effort", "low"] },
+  { "name": "config/reasoning-effort-env-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_REASONING_EFFORT": "medium" } },
+  { "name": "config/reasoning-effort-flag-overrides-env", "args": ["ask", "hello", "--json", "--reasoning-effort", "high"], "env": { "ZAID_REASONING_EFFORT": "medium" } },
+  { "name": "config/reasoning-effort-temperature-json", "args": ["ask", "hello", "--json", "--reasoning-effort", "low", "--temperature", "0.7"] },
 
   { "name": "url/trailing-slash", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/ok/" } },
   { "name": "url/v1", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/ok/v1" } },
@@ -116,6 +120,7 @@
   { "name": "pr-summary/no-model-json", "args": ["pr-summary", "{{FIXTURES}}/sample.diff", "--json"], "env": { "ZAID_MODEL": null } },
 
   { "name": "status/json", "args": ["status", "--json"] },
+  { "name": "status/reasoning-effort-json", "args": ["status", "--json"], "env": { "ZAID_REASONING_EFFORT": "low" } },
   { "name": "status/json-models", "args": ["status", "--models", "--json"] },
   { "name": "status/text", "args": ["status"] },
   { "name": "status/text-models", "args": ["status", "--models"] },

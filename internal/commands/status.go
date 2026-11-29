@@ -38,6 +38,16 @@ const probeTimeout = 60 * time.Second
 // probePrompt is the generation probe; part of the request contract.
 const probePrompt = "Reply with OK"
 
+// probeRequest is the generation probe at temperature 0, or with
+// ZAID_REASONING_EFFORT and no temperature when that is set.
+func probeRequest() ai.Request {
+	if effort := ai.ReasoningEffort(""); effort != "" {
+		return ai.Request{Prompt: probePrompt, ReasoningEffort: effort}
+	}
+	zero := 0.0
+	return ai.Request{Prompt: probePrompt, Temperature: &zero}
+}
+
 // Status builds "zaid status".
 func Status(s *cli.IO) *cobra.Command {
 	var jsonOut, showModels bool
@@ -147,7 +157,7 @@ func Status(s *cli.IO) *cobra.Command {
 		if cfg.Model != "" {
 			sp = s.StartSpinner("Generating...", jsonOut)
 			probeCtx, cancelProbe := context.WithTimeout(cmd.Context(), probeTimeout)
-			res, err := client.Complete(probeCtx, ai.Request{Prompt: probePrompt, Temperature: 0})
+			res, err := client.Complete(probeCtx, probeRequest())
 			cancelProbe()
 			sp.Stop()
 

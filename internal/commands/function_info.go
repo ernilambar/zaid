@@ -50,7 +50,7 @@ func FunctionInfo(s *cli.IO) *cobra.Command {
 	return simpleCommand(s, simpleSpec{
 		name:  "function-info",
 		short: "Explain a PHP function or WordPress hook/action/filter.",
-		usage: `zaid function-info <function-or-hook> [--model <name>] [--temperature <n>] [--json]`,
+		usage: `zaid function-info <function-or-hook> [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]`,
 		examples: []string{
 			`zaid function-info array_map`,
 			`zaid function-info wp_head`,

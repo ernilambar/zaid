@@ -11,7 +11,7 @@ func Man(s *cli.IO) *cobra.Command {
 	return simpleCommand(s, simpleSpec{
 		name:  "man",
 		short: "Explain a shell command and its common flags.",
-		usage: `zaid man "<command>" [--model <name>] [--temperature <n>] [--json]`,
+		usage: `zaid man "<command>" [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]`,
 		examples: []string{
 			`zaid man "git log"`,
 			`zaid man "tar -czf"`,

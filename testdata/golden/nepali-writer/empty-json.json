@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "stdout": "{\"error\":\"Usage: zaid nepali-writer \\\"<text>\\\" [--model <name>] [--temperature <n>] [--json]\"}\n",
+  "stdout": "{\"error\":\"Usage: zaid nepali-writer \\\"<text>\\\" [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]\"}\n",
   "stderr": "",
   "requests": []
 }

@@ -13,13 +13,15 @@ type chatMessage struct {
 	Content string `json:"content"`
 }
 
-// Request describes one chat completion. Temperature is always sent as given:
-// callers pass each command's default, so an explicit 0 stays 0.
+// Request describes one chat completion. A non-nil Temperature is sent as
+// given, so an explicit 0 stays 0; nil omits it. An empty ReasoningEffort is
+// omitted.
 type Request struct {
-	System      string
-	Prompt      string
-	Model       string
-	Temperature float64
+	System          string
+	Prompt          string
+	Model           string
+	Temperature     *float64
+	ReasoningEffort string
 }
 
 // Result is a non-streaming completion. Usage is the raw JSON from the
@@ -30,12 +32,14 @@ type Result struct {
 	Usage   json.RawMessage
 }
 
-// chatRequest is the wire body: {model, stream, temperature, messages}.
+// chatRequest is the wire body:
+// {model, stream, [temperature], [reasoning_effort], messages}.
 type chatRequest struct {
-	Model       string        `json:"model"`
-	Stream      bool          `json:"stream"`
-	Temperature float64       `json:"temperature"`
-	Messages    []chatMessage `json:"messages"`
+	Model           string        `json:"model"`
+	Stream          bool          `json:"stream"`
+	Temperature     *float64      `json:"temperature,omitempty"`
+	ReasoningEffort string        `json:"reasoning_effort,omitempty"`
+	Messages        []chatMessage `json:"messages"`
 }
 
 func (c *Client) model(requested string) string {
@@ -53,10 +57,11 @@ func (c *Client) body(req Request, stream bool) chatRequest {
 	messages = append(messages, chatMessage{Role: "user", Content: req.Prompt})
 
 	return chatRequest{
-		Model:       c.model(req.Model),
-		Stream:      stream,
-		Temperature: req.Temperature,
-		Messages:    messages,
+		Model:           c.model(req.Model),
+		Stream:          stream,
+		Temperature:     req.Temperature,
+		ReasoningEffort: req.ReasoningEffort,
+		Messages:        messages,
 	}
 }
 

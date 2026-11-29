@@ -11,7 +11,7 @@ func ExplainError(s *cli.IO) *cobra.Command {
 	return simpleCommand(s, simpleSpec{
 		name:  "explain-error",
 		short: "Analyze error output and get a concise explanation with a fix.",
-		usage: `zaid explain-error "<error output>" [--model <name>] [--temperature <n>] [--json]`,
+		usage: `zaid explain-error "<error output>" [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]`,
 		examples: []string{
 			`zaid explain-error "npm ERR! code ENOENT"`,
 			`zaid explain-error "$(cat error.log)"`,
