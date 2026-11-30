@@ -28,7 +28,8 @@ var urlArg = regexp.MustCompile(`(?i)^https?://`)
 const summarizeSystem = "Summarize the following content. First line: a short title (3-6 words, no punctuation, no \"Summary:\" prefix). " +
 	"Blank line. Then up to 8 concise bullet points, one per distinct key point actually present in the source. " +
 	"Use fewer bullets for short or simple content — never pad, repeat, or split a single point just to fill a quota. " +
-	"Be specific — avoid vague or generic statements. No preamble, no other text."
+	"Be specific — avoid vague or generic statements. Ignore site navigation, cookie notices, " +
+	"newsletter prompts, and related-link lists. No preamble, no other text."
 
 // Summarize builds "zaid summarize".
 func Summarize(s *cli.IO) *cobra.Command {
