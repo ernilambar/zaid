@@ -20,6 +20,8 @@ type statusPayload struct {
 	BaseURL         string  `json:"baseUrl"`
 	ConfiguredModel *string `json:"configuredModel"`
 	APIKey          string  `json:"apiKey"`
+	ConfigPath      string  `json:"configPath"`
+	ConfigExists    bool    `json:"configExists"`
 	Connected       bool    `json:"connected"`
 	ModelCount      *int    `json:"modelCount"`
 	ModelListed     *bool   `json:"modelListed"`
@@ -67,6 +69,7 @@ func Status(s *cli.IO) *cobra.Command {
 		cfg.Model = ai.Getenv("ZAID_MODEL")
 
 		payload := statusPayload{BaseURL: cfg.BaseURL, APIKey: "set"}
+		payload.ConfigPath, payload.ConfigExists = ai.ConfigFile()
 		if cfg.Model != "" {
 			payload.ConfiguredModel = &cfg.Model
 		}
@@ -105,6 +108,15 @@ func Status(s *cli.IO) *cobra.Command {
 				apiKey = "default (" + ai.DefaultAPIKey + ")"
 			}
 			s.Println("API key:  " + apiKey)
+			config := s.Dim("unavailable")
+			if payload.ConfigPath != "" {
+				state := s.Yellow("not found")
+				if payload.ConfigExists {
+					state = s.Green("exists")
+				}
+				config = payload.ConfigPath + " (" + state + ")"
+			}
+			s.Println("Config:   " + config)
 			s.Println("")
 		}
 

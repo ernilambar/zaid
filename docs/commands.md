@@ -225,11 +225,14 @@ ZAID_MODEL=gpt-4o-mini zaid status
 Base URL: http://localhost:1234/v1
 Model:    gpt-4o-mini
 API key:  default (local)
+Config:   /home/you/.config/zaid/config.toml (not found)
 
 ✓ Server reachable
 ✓ Model listed
 ✓ Generation works
 ```
+
+The `Config` line shows the config file path that was resolved (see the lookup order in [install.md](install.md#config-file)) and whether a file exists there. The path is printed even when the settings come from environment variables and the file is absent.
 
 **Exit code:**
 
@@ -245,7 +248,7 @@ A model missing from `/models`, or a `/models` HTTP error when `ZAID_MODEL` is s
 **JSON output:**
 
 ```json
-{ "baseUrl": "http://localhost:1234/v1", "configuredModel": "gpt-4o-mini", "apiKey": "default", "connected": true, "modelCount": 12, "modelListed": true, "generationWorks": true }
+{ "baseUrl": "http://localhost:1234/v1", "configuredModel": "gpt-4o-mini", "apiKey": "default", "configPath": "/home/you/.config/zaid/config.toml", "configExists": false, "connected": true, "modelCount": 12, "modelListed": true, "generationWorks": true }
 ```
 
 | Field | Type | Meaning |
@@ -253,6 +256,8 @@ A model missing from `/models`, or a `/models` HTTP error when `ZAID_MODEL` is s
 | `baseUrl` | string | `ZAID_BASE_URL`. |
 | `configuredModel` | string \| null | `ZAID_MODEL`, else `null`. |
 | `apiKey` | string | `"set"` when `ZAID_API_KEY` is set, `"default"` when zaid sends `local`. Never the key itself. |
+| `configPath` | string | Resolved config file path. Empty when `HOME` is unset and no `ZAID_CONFIG`/`XDG_CONFIG_HOME` applies. |
+| `configExists` | boolean | Whether a regular file exists at `configPath`. |
 | `connected` | boolean | Whether `GET /models` returned 2xx. |
 | `modelCount` | number \| null | `null` when `connected: false`. |
 | `modelListed` | boolean \| null | Whether the model is in `/models`. `null` when no model is set or `connected: false`. |

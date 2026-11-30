@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "{\"baseUrl\":\"{{BASE}}/chat-fails\",\"configuredModel\":\"test-model\",\"apiKey\":\"default\",\"connected\":true,\"modelCount\":3,\"modelListed\":true,\"generationWorks\":false,\"error\":\"404 model ghost does not exist\"}\n",
+  "stdout": "{\"baseUrl\":\"{{BASE}}/chat-fails\",\"configuredModel\":\"test-model\",\"apiKey\":\"default\",\"configPath\":\"{{CWD}}/.config/zaid/config.toml\",\"configExists\":false,\"connected\":true,\"modelCount\":3,\"modelListed\":true,\"generationWorks\":false,\"error\":\"404 model ghost does not exist\"}\n",
   "stderr": "",
   "requests": [
     {

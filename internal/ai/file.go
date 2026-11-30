@@ -42,6 +42,18 @@ func ConfigPath() (path string, explicit bool) {
 	return filepath.Join(home, ".config", "zaid", "config.toml"), false
 }
 
+// ConfigFile reports the config file path and whether a regular file exists
+// there. An unset path (no HOME) reports empty and false.
+func ConfigFile() (path string, exists bool) {
+	path, _ = ConfigPath()
+	if path == "" {
+		return "", false
+	}
+
+	info, err := os.Stat(path)
+	return path, err == nil && !info.IsDir()
+}
+
 // Getenv returns the environment value for name when non-empty, else the
 // config file value for the same setting. File errors are ignored here: every
 // command calls RequireBaseURL before any value is used, and that reports them.

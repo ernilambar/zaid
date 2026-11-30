@@ -76,6 +76,50 @@ func TestConfigPath(t *testing.T) {
 	})
 }
 
+func TestConfigFile(t *testing.T) {
+	t.Run("missing default file", func(t *testing.T) {
+		isolate(t)
+
+		path, exists := ConfigFile()
+		want := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "zaid", "config.toml")
+		if path != want || exists {
+			t.Errorf("ConfigFile() = %q, %v, want %q, false", path, exists, want)
+		}
+	})
+
+	t.Run("existing file", func(t *testing.T) {
+		isolate(t)
+		path := writeConfig(t, validBody)
+		t.Setenv("ZAID_CONFIG", path)
+
+		got, exists := ConfigFile()
+		if got != path || !exists {
+			t.Errorf("ConfigFile() = %q, %v, want %q, true", got, exists, path)
+		}
+	})
+
+	t.Run("directory is not a file", func(t *testing.T) {
+		isolate(t)
+		dir := t.TempDir()
+		t.Setenv("ZAID_CONFIG", dir)
+
+		if _, exists := ConfigFile(); exists {
+			t.Errorf("ConfigFile() exists = true, want false for a directory")
+		}
+	})
+
+	t.Run("no home", func(t *testing.T) {
+		isolate(t)
+		t.Setenv("XDG_CONFIG_HOME", "")
+		t.Setenv("HOME", "")
+
+		path, exists := ConfigFile()
+		if path != "" || exists {
+			t.Errorf("ConfigFile() = %q, %v, want empty, false", path, exists)
+		}
+	})
+}
+
 // validBody is the TOML config used by the tests that expect the file to load.
 const validBody = `
 base_url = "http://file:1/v1"
