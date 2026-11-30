@@ -4,7 +4,6 @@ package ai
 
 import (
 	"errors"
-	"os"
 )
 
 // DefaultAPIKey is sent when ZAID_API_KEY is unset.
@@ -25,14 +24,20 @@ type Config struct {
 }
 
 // RequireBaseURL resolves ZAID_BASE_URL and the API key. Model is left empty:
-// commands such as status do not need one.
+// commands such as status do not need one. The config file is always loaded
+// first so a broken file is never silently ignored, even when env vars supply
+// every value.
 func RequireBaseURL() (Config, error) {
-	baseURL := os.Getenv("ZAID_BASE_URL")
+	if _, err := loadFile(); err != nil {
+		return Config{}, err
+	}
+
+	baseURL := Getenv("ZAID_BASE_URL")
 	if baseURL == "" {
 		return Config{}, ErrBaseURLNotSet
 	}
 
-	apiKey := os.Getenv("ZAID_API_KEY")
+	apiKey := Getenv("ZAID_API_KEY")
 	if apiKey == "" {
 		apiKey = DefaultAPIKey
 	}
@@ -50,7 +55,7 @@ func RequireAIConfig(modelOverride string) (Config, error) {
 
 	model := modelOverride
 	if model == "" {
-		model = os.Getenv("ZAID_MODEL")
+		model = Getenv("ZAID_MODEL")
 	}
 	if model == "" {
 		return Config{}, ErrModelNotSet
@@ -60,11 +65,12 @@ func RequireAIConfig(modelOverride string) (Config, error) {
 	return cfg, nil
 }
 
-// ReasoningEffort returns flag when non-empty, else ZAID_REASONING_EFFORT.
-// The value is passed through unchecked; empty means unset.
+// ReasoningEffort returns flag when non-empty, else ZAID_REASONING_EFFORT
+// (env, then config file). The value is passed through unchecked; empty means
+// unset.
 func ReasoningEffort(flag string) string {
 	if flag != "" {
 		return flag
 	}
-	return os.Getenv("ZAID_REASONING_EFFORT")
+	return Getenv("ZAID_REASONING_EFFORT")
 }

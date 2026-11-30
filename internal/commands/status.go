@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"os"
 	"slices"
 	"time"
 
@@ -65,13 +64,13 @@ func Status(s *cli.IO) *cobra.Command {
 			return s.Fail(jsonOut, err.Error())
 		}
 
-		cfg.Model = os.Getenv("ZAID_MODEL")
+		cfg.Model = ai.Getenv("ZAID_MODEL")
 
 		payload := statusPayload{BaseURL: cfg.BaseURL, APIKey: "set"}
 		if cfg.Model != "" {
 			payload.ConfiguredModel = &cfg.Model
 		}
-		if os.Getenv("ZAID_API_KEY") == "" {
+		if ai.Getenv("ZAID_API_KEY") == "" {
 			payload.APIKey = "default"
 		}
 
