@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "{\"error\":\"config file {{CWD}}/.config/zaid/config.json: unexpected EOF\"}\n",
+  "stdout": "{\"error\":\"config file {{CWD}}/.config/zaid/config.toml: toml: line 1 (last key \\\"base_url\\\"): unexpected EOF; expected '\\\"'\"}\n",
   "stderr": "",
   "requests": []
 }

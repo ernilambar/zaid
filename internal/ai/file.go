@@ -2,22 +2,23 @@ package ai
 
 import (
 	"bytes"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
+
+	"github.com/BurntSushi/toml"
 )
 
 // fileConfig is the on-disk shape of the zaid config file. Every key is
 // optional; unknown keys are rejected so typos surface instead of being
 // silently ignored.
 type fileConfig struct {
-	BaseURL         string `json:"base_url"`
-	APIKey          string `json:"api_key"`
-	Model           string `json:"model"`
-	ReasoningEffort string `json:"reasoning_effort"`
+	BaseURL         string `toml:"base_url"`
+	APIKey          string `toml:"api_key"`
+	Model           string `toml:"model"`
+	ReasoningEffort string `toml:"reasoning_effort"`
 }
 
 // ConfigPath returns the config file path and whether it came from ZAID_CONFIG.
@@ -30,7 +31,7 @@ func ConfigPath() (path string, explicit bool) {
 	}
 
 	if dir := os.Getenv("XDG_CONFIG_HOME"); filepath.IsAbs(dir) {
-		return filepath.Join(dir, "zaid", "config.json"), false
+		return filepath.Join(dir, "zaid", "config.toml"), false
 	}
 
 	home, err := os.UserHomeDir()
@@ -38,7 +39,7 @@ func ConfigPath() (path string, explicit bool) {
 		return "", false
 	}
 
-	return filepath.Join(home, ".config", "zaid", "config.json"), false
+	return filepath.Join(home, ".config", "zaid", "config.toml"), false
 }
 
 // Getenv returns the environment value for name when non-empty, else the
@@ -91,13 +92,12 @@ func loadFile() (fileConfig, error) {
 	}
 
 	var cfg fileConfig
-	dec := json.NewDecoder(bytes.NewReader(data))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(&cfg); err != nil {
+	md, err := toml.Decode(string(data), &cfg)
+	if err != nil {
 		return fileConfig{}, fmt.Errorf("config file %s: %w", path, err)
 	}
-	if dec.More() {
-		return fileConfig{}, fmt.Errorf("config file %s: unexpected data after JSON object", path)
+	if undecoded := md.Undecoded(); len(undecoded) > 0 {
+		return fileConfig{}, fmt.Errorf("config file %s: unknown key %q", path, undecoded[0].String())
 	}
 
 	return cfg, nil

@@ -338,7 +338,7 @@ func runCase(t *testing.T, bin string, spec contractCase, id string, srv *mockSe
 	// A case with config must not set repo: the config file would show up as an
 	// untracked file in the git fixture. HOME is cwd, so the default path applies.
 	if spec.Config != "" {
-		path := filepath.Join(cwd, ".config", "zaid", "config.json")
+		path := filepath.Join(cwd, ".config", "zaid", "config.toml")
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 			t.Fatal(err)
 		}

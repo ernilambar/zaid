@@ -19,11 +19,11 @@
   { "name": "config/reasoning-effort-flag-overrides-env", "args": ["ask", "hello", "--json", "--reasoning-effort", "high"], "env": { "ZAID_REASONING_EFFORT": "medium" } },
   { "name": "config/reasoning-effort-temperature-json", "args": ["ask", "hello", "--json", "--reasoning-effort", "low", "--temperature", "0.7"] },
 
-  { "name": "config/file-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": null, "ZAID_MODEL": null }, "config": "{\"base_url\":\"{{BASE}}/ok\",\"model\":\"file-model\"}" },
-  { "name": "config/env-overrides-file-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": null }, "config": "{\"base_url\":\"{{BASE}}/ok\",\"model\":\"file-model\"}" },
-  { "name": "config/malformed-file-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": null, "ZAID_MODEL": null }, "config": "{" },
-  { "name": "config/unknown-key-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": null, "ZAID_MODEL": null }, "config": "{\"baseUrl\":\"x\"}" },
-  { "name": "config/malformed-file-env-set-json", "args": ["ask", "hello", "--json"], "config": "{" },
+  { "name": "config/file-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": null, "ZAID_MODEL": null }, "config": "base_url = \"{{BASE}}/ok\"\nmodel = \"file-model\"\n" },
+  { "name": "config/env-overrides-file-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": null }, "config": "base_url = \"{{BASE}}/ok\"\nmodel = \"file-model\"\n" },
+  { "name": "config/malformed-file-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": null, "ZAID_MODEL": null }, "config": "base_url = \"x" },
+  { "name": "config/unknown-key-json", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": null, "ZAID_MODEL": null }, "config": "baseUrl = \"x\"\n" },
+  { "name": "config/malformed-file-env-set-json", "args": ["ask", "hello", "--json"], "config": "base_url = \"x" },
 
   { "name": "url/trailing-slash", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/ok/" } },
   { "name": "url/v1", "args": ["ask", "hello", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/ok/v1" } },

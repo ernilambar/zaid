@@ -25,7 +25,7 @@ func isolate(t *testing.T) {
 func writeConfig(t *testing.T, body string) string {
 	t.Helper()
 
-	path := filepath.Join(t.TempDir(), "config.json")
+	path := filepath.Join(t.TempDir(), "config.toml")
 	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -35,11 +35,11 @@ func writeConfig(t *testing.T, body string) string {
 func TestConfigPath(t *testing.T) {
 	t.Run("ZAID_CONFIG wins", func(t *testing.T) {
 		isolate(t)
-		t.Setenv("ZAID_CONFIG", "/tmp/explicit.json")
+		t.Setenv("ZAID_CONFIG", "/tmp/explicit.toml")
 
 		path, explicit := ConfigPath()
-		if path != "/tmp/explicit.json" || !explicit {
-			t.Errorf("ConfigPath() = %q, %v, want /tmp/explicit.json, true", path, explicit)
+		if path != "/tmp/explicit.toml" || !explicit {
+			t.Errorf("ConfigPath() = %q, %v, want /tmp/explicit.toml, true", path, explicit)
 		}
 	})
 
@@ -47,7 +47,7 @@ func TestConfigPath(t *testing.T) {
 		isolate(t)
 
 		path, explicit := ConfigPath()
-		want := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "zaid", "config.json")
+		want := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "zaid", "config.toml")
 		if path != want || explicit {
 			t.Errorf("ConfigPath() = %q, %v, want %q, false", path, explicit, want)
 		}
@@ -58,7 +58,7 @@ func TestConfigPath(t *testing.T) {
 		t.Setenv("XDG_CONFIG_HOME", "relative/dir")
 
 		path, explicit := ConfigPath()
-		want := filepath.Join(os.Getenv("HOME"), ".config", "zaid", "config.json")
+		want := filepath.Join(os.Getenv("HOME"), ".config", "zaid", "config.toml")
 		if path != want || explicit {
 			t.Errorf("ConfigPath() = %q, %v, want %q, false", path, explicit, want)
 		}
@@ -76,8 +76,16 @@ func TestConfigPath(t *testing.T) {
 	})
 }
 
+// validBody is the TOML config used by the tests that expect the file to load.
+const validBody = `
+base_url = "http://file:1/v1"
+api_key = "sk-file"
+model = "file-model"
+reasoning_effort = "low"
+`
+
 func TestGetenv(t *testing.T) {
-	body := `{"base_url":"http://file:1/v1","api_key":"sk-file","model":"file-model","reasoning_effort":"low"}`
+	body := validBody
 
 	t.Run("file supplies every key", func(t *testing.T) {
 		isolate(t)
@@ -128,7 +136,6 @@ func TestGetenv(t *testing.T) {
 
 func TestLoadFile(t *testing.T) {
 	found := fileConfig{BaseURL: "http://file:1/v1", APIKey: "sk-file", Model: "file-model", ReasoningEffort: "low"}
-	validBody := `{"base_url":"http://file:1/v1","api_key":"sk-file","model":"file-model","reasoning_effort":"low"}`
 
 	tests := []struct {
 		name    string
@@ -149,7 +156,7 @@ func TestLoadFile(t *testing.T) {
 				if err := os.MkdirAll(dir, 0o700); err != nil {
 					t.Fatal(err)
 				}
-				if err := os.WriteFile(filepath.Join(dir, "config.json"), []byte(validBody), 0o600); err != nil {
+				if err := os.WriteFile(filepath.Join(dir, "config.toml"), []byte(validBody), 0o600); err != nil {
 					t.Fatal(err)
 				}
 			},
@@ -173,37 +180,50 @@ func TestLoadFile(t *testing.T) {
 			setup: func(t *testing.T) {
 				t.Helper()
 				isolate(t)
-				t.Setenv("ZAID_CONFIG", filepath.Join(t.TempDir(), "absent.json"))
+				t.Setenv("ZAID_CONFIG", filepath.Join(t.TempDir(), "absent.toml"))
 			},
 			wantErr: "config file:",
 		},
 		{
-			name:    "malformed json",
-			setup:   func(t *testing.T) { t.Helper(); isolate(t); t.Setenv("ZAID_CONFIG", writeConfig(t, "{")) },
+			name: "malformed toml",
+			setup: func(t *testing.T) {
+				t.Helper()
+				isolate(t)
+				t.Setenv("ZAID_CONFIG", writeConfig(t, "base_url = \"x\"\n["))
+			},
 			wantErr: "config file ",
 		},
 		{
 			name:    "unknown key",
-			setup:   func(t *testing.T) { t.Helper(); isolate(t); t.Setenv("ZAID_CONFIG", writeConfig(t, `{"baseUrl":"x"}`)) },
-			wantErr: `json: unknown field "baseUrl"`,
+			setup:   func(t *testing.T) { t.Helper(); isolate(t); t.Setenv("ZAID_CONFIG", writeConfig(t, `baseUrl = "x"`)) },
+			wantErr: `unknown key "baseUrl"`,
 		},
 		{
-			name: "trailing data",
+			name: "unknown table",
 			setup: func(t *testing.T) {
 				t.Helper()
 				isolate(t)
-				t.Setenv("ZAID_CONFIG", writeConfig(t, `{"base_url":"x"} junk`))
+				t.Setenv("ZAID_CONFIG", writeConfig(t, "[server]\nbase_url = \"x\"\n"))
 			},
-			wantErr: "unexpected data after JSON object",
+			wantErr: `unknown key "server"`,
 		},
 		{
-			name: "second object",
+			name: "duplicate key",
 			setup: func(t *testing.T) {
 				t.Helper()
 				isolate(t)
-				t.Setenv("ZAID_CONFIG", writeConfig(t, `{"base_url":"x"}{"model":"y"}`))
+				t.Setenv("ZAID_CONFIG", writeConfig(t, "base_url = \"x\"\nbase_url = \"y\"\n"))
 			},
-			wantErr: "unexpected data after JSON object",
+			wantErr: "config file ",
+		},
+		{
+			name: "wrong value type",
+			setup: func(t *testing.T) {
+				t.Helper()
+				isolate(t)
+				t.Setenv("ZAID_CONFIG", writeConfig(t, "model = 1\n"))
+			},
+			wantErr: "config file ",
 		},
 	}
 
@@ -245,7 +265,7 @@ func TestRequireBaseURLFileError(t *testing.T) {
 			name: "missing ZAID_CONFIG file",
 			setup: func(t *testing.T) {
 				t.Helper()
-				t.Setenv("ZAID_CONFIG", filepath.Join(t.TempDir(), "absent.json"))
+				t.Setenv("ZAID_CONFIG", filepath.Join(t.TempDir(), "absent.toml"))
 			},
 		},
 	}
@@ -272,7 +292,7 @@ func TestRequireBaseURLFileError(t *testing.T) {
 
 func TestConfigFileValues(t *testing.T) {
 	isolate(t)
-	t.Setenv("ZAID_CONFIG", writeConfig(t, `{"base_url":"http://file:1/v1","api_key":"sk-file","model":"file-model","reasoning_effort":"low"}`))
+	t.Setenv("ZAID_CONFIG", writeConfig(t, validBody))
 
 	cfg, err := RequireAIConfig("")
 	if err != nil {

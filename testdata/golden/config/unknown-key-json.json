@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "{\"error\":\"config file {{CWD}}/.config/zaid/config.json: json: unknown field \\\"baseUrl\\\"\"}\n",
+  "stdout": "{\"error\":\"config file {{CWD}}/.config/zaid/config.toml: unknown key \\\"baseUrl\\\"\"}\n",
   "stderr": "",
   "requests": []
 }

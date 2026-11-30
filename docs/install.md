@@ -63,34 +63,32 @@ Settings resolve in three layers, highest priority first: a command flag, an env
 
 ### Config file
 
-The config file is read on every run, so an edit takes effect in every open terminal on the next command — no re-sourcing needed.
+The config file is read on every run, so an edit takes effect in every open terminal on the next command — no re-sourcing needed. It is TOML; JSON is not supported.
 
 Lookup order:
 
 1. `ZAID_CONFIG` — an explicit path. A missing or unreadable file is an error.
-2. `$XDG_CONFIG_HOME/zaid/config.json` — only when `XDG_CONFIG_HOME` is an absolute path; a relative value is ignored.
-3. `~/.config/zaid/config.json` — on macOS too, not `~/Library/Application Support`.
+2. `$XDG_CONFIG_HOME/zaid/config.toml` — only when `XDG_CONFIG_HOME` is an absolute path; a relative value is ignored.
+3. `~/.config/zaid/config.toml` — on macOS too, not `~/Library/Application Support`.
 
 A missing file at either default path is not an error: zaid falls back to the environment. With no home directory, only the environment is used.
 
 ```bash
 mkdir -p ~/.config/zaid
-$EDITOR ~/.config/zaid/config.json
+$EDITOR ~/.config/zaid/config.toml
 ```
 
-```json
-{
-  "base_url": "http://localhost:11434/v1",
-  "api_key": "sk-...",
-  "model": "llama3.1",
-  "reasoning_effort": "low"
-}
+```toml
+base_url = "http://localhost:11434/v1"
+api_key = "sk-..."
+model = "llama3.1"
+reasoning_effort = "low"
 ```
 
-Every key is optional, and unknown keys are rejected (`config file <path>: json: unknown field "baseUrl"`) so a typo surfaces immediately instead of being ignored. The file is plain text and may hold an API key:
+Every key is optional, and unknown keys are rejected (`config file <path>: unknown key "baseUrl"`) so a typo surfaces immediately instead of being ignored. The file is plain text and may hold an API key:
 
 ```bash
-chmod 600 ~/.config/zaid/config.json
+chmod 600 ~/.config/zaid/config.toml
 ```
 
 **Remove old exports.** Environment variables override the file, so a stale `export ZAID_*` line in `~/.zshrc` or `~/.bashrc` keeps the original problem: edits to the file appear to do nothing. Delete those lines once the file is in place.
