@@ -61,6 +61,7 @@ type contractCase struct {
 	Env     map[string]*string `json:"env"`
 	Stdin   string             `json:"stdin"`
 	Repo    string             `json:"repo"`
+	Config  string             `json:"config"`
 	Lenient string             `json:"lenient"`
 }
 
@@ -333,6 +334,18 @@ func runCase(t *testing.T, bin string, spec contractCase, id string, srv *mockSe
 	sub := strings.NewReplacer("{{BASE}}", base, "{{REFUSED}}", refused, "{{FIXTURES}}", fixtures).Replace
 	norm := strings.NewReplacer(base, "{{BASE}}", refused, "{{REFUSED}}", strings.TrimPrefix(refused, "http://"), "{{REFUSED_ADDR}}",
 		fixtures, "{{FIXTURES}}", cwd, "{{CWD}}").Replace
+
+	// A case with config must not set repo: the config file would show up as an
+	// untracked file in the git fixture. HOME is cwd, so the default path applies.
+	if spec.Config != "" {
+		path := filepath.Join(cwd, ".config", "zaid", "config.json")
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(sub(spec.Config)), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
 
 	// CI=1 disables the spinner so stderr is deterministic; spinner behaviour
 	// has its own tests below.

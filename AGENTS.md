@@ -6,13 +6,15 @@ zaid is an AI-powered CLI toolkit for everyday tasks — a single Go binary that
 
 ## Setup
 
-Requires Go (version in `go.mod`). Configure an endpoint:
+Requires Go (version in `go.mod`). Configure an endpoint — settings come from flags, then environment variables, then the config file at `~/.config/zaid/config.json` (`$XDG_CONFIG_HOME/zaid/config.json` when that is absolute, or the path in `ZAID_CONFIG`):
 
 ```bash
 export ZAID_BASE_URL="<endpoint-url>"
 export ZAID_API_KEY="<api-key>"    # optional, defaults to "local"
 export ZAID_MODEL="<model-name>"   # optional if --model is passed per command
 ```
+
+`internal/ai/file.go` holds the file fallback (`base_url`, `api_key`, `model`, `reasoning_effort`); a broken file errors on every run that resolves config.
 
 ## Commands
 

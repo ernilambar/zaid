@@ -1,0 +1,298 @@
+package ai
+
+import (
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+// isolate clears every config source: ZAID_CONFIG is unset, XDG_CONFIG_HOME and
+// HOME point at empty temp dirs, and the ZAID_* settings are empty.
+func isolate(t *testing.T) {
+	t.Helper()
+
+	t.Setenv("ZAID_CONFIG", "")
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	t.Setenv("HOME", t.TempDir())
+	for _, name := range []string{"ZAID_BASE_URL", "ZAID_API_KEY", "ZAID_MODEL", "ZAID_REASONING_EFFORT"} {
+		t.Setenv(name, "")
+	}
+}
+
+// writeConfig writes body to a temp config file and returns its path.
+func writeConfig(t *testing.T, body string) string {
+	t.Helper()
+
+	path := filepath.Join(t.TempDir(), "config.json")
+	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
+func TestConfigPath(t *testing.T) {
+	t.Run("ZAID_CONFIG wins", func(t *testing.T) {
+		isolate(t)
+		t.Setenv("ZAID_CONFIG", "/tmp/explicit.json")
+
+		path, explicit := ConfigPath()
+		if path != "/tmp/explicit.json" || !explicit {
+			t.Errorf("ConfigPath() = %q, %v, want /tmp/explicit.json, true", path, explicit)
+		}
+	})
+
+	t.Run("XDG_CONFIG_HOME", func(t *testing.T) {
+		isolate(t)
+
+		path, explicit := ConfigPath()
+		want := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "zaid", "config.json")
+		if path != want || explicit {
+			t.Errorf("ConfigPath() = %q, %v, want %q, false", path, explicit, want)
+		}
+	})
+
+	t.Run("relative XDG falls back to home", func(t *testing.T) {
+		isolate(t)
+		t.Setenv("XDG_CONFIG_HOME", "relative/dir")
+
+		path, explicit := ConfigPath()
+		want := filepath.Join(os.Getenv("HOME"), ".config", "zaid", "config.json")
+		if path != want || explicit {
+			t.Errorf("ConfigPath() = %q, %v, want %q, false", path, explicit, want)
+		}
+	})
+
+	t.Run("no home", func(t *testing.T) {
+		isolate(t)
+		t.Setenv("XDG_CONFIG_HOME", "")
+		t.Setenv("HOME", "")
+
+		path, explicit := ConfigPath()
+		if path != "" || explicit {
+			t.Errorf("ConfigPath() = %q, %v, want empty, false", path, explicit)
+		}
+	})
+}
+
+func TestGetenv(t *testing.T) {
+	body := `{"base_url":"http://file:1/v1","api_key":"sk-file","model":"file-model","reasoning_effort":"low"}`
+
+	t.Run("file supplies every key", func(t *testing.T) {
+		isolate(t)
+		t.Setenv("ZAID_CONFIG", writeConfig(t, body))
+
+		want := map[string]string{
+			"ZAID_BASE_URL":         "http://file:1/v1",
+			"ZAID_API_KEY":          "sk-file",
+			"ZAID_MODEL":            "file-model",
+			"ZAID_REASONING_EFFORT": "low",
+		}
+		for name, wantValue := range want {
+			if got := Getenv(name); got != wantValue {
+				t.Errorf("Getenv(%q) = %q, want %q", name, got, wantValue)
+			}
+		}
+	})
+
+	t.Run("env beats file", func(t *testing.T) {
+		isolate(t)
+		t.Setenv("ZAID_CONFIG", writeConfig(t, body))
+		t.Setenv("ZAID_MODEL", "env-model")
+
+		if got := Getenv("ZAID_MODEL"); got != "env-model" {
+			t.Errorf("Getenv(ZAID_MODEL) = %q, want env-model", got)
+		}
+	})
+
+	t.Run("empty env falls through to file", func(t *testing.T) {
+		isolate(t)
+		t.Setenv("ZAID_CONFIG", writeConfig(t, body))
+		t.Setenv("ZAID_MODEL", "")
+
+		if got := Getenv("ZAID_MODEL"); got != "file-model" {
+			t.Errorf("Getenv(ZAID_MODEL) = %q, want file-model", got)
+		}
+	})
+
+	t.Run("unknown name", func(t *testing.T) {
+		isolate(t)
+		t.Setenv("ZAID_CONFIG", writeConfig(t, body))
+
+		if got := Getenv("ZAID_OTHER"); got != "" {
+			t.Errorf("Getenv(ZAID_OTHER) = %q, want empty", got)
+		}
+	})
+}
+
+func TestLoadFile(t *testing.T) {
+	found := fileConfig{BaseURL: "http://file:1/v1", APIKey: "sk-file", Model: "file-model", ReasoningEffort: "low"}
+	validBody := `{"base_url":"http://file:1/v1","api_key":"sk-file","model":"file-model","reasoning_effort":"low"}`
+
+	tests := []struct {
+		name    string
+		setup   func(t *testing.T)
+		want    fileConfig
+		wantErr string
+	}{
+		{
+			name:  "missing default file",
+			setup: func(t *testing.T) { t.Helper(); isolate(t) },
+		},
+		{
+			name: "default file under XDG",
+			setup: func(t *testing.T) {
+				t.Helper()
+				isolate(t)
+				dir := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "zaid")
+				if err := os.MkdirAll(dir, 0o700); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(filepath.Join(dir, "config.json"), []byte(validBody), 0o600); err != nil {
+					t.Fatal(err)
+				}
+			},
+			want: found,
+		},
+		{
+			name:  "empty file",
+			setup: func(t *testing.T) { t.Helper(); isolate(t); t.Setenv("ZAID_CONFIG", writeConfig(t, "")) },
+		},
+		{
+			name:  "whitespace only file",
+			setup: func(t *testing.T) { t.Helper(); isolate(t); t.Setenv("ZAID_CONFIG", writeConfig(t, "\n")) },
+		},
+		{
+			name:  "explicit file",
+			setup: func(t *testing.T) { t.Helper(); isolate(t); t.Setenv("ZAID_CONFIG", writeConfig(t, validBody)) },
+			want:  found,
+		},
+		{
+			name: "missing ZAID_CONFIG file",
+			setup: func(t *testing.T) {
+				t.Helper()
+				isolate(t)
+				t.Setenv("ZAID_CONFIG", filepath.Join(t.TempDir(), "absent.json"))
+			},
+			wantErr: "config file:",
+		},
+		{
+			name:    "malformed json",
+			setup:   func(t *testing.T) { t.Helper(); isolate(t); t.Setenv("ZAID_CONFIG", writeConfig(t, "{")) },
+			wantErr: "config file ",
+		},
+		{
+			name:    "unknown key",
+			setup:   func(t *testing.T) { t.Helper(); isolate(t); t.Setenv("ZAID_CONFIG", writeConfig(t, `{"baseUrl":"x"}`)) },
+			wantErr: `json: unknown field "baseUrl"`,
+		},
+		{
+			name: "trailing data",
+			setup: func(t *testing.T) {
+				t.Helper()
+				isolate(t)
+				t.Setenv("ZAID_CONFIG", writeConfig(t, `{"base_url":"x"} junk`))
+			},
+			wantErr: "unexpected data after JSON object",
+		},
+		{
+			name: "second object",
+			setup: func(t *testing.T) {
+				t.Helper()
+				isolate(t)
+				t.Setenv("ZAID_CONFIG", writeConfig(t, `{"base_url":"x"}{"model":"y"}`))
+			},
+			wantErr: "unexpected data after JSON object",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			tt.setup(t)
+
+			got, err := loadFile()
+
+			if tt.wantErr == "" {
+				if err != nil {
+					t.Fatalf("loadFile() error = %v", err)
+				}
+				if got != tt.want {
+					t.Errorf("loadFile() = %+v, want %+v", got, tt.want)
+				}
+				return
+			}
+			if err == nil {
+				t.Fatalf("loadFile() error = nil, want %q", tt.wantErr)
+			}
+			if !strings.Contains(err.Error(), tt.wantErr) {
+				t.Errorf("loadFile() error = %q, want it to contain %q", err, tt.wantErr)
+			}
+		})
+	}
+}
+
+func TestRequireBaseURLFileError(t *testing.T) {
+	tests := []struct {
+		name  string
+		setup func(t *testing.T)
+	}{
+		{
+			name:  "malformed file",
+			setup: func(t *testing.T) { t.Helper(); t.Setenv("ZAID_CONFIG", writeConfig(t, "{")) },
+		},
+		{
+			name: "missing ZAID_CONFIG file",
+			setup: func(t *testing.T) {
+				t.Helper()
+				t.Setenv("ZAID_CONFIG", filepath.Join(t.TempDir(), "absent.json"))
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			isolate(t)
+			t.Setenv("ZAID_BASE_URL", "http://127.0.0.1:1")
+			tt.setup(t)
+
+			_, err := RequireBaseURL()
+			if err == nil {
+				t.Fatal("RequireBaseURL() error = nil, want a config file error")
+			}
+			if errors.Is(err, ErrBaseURLNotSet) {
+				t.Fatalf("RequireBaseURL() error = %v, want a config file error", err)
+			}
+			if !strings.HasPrefix(err.Error(), "config file") {
+				t.Errorf("RequireBaseURL() error = %q, want a config file error", err)
+			}
+		})
+	}
+}
+
+func TestConfigFileValues(t *testing.T) {
+	isolate(t)
+	t.Setenv("ZAID_CONFIG", writeConfig(t, `{"base_url":"http://file:1/v1","api_key":"sk-file","model":"file-model","reasoning_effort":"low"}`))
+
+	cfg, err := RequireAIConfig("")
+	if err != nil {
+		t.Fatalf("RequireAIConfig() error = %v", err)
+	}
+	if cfg.BaseURL != "http://file:1/v1" || cfg.APIKey != "sk-file" || cfg.Model != "file-model" {
+		t.Errorf("RequireAIConfig() = %+v, want values from the file", cfg)
+	}
+	if got := ReasoningEffort(""); got != "low" {
+		t.Errorf("ReasoningEffort() = %q, want low", got)
+	}
+	if got := ReasoningEffort("high"); got != "high" {
+		t.Errorf("ReasoningEffort(high) = %q, want high", got)
+	}
+
+	flagged, err := RequireAIConfig("flag-model")
+	if err != nil {
+		t.Fatalf("RequireAIConfig() error = %v", err)
+	}
+	if flagged.Model != "flag-model" {
+		t.Errorf("RequireAIConfig(flag) model = %q, want flag-model", flagged.Model)
+	}
+}

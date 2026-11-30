@@ -13,7 +13,7 @@ export ZAID_BASE_URL="<endpoint-url>"
 export ZAID_MODEL="<model-name>"
 ```
 
-`ZAID_API_KEY` is optional and defaults to `"local"`. Prebuilt binaries, building from source, OpenAI/Ollama examples, endpoint checks, and shell completion: [docs/install.md](docs/install.md).
+`ZAID_API_KEY` is optional and defaults to `"local"`. The same settings can live in a config file (`~/.config/zaid/config.json`, or the path in `ZAID_CONFIG`), which applies to every open terminal without re-sourcing; flags and environment variables still override it. Prebuilt binaries, building from source, the file format and lookup order, OpenAI/Ollama examples, endpoint checks, and shell completion: [docs/install.md](docs/install.md).
 
 ## Commands
 
