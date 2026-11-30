@@ -42,18 +42,21 @@ jobs:
           codesign --verify dist/zaid-darwin-arm64
           test "$(./dist/zaid-darwin-arm64 --version)" = "${GITHUB_REF_NAME#v}"
 
-      - name: Resolve diff URL against previous tag
-        id: diff
+      # Notes are the CHANGELOG.md section for this version, plus a diff link
+      # against the nearest earlier tag in this tag's history.
+      - name: Build release notes
         run: |
-          prev="$(git tag --sort=-v:refname | grep -vx "${GITHUB_REF_NAME}" | head -n 1)"
+          notes="${RUNNER_TEMP}/notes.md"
+          npx --yes @nilambar/flatlog@2 get-release-notes "${GITHUB_REF_NAME#v}" > "${notes}"
+          test -s "${notes}"
+          prev="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
           if [ -n "${prev}" ]; then
-            echo "url=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${prev}...${GITHUB_REF_NAME}" >> "${GITHUB_OUTPUT}"
-          else
-            echo "url=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${GITHUB_REF_NAME}" >> "${GITHUB_OUTPUT}"
+            printf '\n**Full diff:** %s/%s/compare/%s...%s\n' \
+              "${GITHUB_SERVER_URL}" "${GITHUB_REPOSITORY}" "${prev}" "${GITHUB_REF_NAME}" >> "${notes}"
           fi
 
       - name: Attach binary to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*
-          body: ${{ steps.diff.outputs.url }}
+          body_path: ${{ runner.temp }}/notes.md

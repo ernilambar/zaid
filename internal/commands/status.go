@@ -66,14 +66,14 @@ func Status(s *cli.IO) *cobra.Command {
 			return s.Fail(jsonOut, err.Error())
 		}
 
-		cfg.Model = ai.Getenv("ZAID_MODEL")
+		cfg.Model = ai.Lookup(ai.SettingModel)
 
 		payload := statusPayload{BaseURL: cfg.BaseURL, APIKey: "set"}
 		payload.ConfigPath, payload.ConfigExists = ai.ConfigFile()
 		if cfg.Model != "" {
 			payload.ConfiguredModel = &cfg.Model
 		}
-		if ai.Getenv("ZAID_API_KEY") == "" {
+		if ai.Lookup(ai.SettingAPIKey) == "" {
 			payload.APIKey = "default"
 		}
 

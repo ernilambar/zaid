@@ -128,22 +128,22 @@ model = "file-model"
 reasoning_effort = "low"
 `
 
-func TestGetenv(t *testing.T) {
+func TestLookup(t *testing.T) {
 	body := validBody
 
 	t.Run("file supplies every key", func(t *testing.T) {
 		isolate(t)
 		t.Setenv("ZAID_CONFIG", writeConfig(t, body))
 
-		want := map[string]string{
-			"ZAID_BASE_URL":         "http://file:1/v1",
-			"ZAID_API_KEY":          "sk-file",
-			"ZAID_MODEL":            "file-model",
-			"ZAID_REASONING_EFFORT": "low",
+		want := map[Setting]string{
+			SettingBaseURL:         "http://file:1/v1",
+			SettingAPIKey:          "sk-file",
+			SettingModel:           "file-model",
+			SettingReasoningEffort: "low",
 		}
 		for name, wantValue := range want {
-			if got := Getenv(name); got != wantValue {
-				t.Errorf("Getenv(%q) = %q, want %q", name, got, wantValue)
+			if got := Lookup(name); got != wantValue {
+				t.Errorf("Lookup(%q) = %q, want %q", name, got, wantValue)
 			}
 		}
 	})
@@ -153,8 +153,8 @@ func TestGetenv(t *testing.T) {
 		t.Setenv("ZAID_CONFIG", writeConfig(t, body))
 		t.Setenv("ZAID_MODEL", "env-model")
 
-		if got := Getenv("ZAID_MODEL"); got != "env-model" {
-			t.Errorf("Getenv(ZAID_MODEL) = %q, want env-model", got)
+		if got := Lookup(SettingModel); got != "env-model" {
+			t.Errorf("Lookup(SettingModel) = %q, want env-model", got)
 		}
 	})
 
@@ -163,8 +163,8 @@ func TestGetenv(t *testing.T) {
 		t.Setenv("ZAID_CONFIG", writeConfig(t, body))
 		t.Setenv("ZAID_MODEL", "")
 
-		if got := Getenv("ZAID_MODEL"); got != "file-model" {
-			t.Errorf("Getenv(ZAID_MODEL) = %q, want file-model", got)
+		if got := Lookup(SettingModel); got != "file-model" {
+			t.Errorf("Lookup(SettingModel) = %q, want file-model", got)
 		}
 	})
 
@@ -172,8 +172,8 @@ func TestGetenv(t *testing.T) {
 		isolate(t)
 		t.Setenv("ZAID_CONFIG", writeConfig(t, body))
 
-		if got := Getenv("ZAID_OTHER"); got != "" {
-			t.Errorf("Getenv(ZAID_OTHER) = %q, want empty", got)
+		if got := Lookup(Setting("ZAID_OTHER")); got != "" {
+			t.Errorf("Lookup(ZAID_OTHER) = %q, want empty", got)
 		}
 	})
 }
@@ -358,5 +358,26 @@ func TestConfigFileValues(t *testing.T) {
 	}
 	if flagged.Model != "flag-model" {
 		t.Errorf("RequireAIConfig(flag) model = %q, want flag-model", flagged.Model)
+	}
+}
+
+func TestLoadFileReadsOncePerPath(t *testing.T) {
+	isolate(t)
+	path := writeConfig(t, `model = "first"`)
+	t.Setenv("ZAID_CONFIG", path)
+
+	if got := Lookup(SettingModel); got != "first" {
+		t.Fatalf("Lookup(SettingModel) = %q, want first", got)
+	}
+	if err := os.WriteFile(path, []byte(`model = "second"`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got := Lookup(SettingModel); got != "first" {
+		t.Errorf("Lookup(SettingModel) after rewrite = %q, want cached first", got)
+	}
+
+	t.Setenv("ZAID_CONFIG", writeConfig(t, `model = "other"`))
+	if got := Lookup(SettingModel); got != "other" {
+		t.Errorf("Lookup(SettingModel) for a new path = %q, want other", got)
 	}
 }

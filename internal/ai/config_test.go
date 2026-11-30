@@ -112,10 +112,10 @@ func TestRequireAIConfig(t *testing.T) {
 }
 
 func TestConfigErrorMessages(t *testing.T) {
-	if got, want := ErrBaseURLNotSet.Error(), "ZAID_BASE_URL is not set."; got != want {
+	if got, want := ErrBaseURLNotSet.Error(), "ZAID_BASE_URL is not set. Set it or add base_url to the config file."; got != want {
 		t.Errorf("ErrBaseURLNotSet = %q, want %q", got, want)
 	}
-	if got, want := ErrModelNotSet.Error(), "Model is not set. Pass --model or set ZAID_MODEL."; got != want {
+	if got, want := ErrModelNotSet.Error(), "Model is not set. Pass --model, set ZAID_MODEL, or add model to the config file."; got != want {
 		t.Errorf("ErrModelNotSet = %q, want %q", got, want)
 	}
 }

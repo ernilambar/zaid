@@ -2,7 +2,7 @@
 
 All commands run through the single `zaid` binary: `zaid <command> ...`. All AI commands accept `--model <name>`, `--temperature <n>`, `--reasoning-effort <level>`, and `--json` (single-line JSON output, no spinner/streaming); `status` accepts only `--json`. Use `zaid <command> --help` for usage.
 
-`--reasoning-effort` is passed through as `reasoning_effort`; `ZAID_REASONING_EFFORT` provides the default, and the flag overrides it. When an effort is set, the command's default temperature is not sent; an explicit `--temperature` is still sent. `status` reads `ZAID_MODEL` and `ZAID_REASONING_EFFORT` from the environment and has no `--model`, `--temperature`, or `--reasoning-effort` flag.
+`--reasoning-effort` is passed through as `reasoning_effort`; `ZAID_REASONING_EFFORT` provides the default, and the flag overrides it. When an effort is set, the command's default temperature is not sent; an explicit `--temperature` is still sent. `status` reads `ZAID_MODEL` and `ZAID_REASONING_EFFORT` from the environment or the config file (`model`, `reasoning_effort`) and has no `--model`, `--temperature`, or `--reasoning-effort` flag.
 
 Free-text commands (`ask`, `email-writer`, `explain-error`, `function-info`, `man`, `nepali-writer`, `proofread`, `regex`, `shell-cmd`) also accept input piped via stdin when no argument is given. `summarize` reads a URL, a file, or positional text — not stdin.
 
@@ -219,7 +219,7 @@ zaid status
 ZAID_MODEL=gpt-4o-mini zaid status
 ```
 
-`status` has no `--model` flag; it checks `ZAID_MODEL` from the environment and does not require one. Runs `GET /models` (5s limit), then, when `ZAID_MODEL` is set, sends one short completion (`"Reply with OK"`, 60s limit). With `ZAID_REASONING_EFFORT` set, the probe sends that effort and no temperature. It uses a handful of tokens.
+`status` has no `--model` flag; it checks `ZAID_MODEL` from the environment or the config file and does not require one. Runs `GET /models` (5s limit), then, when a model is set, sends one short completion (`"Reply with OK"`, 60s limit). With `ZAID_REASONING_EFFORT` set, the probe sends that effort and no temperature. It uses a handful of tokens.
 
 ```
 Base URL: http://localhost:1234/v1

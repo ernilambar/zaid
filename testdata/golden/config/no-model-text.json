@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "Model is not set. Pass --model or set ZAID_MODEL.\n",
+  "stdout": "Model is not set. Pass --model, set ZAID_MODEL, or add model to the config file.\n",
   "stderr": "",
   "requests": []
 }

@@ -3,6 +3,7 @@
 ## X.X.X - YYYY-MM-DD
 - Added: TOML config file support (~/.config/zaid/config.toml), overridden by env and flags
 - Changed: `status` shows the config file path and whether it exists
+- Changed: `status --json` adds `configPath` and `configExists`
 
 ## 3.0.1 - 2026-11-29
 - Added: `--reasoning-effort` flag and `ZAID_REASONING_EFFORT` env var for reasoning models

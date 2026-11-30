@@ -93,7 +93,7 @@ chmod 600 ~/.config/zaid/config.toml
 
 **Remove old exports.** Environment variables override the file, so a stale `export ZAID_*` line in `~/.zshrc` or `~/.bashrc` keeps the original problem: edits to the file appear to do nothing. Delete those lines once the file is in place.
 
-**Error messages still name the environment variables.** `ZAID_BASE_URL is not set.` means no base URL was found in any layer — flag, environment, or file — so a config file without `base_url` reports that same message. The model message behaves the same way.
+**Not-set errors cover every layer.** `ZAID_BASE_URL is not set. Set it or add base_url to the config file.` means no base URL was found in any layer — flag, environment, or file. The model message behaves the same way.
 
 ### Environment variables
 

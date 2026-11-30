@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "ZAID_BASE_URL is not set.\n",
+  "stdout": "ZAID_BASE_URL is not set. Set it or add base_url to the config file.\n",
   "stderr": "",
   "requests": []
 }

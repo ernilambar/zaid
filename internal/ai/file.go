@@ -54,11 +54,22 @@ func ConfigFile() (path string, exists bool) {
 	return path, err == nil && !info.IsDir()
 }
 
-// Getenv returns the environment value for name when non-empty, else the
-// config file value for the same setting. File errors are ignored here: every
-// command calls RequireBaseURL before any value is used, and that reports them.
-func Getenv(name string) string {
-	if v := os.Getenv(name); v != "" {
+// Setting names one endpoint setting by its environment variable.
+type Setting string
+
+// Endpoint settings that Lookup resolves, env first, then the config file.
+const (
+	SettingBaseURL         Setting = "ZAID_BASE_URL"
+	SettingAPIKey          Setting = "ZAID_API_KEY"
+	SettingModel           Setting = "ZAID_MODEL"
+	SettingReasoningEffort Setting = "ZAID_REASONING_EFFORT"
+)
+
+// Lookup returns the environment value for s when non-empty, else the config
+// file value for the same setting. File errors are ignored here: every command
+// calls RequireBaseURL before any value is used, and that reports them.
+func Lookup(s Setting) string {
+	if v := os.Getenv(string(s)); v != "" {
 		return v
 	}
 
@@ -67,29 +78,47 @@ func Getenv(name string) string {
 		return ""
 	}
 
-	switch name {
-	case "ZAID_BASE_URL":
+	switch s {
+	case SettingBaseURL:
 		return cfg.BaseURL
-	case "ZAID_API_KEY":
+	case SettingAPIKey:
 		return cfg.APIKey
-	case "ZAID_MODEL":
+	case SettingModel:
 		return cfg.Model
-	case "ZAID_REASONING_EFFORT":
+	case SettingReasoningEffort:
 		return cfg.ReasoningEffort
 	}
 
 	return ""
 }
 
-// loadFile reads and strictly decodes the config file. A missing file at the
-// default path yields an empty config; a missing ZAID_CONFIG file is an error,
-// as is unreadable or invalid content. The file is not cached, so an edit takes
-// effect on the next run.
+// fileCache holds the last loadFile result, keyed by path, so one run reads and
+// decodes the file once however many settings it resolves. A different path
+// (ZAID_CONFIG, XDG_CONFIG_HOME or HOME changed) reloads.
+var fileCache struct {
+	path string
+	cfg  fileConfig
+	err  error
+}
+
+// loadFile returns the decoded config file, read at most once per path.
 func loadFile() (fileConfig, error) {
 	path, explicit := ConfigPath()
 	if path == "" {
 		return fileConfig{}, nil
 	}
+	if fileCache.path != path {
+		fileCache.cfg, fileCache.err = readFile(path, explicit)
+		fileCache.path = path
+	}
+	return fileCache.cfg, fileCache.err
+}
+
+// readFile reads and strictly decodes the config file. A missing file at the
+// default path yields an empty config; a missing ZAID_CONFIG file is an error,
+// as is unreadable or invalid content. The cache lives only for one process, so
+// an edit takes effect on the next run.
+func readFile(path string, explicit bool) (fileConfig, error) {
 
 	data, err := os.ReadFile(path)
 	if err != nil {

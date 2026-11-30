@@ -10,10 +10,12 @@ import (
 const DefaultAPIKey = "local"
 
 var (
-	// ErrBaseURLNotSet is returned when ZAID_BASE_URL is empty.
-	ErrBaseURLNotSet = errors.New("ZAID_BASE_URL is not set.") //nolint:staticcheck // contract message
-	// ErrModelNotSet is returned when neither --model nor ZAID_MODEL set a model.
-	ErrModelNotSet = errors.New("Model is not set. Pass --model or set ZAID_MODEL.") //nolint:staticcheck // contract message
+	// ErrBaseURLNotSet is returned when neither ZAID_BASE_URL nor base_url set a
+	// base URL.
+	ErrBaseURLNotSet = errors.New("ZAID_BASE_URL is not set. Set it or add base_url to the config file.") //nolint:staticcheck // contract message
+	// ErrModelNotSet is returned when neither --model, ZAID_MODEL nor model set a
+	// model.
+	ErrModelNotSet = errors.New("Model is not set. Pass --model, set ZAID_MODEL, or add model to the config file.") //nolint:staticcheck // contract message
 )
 
 // Config is the resolved endpoint configuration.
@@ -32,12 +34,12 @@ func RequireBaseURL() (Config, error) {
 		return Config{}, err
 	}
 
-	baseURL := Getenv("ZAID_BASE_URL")
+	baseURL := Lookup(SettingBaseURL)
 	if baseURL == "" {
 		return Config{}, ErrBaseURLNotSet
 	}
 
-	apiKey := Getenv("ZAID_API_KEY")
+	apiKey := Lookup(SettingAPIKey)
 	if apiKey == "" {
 		apiKey = DefaultAPIKey
 	}
@@ -55,7 +57,7 @@ func RequireAIConfig(modelOverride string) (Config, error) {
 
 	model := modelOverride
 	if model == "" {
-		model = Getenv("ZAID_MODEL")
+		model = Lookup(SettingModel)
 	}
 	if model == "" {
 		return Config{}, ErrModelNotSet
@@ -72,5 +74,5 @@ func ReasoningEffort(flag string) string {
 	if flag != "" {
 		return flag
 	}
-	return Getenv("ZAID_REASONING_EFFORT")
+	return Lookup(SettingReasoningEffort)
 }
