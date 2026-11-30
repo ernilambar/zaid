@@ -1,6 +1,6 @@
 # Changelog
 
-## X.X.X - YYYY-MM-DD
+## 3.0.2 - 2026-11-30
 - Added: TOML config file support (~/.config/zaid/config.toml), overridden by env and flags
 - Changed: `status` shows the config file path and whether it exists
 - Changed: `status --json` adds `configPath` and `configExists`
