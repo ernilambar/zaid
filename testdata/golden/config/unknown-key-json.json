@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"error\":\"config file {{CWD}}/.config/zaid/config.json: json: unknown field \\\"baseUrl\\\"\"}\n",
+  "stderr": "",
+  "requests": []
+}

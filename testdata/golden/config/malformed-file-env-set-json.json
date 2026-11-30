@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"error\":\"config file {{CWD}}/.config/zaid/config.json: unexpected EOF\"}\n",
+  "stderr": "",
+  "requests": []
+}
