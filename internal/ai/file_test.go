@@ -187,6 +187,24 @@ func TestLoadFile(t *testing.T) {
 			setup:   func(t *testing.T) { t.Helper(); isolate(t); t.Setenv("ZAID_CONFIG", writeConfig(t, `{"baseUrl":"x"}`)) },
 			wantErr: `json: unknown field "baseUrl"`,
 		},
+		{
+			name: "trailing data",
+			setup: func(t *testing.T) {
+				t.Helper()
+				isolate(t)
+				t.Setenv("ZAID_CONFIG", writeConfig(t, `{"base_url":"x"} junk`))
+			},
+			wantErr: "unexpected data after JSON object",
+		},
+		{
+			name: "second object",
+			setup: func(t *testing.T) {
+				t.Helper()
+				isolate(t)
+				t.Setenv("ZAID_CONFIG", writeConfig(t, `{"base_url":"x"}{"model":"y"}`))
+			},
+			wantErr: "unexpected data after JSON object",
+		},
 	}
 
 	for _, tt := range tests {

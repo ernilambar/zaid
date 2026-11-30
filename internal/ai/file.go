@@ -96,6 +96,9 @@ func loadFile() (fileConfig, error) {
 	if err := dec.Decode(&cfg); err != nil {
 		return fileConfig{}, fmt.Errorf("config file %s: %w", path, err)
 	}
+	if dec.More() {
+		return fileConfig{}, fmt.Errorf("config file %s: unexpected data after JSON object", path)
+	}
 
 	return cfg, nil
 }
