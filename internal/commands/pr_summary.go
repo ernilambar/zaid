@@ -102,7 +102,7 @@ func PRSummary(s *cli.IO) *cobra.Command {
 		}
 		diff = truncateUTF16(diff, prSummaryLimit)
 
-		result, err := stream(cmd.Context(), s, c, ai.Request{System: prSummarySystem, Prompt: diff, Temperature: c.Temperature(0.4)}, defaultSpinner)
+		result, err := streamRaw(cmd.Context(), s, c, ai.Request{System: prSummarySystem, Prompt: diff, Temperature: c.Temperature(0.4)}, defaultSpinner)
 		if err != nil {
 			return err
 		}
