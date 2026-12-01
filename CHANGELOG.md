@@ -1,7 +1,8 @@
 # Changelog
 
-## X.X.X - YYYY-MM-DD
+## 3.0.3 - 2026-12-01
 - Added: render streamed Markdown on color terminals, with aligned tables; piped output stays raw
+- Changed: summarize keeps paragraph breaks in the extracted article text
 
 ## 3.0.2 - 2026-11-30
 - Added: TOML config file support (~/.config/zaid/config.toml), overridden by env and flags
