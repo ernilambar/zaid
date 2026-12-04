@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "stdout": "{\"baseUrl\":\"{{BASE}}/ok\",\"configuredModel\":null,\"apiKey\":\"default\",\"configPath\":\"{{CWD}}/.config/zaid/config.toml\",\"configExists\":false,\"connected\":true,\"modelCount\":3,\"modelListed\":null,\"generationWorks\":null}\n",
+  "stdout": "{\"baseUrl\":\"{{BASE}}/ok\",\"configuredModel\":null,\"apiKey\":\"default\",\"configPath\":\"{{CWD}}/.config/zaid/config.toml\",\"configExists\":false,\"connected\":true,\"modelCount\":3,\"modelListed\":null,\"generationWorks\":null,\"serverLatency\":0,\"generationLatency\":null}\n",
   "stderr": "",
   "requests": [
     {

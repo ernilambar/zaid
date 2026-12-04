@@ -227,9 +227,9 @@ Model:    gpt-4o-mini
 API key:  default (local)
 Config:   /home/you/.config/zaid/config.toml (not found)
 
-✓ Server reachable
+✓ Server reachable       12.3ms
 ✓ Model listed
-✓ Generation works
+✓ Generation works       48.7ms
 ```
 
 The `Config` line shows the config file path that was resolved (see the lookup order in [install.md](install.md#config-file)) and whether a file exists there. The path is printed even when the settings come from environment variables and the file is absent.
@@ -248,7 +248,7 @@ A model missing from `/models`, or a `/models` HTTP error when `ZAID_MODEL` is s
 **JSON output:**
 
 ```json
-{ "baseUrl": "http://localhost:1234/v1", "configuredModel": "gpt-4o-mini", "apiKey": "default", "configPath": "/home/you/.config/zaid/config.toml", "configExists": false, "connected": true, "modelCount": 12, "modelListed": true, "generationWorks": true }
+{ "baseUrl": "http://localhost:1234/v1", "configuredModel": "gpt-4o-mini", "apiKey": "default", "configPath": "/home/you/.config/zaid/config.toml", "configExists": false, "connected": true, "modelCount": 12, "modelListed": true, "generationWorks": true, "serverLatency": 12.3, "generationLatency": 48.7 }
 ```
 
 | Field | Type | Meaning |
@@ -262,6 +262,8 @@ A model missing from `/models`, or a `/models` HTTP error when `ZAID_MODEL` is s
 | `modelCount` | number \| null | `null` when `connected: false`. |
 | `modelListed` | boolean \| null | Whether the model is in `/models`. `null` when no model is set or `connected: false`. |
 | `generationWorks` | boolean \| null | Whether the completion succeeded. `null` when not attempted. |
+| `serverLatency` | number \| null | Total elapsed milliseconds (one decimal, retries included) for `GET /models`. |
+| `generationLatency` | number \| null | Total elapsed milliseconds (one decimal, retries included) for the completion probe. `null` when not attempted. |
 | `error` | string | Only present when exit code is 1. |
 
 `connected: false` with exit 0 is valid: the endpoint lacks `/models` but completions work. Check the exit code or `generationWorks`, not `connected`.

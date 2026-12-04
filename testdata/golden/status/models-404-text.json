@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "stdout": "Base URL: {{BASE}}/no-models\nModel:    test-model\nAPI key:  default (local)\nConfig:   {{CWD}}/.config/zaid/config.toml (not found)\n\n⚠ Models request failed  404 nope\n✓ Generation works\n",
+  "stdout": "Base URL: {{BASE}}/no-models\nModel:    test-model\nAPI key:  default (local)\nConfig:   {{CWD}}/.config/zaid/config.toml (not found)\n\n⚠ Models request failed  404 nope\n✓ Generation works       {{LATENCY}}\n",
   "stderr": "",
   "requests": [
     {

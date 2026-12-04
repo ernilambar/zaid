@@ -33,6 +33,9 @@ var (
 	sessionRE       = regexp.MustCompile(`^ses_[0-9a-f]{32}$`)
 	caseIDRE        = regexp.MustCompile(`^/c/(\d+)/([^/?]+)`)
 	htmlUnescaper   = strings.NewReplacer(`\u003c`, "<", `\u003e`, ">", `\u0026`, "&")
+	// Status latencies vary per run; collapse them so goldens stay stable.
+	jsonLatencyRE = regexp.MustCompile(`"(serverLatency|generationLatency)":-?[0-9]+(?:\.[0-9]+)?`)
+	textLatencyRE = regexp.MustCompile(`[0-9]+\.[0-9]+ms`)
 
 	defaultEnv = map[string]string{"ZAID_BASE_URL": "{{BASE}}/ok", "ZAID_MODEL": "test-model"}
 	gitEnv     = []string{
@@ -404,10 +407,16 @@ func runCase(t *testing.T, bin string, spec contractCase, id string, srv *mockSe
 
 	return caseResult{
 		ExitCode: cmd.ProcessState.ExitCode(),
-		Stdout:   norm(stdout.String()),
+		Stdout:   normalizeLatency(norm(stdout.String())),
 		Stderr:   norm(stderr.String()),
 		Requests: requests,
 	}
+}
+
+// normalizeLatency replaces measured durations with stable placeholders.
+func normalizeLatency(s string) string {
+	s = jsonLatencyRE.ReplaceAllString(s, `"$1":0`)
+	return textLatencyRE.ReplaceAllString(s, "{{LATENCY}}")
 }
 
 func indexOf(list []string, s string) int {

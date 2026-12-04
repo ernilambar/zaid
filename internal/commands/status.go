@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"slices"
+	"strconv"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -17,16 +19,28 @@ import (
 // Nullable fields are null when their check did not run. Error (not prefixed)
 // is present iff the exit code is 1.
 type statusPayload struct {
-	BaseURL         string  `json:"baseUrl"`
-	ConfiguredModel *string `json:"configuredModel"`
-	APIKey          string  `json:"apiKey"`
-	ConfigPath      string  `json:"configPath"`
-	ConfigExists    bool    `json:"configExists"`
-	Connected       bool    `json:"connected"`
-	ModelCount      *int    `json:"modelCount"`
-	ModelListed     *bool   `json:"modelListed"`
-	GenerationWorks *bool   `json:"generationWorks"`
-	Error           string  `json:"error,omitempty"`
+	BaseURL           string   `json:"baseUrl"`
+	ConfiguredModel   *string  `json:"configuredModel"`
+	APIKey            string   `json:"apiKey"`
+	ConfigPath        string   `json:"configPath"`
+	ConfigExists      bool     `json:"configExists"`
+	Connected         bool     `json:"connected"`
+	ModelCount        *int     `json:"modelCount"`
+	ModelListed       *bool    `json:"modelListed"`
+	GenerationWorks   *bool    `json:"generationWorks"`
+	ServerLatency     *float64 `json:"serverLatency"`
+	GenerationLatency *float64 `json:"generationLatency"`
+	Error             string   `json:"error,omitempty"`
+}
+
+// elapsedMS returns d in milliseconds, rounded to one decimal.
+func elapsedMS(d time.Duration) float64 {
+	return math.Round(float64(d)/float64(time.Millisecond)*10) / 10
+}
+
+// latencyText renders milliseconds for the text checklist.
+func latencyText(ms float64) string {
+	return strconv.FormatFloat(ms, 'f', 1, 64) + "ms"
 }
 
 // modelsTimeout bounds GET /models, retries included.
@@ -125,8 +139,11 @@ func Status(s *cli.IO) *cobra.Command {
 
 		sp := s.StartSpinner("Connecting...", jsonOut)
 		modelsCtx, cancelModels := context.WithTimeout(cmd.Context(), modelsTimeout)
+		modelStart := time.Now()
 		models, err := client.Models(modelsCtx)
 		cancelModels()
+		serverLatency := elapsedMS(time.Since(modelStart))
+		payload.ServerLatency = &serverLatency
 		sp.Stop()
 
 		var apiErr *ai.APIError
@@ -135,7 +152,7 @@ func Status(s *cli.IO) *cobra.Command {
 			payload.Connected = true
 			count := len(models)
 			payload.ModelCount = &count
-			check(s.Green, "✓", "Server reachable", "")
+			check(s.Green, "✓", "Server reachable", latencyText(serverLatency))
 			if cfg.Model != "" {
 				listed := slices.Contains(models, cfg.Model)
 				payload.ModelListed = &listed
@@ -161,9 +178,12 @@ func Status(s *cli.IO) *cobra.Command {
 		if cfg.Model != "" {
 			sp = s.StartSpinner("Generating...", jsonOut)
 			probeCtx, cancelProbe := context.WithTimeout(cmd.Context(), probeTimeout)
+			probeStart := time.Now()
 			res, err := client.Complete(probeCtx, probeRequest())
 			cancelProbe()
 			sp.Stop()
+			generationLatency := elapsedMS(time.Since(probeStart))
+			payload.GenerationLatency = &generationLatency
 
 			works := err == nil && res.Content != ""
 			payload.GenerationWorks = &works
@@ -175,7 +195,7 @@ func Status(s *cli.IO) *cobra.Command {
 				check(s.Red, "✗", "Generation failed", msg)
 				return finish(msg)
 			}
-			check(s.Green, "✓", "Generation works", "")
+			check(s.Green, "✓", "Generation works", latencyText(generationLatency))
 		}
 
 		if jsonOut {

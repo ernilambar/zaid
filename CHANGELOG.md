@@ -1,5 +1,8 @@
 # Changelog
 
+## X.X.X - YYYY-MM-DD
+- Changed: status shows request latency, and --json adds serverLatency and generationLatency
+
 ## 3.0.3 - 2026-12-01
 - Added: render streamed Markdown on color terminals, with aligned tables; piped output stays raw
 - Changed: summarize keeps paragraph breaks in the extracted article text

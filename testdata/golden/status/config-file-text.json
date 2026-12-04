@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "stdout": "Base URL: {{BASE}}/ok\nModel:    file-model\nAPI key:  default (local)\nConfig:   {{CWD}}/.config/zaid/config.toml (exists)\n\n✓ Server reachable\n⚠ Model not listed       file-model is not in /models\n✓ Generation works\n",
+  "stdout": "Base URL: {{BASE}}/ok\nModel:    file-model\nAPI key:  default (local)\nConfig:   {{CWD}}/.config/zaid/config.toml (exists)\n\n✓ Server reachable       {{LATENCY}}\n⚠ Model not listed       file-model is not in /models\n✓ Generation works       {{LATENCY}}\n",
   "stderr": "",
   "requests": [
     {
