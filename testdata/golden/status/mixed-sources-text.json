@@ -1,0 +1,36 @@
+{
+  "exitCode": 0,
+  "stdout": "Base URL: {{BASE}}/ok (file)\nModel:    env-model (env)\nAPI key:  set (file)\nConfig:   {{CWD}}/.config/zaid/config.toml (exists)\n\n✓ Server reachable       {{LATENCY}}\n⚠ Model not listed       env-model is not in /models\n✓ Generation works       {{LATENCY}}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/ok/models",
+      "headers": {
+        "authorization": "Bearer file-key",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer file-key",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "env-model",
+        "stream": false,
+        "temperature": 0,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK"
+          }
+        ]
+      }
+    }
+  ]
+}

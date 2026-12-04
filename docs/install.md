@@ -139,7 +139,7 @@ export ZAID_MODEL="llama3.1"
 zaid status
 ```
 
-`zaid status` reports the configured model from the environment or the config file and does not take a `--model` flag — change the configured model to probe a different one.
+`zaid status` reports the configured model from the environment or the config file and does not take a `--model` flag — change the configured model to probe a different one. It labels each setting with its source (`env` or `file`).
 
 ## Shell completion
 

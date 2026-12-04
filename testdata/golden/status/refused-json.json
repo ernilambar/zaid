@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "{\"baseUrl\":\"{{REFUSED}}\",\"configuredModel\":\"test-model\",\"apiKey\":\"default\",\"configPath\":\"{{CWD}}/.config/zaid/config.toml\",\"configExists\":false,\"connected\":false,\"modelCount\":null,\"modelListed\":null,\"generationWorks\":null,\"serverLatency\":0,\"generationLatency\":null,\"error\":\"Get \\\"{{REFUSED}}/models\\\": dial tcp {{REFUSED_ADDR}}: connect: connection refused\"}\n",
+  "stdout": "{\"baseUrl\":\"{{REFUSED}}\",\"baseUrlSource\":\"env\",\"configuredModel\":\"test-model\",\"configuredModelSource\":\"env\",\"apiKey\":\"default\",\"apiKeySource\":\"default\",\"configPath\":\"{{CWD}}/.config/zaid/config.toml\",\"configExists\":false,\"connected\":false,\"modelCount\":null,\"modelListed\":null,\"generationWorks\":null,\"serverLatency\":0,\"generationLatency\":null,\"error\":\"Get \\\"{{REFUSED}}/models\\\": dial tcp {{REFUSED_ADDR}}: connect: connection refused\"}\n",
   "stderr": "",
   "requests": []
 }

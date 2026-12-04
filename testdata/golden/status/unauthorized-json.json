@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "{\"baseUrl\":\"{{BASE}}/unauthorized\",\"configuredModel\":\"test-model\",\"apiKey\":\"default\",\"configPath\":\"{{CWD}}/.config/zaid/config.toml\",\"configExists\":false,\"connected\":false,\"modelCount\":null,\"modelListed\":null,\"generationWorks\":false,\"serverLatency\":0,\"generationLatency\":0,\"error\":\"401 Invalid API key\"}\n",
+  "stdout": "{\"baseUrl\":\"{{BASE}}/unauthorized\",\"baseUrlSource\":\"env\",\"configuredModel\":\"test-model\",\"configuredModelSource\":\"env\",\"apiKey\":\"default\",\"apiKeySource\":\"default\",\"configPath\":\"{{CWD}}/.config/zaid/config.toml\",\"configExists\":false,\"connected\":false,\"modelCount\":null,\"modelListed\":null,\"generationWorks\":false,\"serverLatency\":0,\"generationLatency\":0,\"error\":\"401 Invalid API key\"}\n",
   "stderr": "",
   "requests": [
     {

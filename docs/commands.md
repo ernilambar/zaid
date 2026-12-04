@@ -222,17 +222,17 @@ ZAID_MODEL=gpt-4o-mini zaid status
 `status` has no `--model` flag; it checks `ZAID_MODEL` from the environment or the config file and does not require one. Runs `GET /models` (5s limit), then, when a model is set, sends one short completion (`"Reply with OK"`, 60s limit). With `ZAID_REASONING_EFFORT` set, the probe sends that effort and no temperature. It uses a handful of tokens.
 
 ```
-Base URL: http://localhost:1234/v1
-Model:    gpt-4o-mini
-API key:  default (local)
-Config:   /home/you/.config/zaid/config.toml (not found)
+Base URL: http://localhost:1234/v1 (env)
+Model:    gpt-4o-mini (file)
+API key:  set (env)
+Config:   /home/you/.config/zaid/config.toml (exists)
 
 ✓ Server reachable       12.3ms
 ✓ Model listed
 ✓ Generation works       48.7ms
 ```
 
-The `Config` line shows the config file path that was resolved (see the lookup order in [install.md](install.md#config-file)) and whether a file exists there. The path is printed even when the settings come from environment variables and the file is absent.
+Each setting shows where its value came from: `env` or `file`. An API key that is not configured shows `default (local)` instead. The `Config` line shows the config file path that was resolved (see the lookup order in [install.md](install.md#config-file)) and whether a file exists there. The path is printed even when the settings come from environment variables and the file is absent.
 
 **Exit code:**
 
@@ -248,14 +248,17 @@ A model missing from `/models`, or a `/models` HTTP error when `ZAID_MODEL` is s
 **JSON output:**
 
 ```json
-{ "baseUrl": "http://localhost:1234/v1", "configuredModel": "gpt-4o-mini", "apiKey": "default", "configPath": "/home/you/.config/zaid/config.toml", "configExists": false, "connected": true, "modelCount": 12, "modelListed": true, "generationWorks": true, "serverLatency": 12.3, "generationLatency": 48.7 }
+{ "baseUrl": "http://localhost:1234/v1", "baseUrlSource": "env", "configuredModel": "gpt-4o-mini", "configuredModelSource": "file", "apiKey": "set", "apiKeySource": "env", "configPath": "/home/you/.config/zaid/config.toml", "configExists": true, "connected": true, "modelCount": 12, "modelListed": true, "generationWorks": true, "serverLatency": 12.3, "generationLatency": 48.7 }
 ```
 
 | Field | Type | Meaning |
 |---|---|---|
 | `baseUrl` | string | `ZAID_BASE_URL`. |
+| `baseUrlSource` | string | Where `baseUrl` came from: `"env"` or `"file"`. |
 | `configuredModel` | string \| null | `ZAID_MODEL`, else `null`. |
+| `configuredModelSource` | string \| null | Where `configuredModel` came from: `"env"`, `"file"`, or `null` when no model is set. |
 | `apiKey` | string | `"set"` when `ZAID_API_KEY` is set, `"default"` when zaid sends `local`. Never the key itself. |
+| `apiKeySource` | string | Where the API key came from: `"env"`, `"file"`, or `"default"`. |
 | `configPath` | string | Resolved config file path. Empty when `HOME` is unset and no `ZAID_CONFIG`/`XDG_CONFIG_HOME` applies. |
 | `configExists` | boolean | Whether a regular file exists at `configPath`. |
 | `connected` | boolean | Whether `GET /models` returned 2xx. |

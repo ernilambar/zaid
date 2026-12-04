@@ -19,18 +19,21 @@ import (
 // Nullable fields are null when their check did not run. Error (not prefixed)
 // is present iff the exit code is 1.
 type statusPayload struct {
-	BaseURL           string   `json:"baseUrl"`
-	ConfiguredModel   *string  `json:"configuredModel"`
-	APIKey            string   `json:"apiKey"`
-	ConfigPath        string   `json:"configPath"`
-	ConfigExists      bool     `json:"configExists"`
-	Connected         bool     `json:"connected"`
-	ModelCount        *int     `json:"modelCount"`
-	ModelListed       *bool    `json:"modelListed"`
-	GenerationWorks   *bool    `json:"generationWorks"`
-	ServerLatency     *float64 `json:"serverLatency"`
-	GenerationLatency *float64 `json:"generationLatency"`
-	Error             string   `json:"error,omitempty"`
+	BaseURL               string     `json:"baseUrl"`
+	BaseURLSource         ai.Source  `json:"baseUrlSource"`
+	ConfiguredModel       *string    `json:"configuredModel"`
+	ConfiguredModelSource *ai.Source `json:"configuredModelSource"`
+	APIKey                string     `json:"apiKey"`
+	APIKeySource          ai.Source  `json:"apiKeySource"`
+	ConfigPath            string     `json:"configPath"`
+	ConfigExists          bool       `json:"configExists"`
+	Connected             bool       `json:"connected"`
+	ModelCount            *int       `json:"modelCount"`
+	ModelListed           *bool      `json:"modelListed"`
+	GenerationWorks       *bool      `json:"generationWorks"`
+	ServerLatency         *float64   `json:"serverLatency"`
+	GenerationLatency     *float64   `json:"generationLatency"`
+	Error                 string     `json:"error,omitempty"`
 }
 
 // elapsedMS returns d in milliseconds, rounded to one decimal.
@@ -80,14 +83,27 @@ func Status(s *cli.IO) *cobra.Command {
 			return s.Fail(jsonOut, err.Error())
 		}
 
-		cfg.Model = ai.Lookup(ai.SettingModel)
+		model, modelSource := ai.LookupWithSource(ai.SettingModel)
+		cfg.Model = model
 
-		payload := statusPayload{BaseURL: cfg.BaseURL, APIKey: "set"}
+		_, baseURLSource := ai.LookupWithSource(ai.SettingBaseURL)
+		apiKey, apiKeySource := ai.LookupWithSource(ai.SettingAPIKey)
+		if apiKey == "" {
+			apiKeySource = ai.SourceDefault
+		}
+
+		payload := statusPayload{
+			BaseURL:       cfg.BaseURL,
+			BaseURLSource: baseURLSource,
+			APIKey:        "set",
+			APIKeySource:  apiKeySource,
+		}
 		payload.ConfigPath, payload.ConfigExists = ai.ConfigFile()
 		if cfg.Model != "" {
 			payload.ConfiguredModel = &cfg.Model
+			payload.ConfiguredModelSource = &modelSource
 		}
-		if ai.Lookup(ai.SettingAPIKey) == "" {
+		if apiKey == "" {
 			payload.APIKey = "default"
 		}
 
@@ -111,17 +127,25 @@ func Status(s *cli.IO) *cobra.Command {
 		}
 
 		if !jsonOut {
-			s.Println("Base URL: " + cfg.BaseURL)
+			source := func(source ai.Source) string {
+				if source == "" {
+					return ""
+				}
+				return " " + s.Dim("("+string(source)+")")
+			}
+			s.Println("Base URL: " + cfg.BaseURL + source(baseURLSource))
 			model := cfg.Model
 			if model == "" {
 				model = s.Dim("not set")
+			} else {
+				model += source(modelSource)
 			}
 			s.Println("Model:    " + model)
-			apiKey := "set"
+			apiKeyText := "set" + source(apiKeySource)
 			if payload.APIKey == "default" {
-				apiKey = "default (" + ai.DefaultAPIKey + ")"
+				apiKeyText = "default (" + ai.DefaultAPIKey + ")"
 			}
-			s.Println("API key:  " + apiKey)
+			s.Println("API key:  " + apiKeyText)
 			config := s.Dim("unavailable")
 			if payload.ConfigPath != "" {
 				state := s.Yellow("not found")

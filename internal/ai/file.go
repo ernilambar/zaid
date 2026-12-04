@@ -57,6 +57,17 @@ func ConfigFile() (path string, exists bool) {
 // Setting names one endpoint setting by its environment variable.
 type Setting string
 
+// Source reports which layer supplied an endpoint setting.
+type Source string
+
+// Setting sources. The zero value means the setting was not set; API key
+// callers use SourceDefault for the built-in fallback.
+const (
+	SourceEnv     Source = "env"
+	SourceFile    Source = "file"
+	SourceDefault Source = "default"
+)
+
 // Endpoint settings that Lookup resolves, env first, then the config file.
 const (
 	SettingBaseURL         Setting = "ZAID_BASE_URL"
@@ -69,27 +80,37 @@ const (
 // file value for the same setting. File errors are ignored here: every command
 // calls RequireBaseURL before any value is used, and that reports them.
 func Lookup(s Setting) string {
+	value, _ := LookupWithSource(s)
+	return value
+}
+
+// LookupWithSource is Lookup plus the layer that supplied the value. An unset
+// setting returns an empty value and an empty source.
+func LookupWithSource(s Setting) (string, Source) {
 	if v := os.Getenv(string(s)); v != "" {
-		return v
+		return v, SourceEnv
 	}
 
 	cfg, err := loadFile()
 	if err != nil {
-		return ""
+		return "", ""
 	}
 
+	var value string
 	switch s {
 	case SettingBaseURL:
-		return cfg.BaseURL
+		value = cfg.BaseURL
 	case SettingAPIKey:
-		return cfg.APIKey
+		value = cfg.APIKey
 	case SettingModel:
-		return cfg.Model
+		value = cfg.Model
 	case SettingReasoningEffort:
-		return cfg.ReasoningEffort
+		value = cfg.ReasoningEffort
 	}
-
-	return ""
+	if value == "" {
+		return "", ""
+	}
+	return value, SourceFile
 }
 
 // fileCache holds the last loadFile result, keyed by path, so one run reads and

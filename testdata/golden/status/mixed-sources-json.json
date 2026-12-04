@@ -1,0 +1,36 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"baseUrl\":\"{{BASE}}/ok\",\"baseUrlSource\":\"file\",\"configuredModel\":\"env-model\",\"configuredModelSource\":\"env\",\"apiKey\":\"set\",\"apiKeySource\":\"file\",\"configPath\":\"{{CWD}}/.config/zaid/config.toml\",\"configExists\":true,\"connected\":true,\"modelCount\":3,\"modelListed\":false,\"generationWorks\":true,\"serverLatency\":0,\"generationLatency\":0}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/ok/models",
+      "headers": {
+        "authorization": "Bearer file-key",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/ok/chat/completions",
+      "headers": {
+        "authorization": "Bearer file-key",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "env-model",
+        "stream": false,
+        "temperature": 0,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK"
+          }
+        ]
+      }
+    }
+  ]
+}

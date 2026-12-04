@@ -133,6 +133,8 @@
   { "name": "status/api-key-text", "args": ["status"], "env": { "ZAID_API_KEY": "sk-test-secret" } },
   { "name": "status/config-file-text", "args": ["status"], "env": { "ZAID_BASE_URL": null, "ZAID_MODEL": null }, "config": "base_url = \"{{BASE}}/ok\"\nmodel = \"file-model\"\n" },
   { "name": "status/config-file-json", "args": ["status", "--json"], "env": { "ZAID_BASE_URL": null, "ZAID_MODEL": null }, "config": "base_url = \"{{BASE}}/ok\"\nmodel = \"file-model\"\n" },
+  { "name": "status/mixed-sources-text", "args": ["status"], "env": { "ZAID_BASE_URL": null, "ZAID_MODEL": "env-model", "ZAID_API_KEY": null }, "config": "base_url = \"{{BASE}}/ok\"\napi_key = \"file-key\"\nmodel = \"file-model\"\n" },
+  { "name": "status/mixed-sources-json", "args": ["status", "--json"], "env": { "ZAID_BASE_URL": null, "ZAID_MODEL": "env-model", "ZAID_API_KEY": null }, "config": "base_url = \"{{BASE}}/ok\"\napi_key = \"file-key\"\nmodel = \"file-model\"\n" },
   { "name": "status/model-missing-json", "args": ["status", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/chat-fails", "ZAID_MODEL": "ghost" } },
   { "name": "status/model-missing-text", "args": ["status"], "env": { "ZAID_BASE_URL": "{{BASE}}/chat-fails", "ZAID_MODEL": "ghost" } },
   { "name": "status/generation-fails-json", "args": ["status", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/chat-fails" } },

@@ -2,6 +2,7 @@
 
 ## X.X.X - YYYY-MM-DD
 - Changed: status shows request latency, and --json adds serverLatency and generationLatency
+- Changed: status shows whether each setting came from the environment, the config file, or the default
 
 ## 3.0.3 - 2026-12-01
 - Added: render streamed Markdown on color terminals, with aligned tables; piped output stays raw

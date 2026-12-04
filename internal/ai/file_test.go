@@ -178,6 +178,69 @@ func TestLookup(t *testing.T) {
 	})
 }
 
+func TestLookupWithSource(t *testing.T) {
+	body := validBody
+
+	tests := []struct {
+		name       string
+		setup      func(t *testing.T)
+		setting    Setting
+		wantValue  string
+		wantSource Source
+	}{
+		{
+			name:    "unset",
+			setup:   func(t *testing.T) { t.Helper(); isolate(t) },
+			setting: SettingModel,
+		},
+		{
+			name: "env",
+			setup: func(t *testing.T) {
+				t.Helper()
+				isolate(t)
+				t.Setenv("ZAID_MODEL", "env-model")
+			},
+			setting:    SettingModel,
+			wantValue:  "env-model",
+			wantSource: SourceEnv,
+		},
+		{
+			name: "file",
+			setup: func(t *testing.T) {
+				t.Helper()
+				isolate(t)
+				t.Setenv("ZAID_CONFIG", writeConfig(t, body))
+			},
+			setting:    SettingModel,
+			wantValue:  "file-model",
+			wantSource: SourceFile,
+		},
+		{
+			name: "env beats file",
+			setup: func(t *testing.T) {
+				t.Helper()
+				isolate(t)
+				t.Setenv("ZAID_CONFIG", writeConfig(t, body))
+				t.Setenv("ZAID_MODEL", "env-model")
+			},
+			setting:    SettingModel,
+			wantValue:  "env-model",
+			wantSource: SourceEnv,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			tt.setup(t)
+
+			gotValue, gotSource := LookupWithSource(tt.setting)
+			if gotValue != tt.wantValue || gotSource != tt.wantSource {
+				t.Errorf("LookupWithSource(%q) = %q, %q, want %q, %q", tt.setting, gotValue, gotSource, tt.wantValue, tt.wantSource)
+			}
+		})
+	}
+}
+
 func TestLoadFile(t *testing.T) {
 	found := fileConfig{BaseURL: "http://file:1/v1", APIKey: "sk-file", Model: "file-model", ReasoningEffort: "low"}
 
