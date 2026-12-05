@@ -46,14 +46,16 @@ jobs:
       # against the nearest earlier tag in this tag's history.
       - name: Build release notes
         run: |
-          notes="${RUNNER_TEMP}/notes.md"
-          npx --yes @nilambar/flatlog@2 get-release-notes "${GITHUB_REF_NAME#v}" > "${notes}"
-          test -s "${notes}"
+          notes="$(npx --yes @nilambar/flatlog@2 get-release-notes "${GITHUB_REF_NAME#v}")"
+          [ -n "${notes}" ] || { echo "no notes for ${GITHUB_REF_NAME#v}" >&2; exit 1; }
           prev="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
-          if [ -n "${prev}" ]; then
-            printf '\n**Full diff:** %s/%s/compare/%s...%s\n' \
-              "${GITHUB_SERVER_URL}" "${GITHUB_REPOSITORY}" "${prev}" "${GITHUB_REF_NAME}" >> "${notes}"
-          fi
+          {
+            printf '%s\n' "${notes}"
+            if [ -n "${prev}" ] && [ "${prev}" != "${GITHUB_REF_NAME}" ]; then
+              printf '\n**Full diff:** %s/%s/compare/%s...%s\n' \
+                "${GITHUB_SERVER_URL}" "${GITHUB_REPOSITORY}" "${prev}" "${GITHUB_REF_NAME}"
+            fi
+          } > "${RUNNER_TEMP}/notes.md"
 
       - name: Attach binary to GitHub Release
         uses: softprops/action-gh-release@v2
