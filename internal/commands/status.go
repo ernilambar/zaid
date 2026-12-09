@@ -41,9 +41,20 @@ func elapsedMS(d time.Duration) float64 {
 	return math.Round(float64(d)/float64(time.Millisecond)*10) / 10
 }
 
-// latencyText renders milliseconds for the text checklist.
+// latencyText renders milliseconds for the text checklist as whole units,
+// with no decimal part: milliseconds under a second, seconds otherwise, so
+// a slow generation reads as "13s" instead of "12500.0ms".
 func latencyText(ms float64) string {
-	return strconv.FormatFloat(ms, 'f', 1, 64) + "ms"
+	rounded := math.Round(ms)
+	if rounded >= 1000 {
+		return strconv.FormatFloat(math.Round(rounded/1000), 'f', 0, 64) + "s"
+	}
+	return strconv.FormatFloat(rounded, 'f', 0, 64) + "ms"
+}
+
+// withLatency appends the measured duration to a checklist detail.
+func withLatency(msg string, ms float64) string {
+	return msg + " (" + latencyText(ms) + ")"
 }
 
 // modelsTimeout bounds GET /models, retries included.
@@ -188,14 +199,14 @@ func Status(s *cli.IO) *cobra.Command {
 			}
 		case errors.As(err, &apiErr) && cfg.Model != "":
 			// /models is optional for many providers; the probe decides.
-			check(s.Yellow, "⚠", "Models request failed", ai.Message(err))
+			check(s.Yellow, "⚠", "Models request failed", withLatency(ai.Message(err), serverLatency))
 		case errors.As(err, &apiErr):
 			msg := ai.Message(err)
-			check(s.Red, "✗", "Models request failed", msg)
+			check(s.Red, "✗", "Models request failed", withLatency(msg, serverLatency))
 			return finish(msg)
 		default:
 			msg := timeoutMessage(err, modelsTimeout, "")
-			check(s.Red, "✗", "Server unreachable", msg)
+			check(s.Red, "✗", "Server unreachable", withLatency(msg, serverLatency))
 			return finish(msg)
 		}
 
@@ -216,7 +227,7 @@ func Status(s *cli.IO) *cobra.Command {
 				if err != nil {
 					msg = timeoutMessage(err, probeTimeout, "; a local server may still be loading the model")
 				}
-				check(s.Red, "✗", "Generation failed", msg)
+				check(s.Red, "✗", "Generation failed", withLatency(msg, generationLatency))
 				return finish(msg)
 			}
 			check(s.Green, "✓", "Generation works", latencyText(generationLatency))

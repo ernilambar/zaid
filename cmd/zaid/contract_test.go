@@ -35,7 +35,7 @@ var (
 	htmlUnescaper   = strings.NewReplacer(`\u003c`, "<", `\u003e`, ">", `\u0026`, "&")
 	// Status latencies vary per run; collapse them so goldens stay stable.
 	jsonLatencyRE = regexp.MustCompile(`"(serverLatency|generationLatency)":-?[0-9]+(?:\.[0-9]+)?`)
-	textLatencyRE = regexp.MustCompile(`[0-9]+\.[0-9]+ms`)
+	textLatencyRE = regexp.MustCompile(`(?m)([0-9]+(?:ms|s))(\)?)$`)
 
 	defaultEnv = map[string]string{"ZAID_BASE_URL": "{{BASE}}/ok", "ZAID_MODEL": "test-model"}
 	gitEnv     = []string{
@@ -416,7 +416,7 @@ func runCase(t *testing.T, bin string, spec contractCase, id string, srv *mockSe
 // normalizeLatency replaces measured durations with stable placeholders.
 func normalizeLatency(s string) string {
 	s = jsonLatencyRE.ReplaceAllString(s, `"$1":0`)
-	return textLatencyRE.ReplaceAllString(s, "{{LATENCY}}")
+	return textLatencyRE.ReplaceAllString(s, "{{LATENCY}}${2}")
 }
 
 func indexOf(list []string, s string) int {

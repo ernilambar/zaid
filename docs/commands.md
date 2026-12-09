@@ -227,12 +227,14 @@ Model:    gpt-4o-mini (file)
 API key:  set (env)
 Config:   /home/you/.config/zaid/config.toml (exists)
 
-✓ Server reachable       12.3ms
+✓ Server reachable       12ms
 ✓ Model listed
-✓ Generation works       48.7ms
+✓ Generation works       1s
 ```
 
 Each setting shows where its value came from: `env` or `file`. An API key that is not configured shows `default (local)` instead. The `Config` line shows the config file path that was resolved (see the lookup order in [install.md](install.md#config-file)) and whether a file exists there. The path is printed even when the settings come from environment variables and the file is absent.
+
+The checklist also shows how long each request took, as whole units with no decimal part: milliseconds under a second, seconds at or above it (for example `1s`). Failed checks show their duration too, in parentheses after the error.
 
 **Exit code:**
 

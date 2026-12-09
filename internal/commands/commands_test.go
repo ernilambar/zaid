@@ -52,6 +52,29 @@ func TestStatusFlags(t *testing.T) {
 	}
 }
 
+func TestLatencyText(t *testing.T) {
+	cases := []struct {
+		ms   float64
+		want string
+	}{
+		{0, "0ms"},
+		{12.34, "12ms"},
+		{12.6, "13ms"},
+		{999.4, "999ms"},
+		{999.6, "1s"},
+		{1000, "1s"},
+		{12400, "12s"},
+	}
+	for _, tc := range cases {
+		if got := latencyText(tc.ms); got != tc.want {
+			t.Errorf("latencyText(%v) = %q, want %q", tc.ms, got, tc.want)
+		}
+	}
+	if got, want := withLatency("boom", 1200), "boom (1s)"; got != want {
+		t.Errorf("withLatency = %q, want %q", got, want)
+	}
+}
+
 func TestInvalidChoices(t *testing.T) {
 	cases := [][]string{
 		{"shell-cmd", "list files", "--os", "beos"},

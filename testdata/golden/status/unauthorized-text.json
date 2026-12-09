@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "Base URL: {{BASE}}/unauthorized (env)\nModel:    test-model (env)\nAPI key:  default (local)\nConfig:   {{CWD}}/.config/zaid/config.toml (not found)\n\n⚠ Models request failed  401 Invalid API key\n✗ Generation failed      401 Invalid API key\n",
+  "stdout": "Base URL: {{BASE}}/unauthorized (env)\nModel:    test-model (env)\nAPI key:  default (local)\nConfig:   {{CWD}}/.config/zaid/config.toml (not found)\n\n⚠ Models request failed  401 Invalid API key ({{LATENCY}})\n✗ Generation failed      401 Invalid API key ({{LATENCY}})\n",
   "stderr": "",
   "requests": [
     {

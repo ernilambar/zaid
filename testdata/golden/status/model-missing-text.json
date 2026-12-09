@@ -1,6 +1,6 @@
 {
   "exitCode": 1,
-  "stdout": "Base URL: {{BASE}}/chat-fails (env)\nModel:    ghost (env)\nAPI key:  default (local)\nConfig:   {{CWD}}/.config/zaid/config.toml (not found)\n\n✓ Server reachable       {{LATENCY}}\n⚠ Model not listed       ghost is not in /models\n✗ Generation failed      404 model ghost does not exist\n",
+  "stdout": "Base URL: {{BASE}}/chat-fails (env)\nModel:    ghost (env)\nAPI key:  default (local)\nConfig:   {{CWD}}/.config/zaid/config.toml (not found)\n\n✓ Server reachable       {{LATENCY}}\n⚠ Model not listed       ghost is not in /models\n✗ Generation failed      404 model ghost does not exist ({{LATENCY}})\n",
   "stderr": "",
   "requests": [
     {
