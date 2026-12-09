@@ -1,0 +1,34 @@
+name: Build environment
+description: Install Go with dependency caching, and optionally Node with the npm download cache.
+
+inputs:
+  node:
+    description: '"true" to install Node and cache npm downloads used by npx tools.'
+    default: "false"
+  flatlog-version:
+    description: flatlog version whose npm cache entry is reused; must match the npx pin.
+    default: "2.1.0"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Go
+      uses: actions/setup-go@v7
+      with:
+        go-version-file: go.mod
+        cache: true
+
+    - name: Set up Node
+      if: inputs.node == 'true'
+      uses: actions/setup-node@v7
+      with:
+        node-version: "24"
+
+    # npx --yes downloads flatlog from the registry on every run without this.
+    - name: Cache npx downloads
+      if: inputs.node == 'true'
+      uses: actions/cache@v6
+      with:
+        path: ~/.npm
+        key: npm-${{ runner.os }}-flatlog-${{ inputs.flatlog-version }}
+        restore-keys: npm-${{ runner.os }}-

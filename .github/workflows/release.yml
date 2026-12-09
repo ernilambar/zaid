@@ -10,29 +10,28 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build-release:
     runs-on: macos-15
     timeout-minutes: 15
+    permissions:
+      contents: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Full history so the previous release tag can be resolved.
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Set up Go
-        uses: actions/setup-go@v5
+      - name: Set up build environment
+        uses: ./.github/actions/setup
         with:
-          go-version-file: go.mod
-          cache: true
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "24"
+          node: "true"
+          # Must match the flatlog pin in the release-notes step.
+          flatlog-version: "2.1.0"
 
       # The Go linker ad-hoc signs darwin/arm64 binaries; verified below.
       - name: Build
@@ -63,7 +62,7 @@ jobs:
           } > "${RUNNER_TEMP}/release-notes.md"
 
       - name: Attach binary to GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: dist/*
           body_path: ${{ runner.temp }}/release-notes.md
