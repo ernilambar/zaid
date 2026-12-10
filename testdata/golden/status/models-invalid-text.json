@@ -1,0 +1,36 @@
+{
+  "exitCode": 0,
+  "stdout": "Base URL: {{BASE}}/bad-models (env)\nModel:    test-model (env)\nAPI key:  default (local)\nConfig:   {{CWD}}/.config/zaid/config.toml (not found)\n\n⚠ Models request failed  unexpected /models response: invalid character '<' looking for beginning of value ({{LATENCY}})\n✓ Generation works       {{LATENCY}}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/bad-models/models",
+      "headers": {
+        "authorization": "Bearer local",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/bad-models/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK"
+          }
+        ]
+      }
+    }
+  ]
+}

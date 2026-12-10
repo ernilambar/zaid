@@ -1,5 +1,8 @@
 # Changelog
 
+## X.X.X - YYYY-MM-DD
+- Fixed: status now checks generation when /models is missing, key-protected, or returns non-JSON
+
 ## 3.0.4 - 2026-12-09
 - Changed: status shows how long each request took, and --json adds serverLatency and generationLatency
 - Changed: status shows whether each setting came from the environment, the config file, or the default

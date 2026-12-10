@@ -1,0 +1,36 @@
+{
+  "exitCode": 0,
+  "stdout": "Base URL: {{BASE}}/models-unauthorized (env)\nModel:    test-model (env)\nAPI key:  default (local)\nConfig:   {{CWD}}/.config/zaid/config.toml (not found)\n\n⚠ Models request failed  401 Invalid API key ({{LATENCY}})\n✓ Generation works       {{LATENCY}}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/models-unauthorized/models",
+      "headers": {
+        "authorization": "Bearer local",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/models-unauthorized/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK"
+          }
+        ]
+      }
+    }
+  ]
+}

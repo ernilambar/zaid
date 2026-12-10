@@ -181,7 +181,6 @@ func Status(s *cli.IO) *cobra.Command {
 		payload.ServerLatency = &serverLatency
 		sp.Stop()
 
-		var apiErr *ai.APIError
 		switch {
 		case err == nil:
 			payload.Connected = true
@@ -197,16 +196,20 @@ func Status(s *cli.IO) *cobra.Command {
 					check(s.Yellow, "⚠", "Model not listed", cfg.Model+" is not in /models")
 				}
 			}
-		case errors.As(err, &apiErr) && cfg.Model != "":
-			// /models is optional for many providers; the probe decides.
-			check(s.Yellow, "⚠", "Models request failed", withLatency(ai.Message(err), serverLatency))
-		case errors.As(err, &apiErr):
-			msg := ai.Message(err)
-			check(s.Red, "✗", "Models request failed", withLatency(msg, serverLatency))
-			return finish(msg)
+		case cfg.Model != "":
+			// /models is optional: some providers omit it, protect it with an
+			// API key, or return non-JSON. Any failure here is a warning; the
+			// generation probe decides whether the endpoint works.
+			msg := timeoutMessage(err, modelsTimeout, "")
+			check(s.Yellow, "⚠", "Models request failed", withLatency(msg, serverLatency))
 		default:
 			msg := timeoutMessage(err, modelsTimeout, "")
-			check(s.Red, "✗", "Server unreachable", withLatency(msg, serverLatency))
+			label := "Server unreachable"
+			var apiErr *ai.APIError
+			if errors.As(err, &apiErr) {
+				label = "Models request failed"
+			}
+			check(s.Red, "✗", label, withLatency(msg, serverLatency))
 			return finish(msg)
 		}
 

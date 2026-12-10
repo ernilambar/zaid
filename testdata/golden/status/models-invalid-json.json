@@ -1,0 +1,36 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"baseUrl\":\"{{BASE}}/bad-models\",\"baseUrlSource\":\"env\",\"configuredModel\":\"test-model\",\"configuredModelSource\":\"env\",\"apiKey\":\"default\",\"apiKeySource\":\"default\",\"configPath\":\"{{CWD}}/.config/zaid/config.toml\",\"configExists\":false,\"connected\":false,\"modelCount\":null,\"modelListed\":null,\"generationWorks\":true,\"serverLatency\":0,\"generationLatency\":0}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/bad-models/models",
+      "headers": {
+        "authorization": "Bearer local",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/bad-models/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK"
+          }
+        ]
+      }
+    }
+  ]
+}

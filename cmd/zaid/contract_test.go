@@ -214,6 +214,18 @@ func respond(w http.ResponseWriter, scenario, uri string, stream bool) {
 			send(http.StatusNotFound, "text/plain", []byte("nope"))
 			return
 		}
+	case "models-unauthorized":
+		// /models is key-protected even though completions are not.
+		if strings.HasSuffix(uri, "/models") {
+			apiError(http.StatusUnauthorized, "Invalid API key")
+			return
+		}
+	case "bad-models":
+		// No /models endpoint: an HTML app shell answers instead.
+		if strings.HasSuffix(uri, "/models") {
+			send(http.StatusOK, "text/html; charset=utf-8", []byte("<!doctype html><title>app</title>"))
+			return
+		}
 	case "chat-fails":
 		if strings.HasSuffix(uri, "/chat/completions") {
 			apiError(http.StatusNotFound, "model ghost does not exist")

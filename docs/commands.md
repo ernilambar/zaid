@@ -240,12 +240,11 @@ The checklist also shows how long each request took, as whole units with no deci
 
 | `/models` | `ZAID_MODEL` set | Exit |
 |---|---|---|
-| connection error or timeout | any | 1 |
 | 2xx | no | 0 |
-| HTTP error (401, 404, …) | no | 1 |
-| 2xx or HTTP error | yes | 0 if the completion works, else 1 |
+| any failure | no | 1 |
+| any failure | yes | 0 if the completion works, else 1 |
 
-A model missing from `/models`, or a `/models` HTTP error when `ZAID_MODEL` is set, is only a warning — many providers and proxies list models unreliably or not at all.
+Anything `/models` does — a connection error, timeout, HTTP error (401, 404, …), or a non-JSON body — is only a warning when `ZAID_MODEL` is set, because some providers omit the endpoint or protect it with an API key. The completion probe decides. Without a model, `/models` is the only check and its failure is fatal.
 
 **JSON output:**
 
