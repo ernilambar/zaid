@@ -31,7 +31,7 @@ contract:
 
 # Validate CHANGELOG.md format; needs node (npx).
 changelog:
-	npx --yes @nilambar/flatlog@2 validate
+	npx --yes @nilambar/flatlog@3 validate
 
 fmt:
 	gofmt -w $(GO_FILES)

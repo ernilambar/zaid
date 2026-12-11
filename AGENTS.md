@@ -32,7 +32,7 @@ export ZAID_MODEL="<model-name>"
 - Every command must support `--json` with exactly one compact JSON line plus `\n`. Use structs, not maps, so key order is fixed; do not HTML-escape or Unicode-escape output.
 - Send successful command output, command errors, and usage text to stdout. stderr is only for the spinner and framework parse errors for unknown commands, flags, or invalid choices.
 - Preserve the behavioral contract in `testdata/CONTRACT.md`: exit codes, config precedence, headers, retries, URL joining (no automatic `/v1`), streaming rules, and system prompts. Change user-visible behavior deliberately and regenerate goldens with `UPDATE_GOLDEN=1 go test ./cmd/zaid -run TestContract`.
-- Edit `CHANGELOG.md` through flatlog (`npx --yes @nilambar/flatlog@2`), not by hand, and run `make changelog` after changelog changes. Only `Added`, `Changed`, and `Fixed` bullets are allowed.
+- Edit `CHANGELOG.md` through flatlog (`npx --yes @nilambar/flatlog@3`), not by hand, and run `make changelog` after changelog changes. Only `Added`, `Changed`, and `Fixed` bullets are allowed.
 
 ## Quality gate
 

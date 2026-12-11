@@ -31,7 +31,7 @@ jobs:
         with:
           node: "true"
           # Must match the flatlog pin in the release-notes step.
-          flatlog-version: "2.1.0"
+          flatlog-version: "3.0.0"
 
       # The Go linker ad-hoc signs darwin/arm64 binaries; verified below.
       - name: Build
@@ -50,7 +50,7 @@ jobs:
       # against the nearest earlier tag in this tag's history.
       - name: Build release notes
         run: |
-          notes="$(npx --yes @nilambar/flatlog@2.1.0 get-release-notes "${GITHUB_REF_NAME#v}")"
+          notes="$(npx --yes @nilambar/flatlog@3.0.0 get-release-notes "${GITHUB_REF_NAME#v}")"
           [ -n "${notes}" ] || { echo "no notes for ${GITHUB_REF_NAME#v}" >&2; exit 1; }
           prev="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
           {

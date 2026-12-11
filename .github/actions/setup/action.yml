@@ -7,7 +7,7 @@ inputs:
     default: "false"
   flatlog-version:
     description: flatlog version whose npm cache entry is reused; must match the npx pin.
-    default: "2.1.0"
+    default: "3.0.0"
 
 runs:
   using: composite
