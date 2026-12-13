@@ -1,7 +1,7 @@
 # Changelog
 
-## X.X.X - YYYY-MM-DD
-- Added: `rename-image` command to rename an image file to an AI-suggested kebab-case name
+## 3.0.5 - 2026-12-13
+- Added: `rename-image` command to rename an image to an AI-suggested kebab-case name, with `--dry-run` to preview
 - Fixed: Status now checks generation when /models is missing, key-protected, or returns non-JSON
 
 ## 3.0.4 - 2026-12-09
