@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "stdout": "{\"path\":\"photo.png\",\"target\":\"golden-gate-sunset.png\",\"output\":\"golden-gate-sunset\",\"model\":\"test-model\",\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":5,\"total_tokens\":8}}\n",
+  "stdout": "{\"path\":\"photo.png\",\"target\":\"golden-gate-sunset.png\",\"renamed\":true,\"output\":\"golden-gate-sunset\",\"model\":\"test-model\",\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":5,\"total_tokens\":8}}\n",
   "stderr": "",
   "requests": [
     {

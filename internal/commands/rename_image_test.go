@@ -1,6 +1,10 @@
 package commands
 
 import (
+	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"testing"
@@ -57,6 +61,73 @@ func TestRenameToFreeNameKeepsExistingFiles(t *testing.T) {
 	}
 	if data, err := os.ReadFile(target); err != nil || string(data) != "new" {
 		t.Errorf("renamed file = %q, %v; want contents of source", data, err)
+	}
+}
+
+func TestFreeNameSkipsExistingTargets(t *testing.T) {
+	dir := t.TempDir()
+	src := filepath.Join(dir, "photo.png")
+	if err := os.WriteFile(src, []byte("new"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"golden-gate-sunset.png", "golden-gate-sunset-2.png"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte("old"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	target, err := freeName(src, "golden-gate-sunset", ".png")
+	if err != nil {
+		t.Fatalf("freeName() error = %v", err)
+	}
+	want := filepath.Join(dir, "golden-gate-sunset-3.png")
+	if target != want {
+		t.Errorf("target = %q, want %q", target, want)
+	}
+	if _, err := os.Stat(src); err != nil {
+		t.Errorf("freeName moved the source: %v", err)
+	}
+}
+
+func TestRenameImageDryRunDoesNotMove(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"choices":[{"message":{"content":"golden-gate-sunset"}}]}`)
+	}))
+	defer srv.Close()
+	t.Setenv("ZAID_BASE_URL", srv.URL)
+	t.Setenv("ZAID_MODEL", "test-model")
+
+	dir := t.TempDir()
+	src := filepath.Join(dir, "photo.png")
+	if err := os.WriteFile(src, []byte("\x89PNG\r\n\x1a\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	code, out, errOut := run(t, "rename-image", src, "--json", "--dry-run")
+	if code != 0 || errOut != "" {
+		t.Fatalf("code=%d stdout=%q stderr=%q", code, out, errOut)
+	}
+
+	var payload struct {
+		Target  string `json:"target"`
+		Renamed bool   `json:"renamed"`
+	}
+	if err := json.Unmarshal([]byte(out), &payload); err != nil {
+		t.Fatalf("decode %q: %v", out, err)
+	}
+	want := filepath.Join(dir, "golden-gate-sunset.png")
+	if payload.Target != want {
+		t.Errorf("target = %q, want %q", payload.Target, want)
+	}
+	if payload.Renamed {
+		t.Error("renamed = true during dry run")
+	}
+	if _, err := os.Stat(src); err != nil {
+		t.Errorf("dry run moved the source: %v", err)
+	}
+	if _, err := os.Stat(want); !os.IsNotExist(err) {
+		t.Errorf("dry run created the target: %v", err)
 	}
 }
 

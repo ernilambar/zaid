@@ -179,20 +179,24 @@ zaid regex "a valid email address"
 Rename an image file to a kebab-case name suggested by a vision-capable model.
 
 ```bash
-zaid rename-image photo.jpg
-zaid rename-image screenshot.png --json
+zaid rename-image DCIM/IMG_2043.JPG
+zaid rename-image DCIM/IMG_2043.JPG --dry-run
+zaid rename-image "Screenshot 2026-12-13 at 10.20.46 PM.png" --json
 ```
 
 The new name keeps the original extension and stays in the same directory. If the name is taken, `-2`, `-3`, and so on is appended; an existing file is never replaced. Requires a model that accepts images.
 
+`--dry-run` prints the target path and exits without renaming; the model is still called.
+
 **JSON output:**
 
 ```json
-{ "path": "photo.jpg", "target": "golden-gate-sunset.jpg", "output": "golden-gate-sunset", "model": "gpt-4o-mini", "usage": { "prompt_tokens": 12, "completion_tokens": 5, "total_tokens": 17 } }
+{ "path": "DCIM/IMG_2043.JPG", "target": "DCIM/golden-gate-sunset.JPG", "renamed": true, "output": "golden-gate-sunset", "model": "gpt-4o-mini", "usage": { "prompt_tokens": 12, "completion_tokens": 5, "total_tokens": 17 } }
 ```
 
 `path` — the original file path.
 `target` — the final path, with the original extension and any conflict suffix.
+`renamed` — `true` when the file was moved; `false` with `--dry-run` or when the suggested name matches the current one.
 `output` — the filename stem returned by the model.
 
 ## shell-cmd

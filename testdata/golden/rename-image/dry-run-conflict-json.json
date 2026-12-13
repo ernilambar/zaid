@@ -1,0 +1,42 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"path\":\"photo.png\",\"target\":\"golden-gate-sunset-2.png\",\"renamed\":false,\"output\":\"golden-gate-sunset\",\"model\":\"test-model\",\"usage\":{\"prompt_tokens\":3,\"completion_tokens\":5,\"total_tokens\":8}}\n",
+  "stderr": "",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/rename/chat/completions",
+      "headers": {
+        "authorization": "Bearer local",
+        "content-type": "application/json",
+        "x-opencode-session": "ses_<hex32 #1>"
+      },
+      "body": {
+        "model": "test-model",
+        "stream": false,
+        "temperature": 0.2,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You name image files. Reply with only a kebab-case filename stem: lowercase ASCII letters, digits, and single hyphens. No extension, no path, no quotes, no explanation. Use 3-4 words describing the image's main subject."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suggest a filename for this image."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
