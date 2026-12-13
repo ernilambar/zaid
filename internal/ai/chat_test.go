@@ -2,6 +2,7 @@ package ai
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"net/http"
 	"os"
@@ -85,6 +86,42 @@ func TestComplete(t *testing.T) {
 	}
 	if second := messages[1].(map[string]any); second["role"] != "user" || second["content"] != "hello" {
 		t.Errorf("messages[1] = %v, want user/hello", second)
+	}
+}
+
+func TestCompleteSendsInlineImage(t *testing.T) {
+	client, rec := newTestClient(t, func(w http.ResponseWriter, _ *http.Request) {
+		writeJSON(w, http.StatusOK, `{"choices":[{"message":{"content":"ok"}}]}`)
+	})
+
+	image := []byte{0x89, 'P', 'N', 'G', 0x0d, 0x0a, 0x1a, 0x0a}
+	req := Request{
+		System: "Be terse.",
+		Prompt: "name this",
+		Images: []Image{{MediaType: "image/png", Data: image}},
+	}
+	if _, err := client.Complete(context.Background(), req); err != nil {
+		t.Fatalf("Complete() error = %v", err)
+	}
+
+	messages := decodeBody(t, rec.all()[0].Body)["messages"].([]any)
+	parts, ok := messages[1].(map[string]any)["content"].([]any)
+	if !ok || len(parts) != 2 {
+		t.Fatalf("content = %v, want text and image parts", messages[1])
+	}
+
+	text := parts[0].(map[string]any)
+	if text["type"] != "text" || text["text"] != "name this" {
+		t.Errorf("text part = %v", text)
+	}
+
+	imagePart := parts[1].(map[string]any)
+	if imagePart["type"] != "image_url" {
+		t.Errorf("image part = %v", imagePart)
+	}
+	wantURL := "data:image/png;base64," + base64.StdEncoding.EncodeToString(image)
+	if got := imagePart["image_url"].(map[string]any)["url"]; got != wantURL {
+		t.Errorf("image url = %v, want %q", got, wantURL)
 	}
 }
 

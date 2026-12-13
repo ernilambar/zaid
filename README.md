@@ -26,6 +26,7 @@ All commands run through the single `zaid` binary: `zaid <command> ...`. Run `za
 | `zaid man "<command>"` | Explain a shell command and its common flags |
 | `zaid function-info <name>` | Explain a PHP function or WordPress hook/action/filter |
 | `zaid pr-summary [diff-file]` | Generate a PR title and summary from a git diff |
+| `zaid rename-image <file> [--dry-run]` | Rename an image file to an AI-suggested kebab-case name |
 | `zaid proofread "<text>"` | Proofread text and return corrected output, preserving format |
 | `zaid email-writer "<notes or draft>"` | Compose a formal email from notes or a rough draft |
 | `zaid regex "<description>"` | Convert a plain-English description into a regex pattern |
@@ -53,6 +54,15 @@ zaid proofread "Their are many reasons why this is importent."
 
 # Draft a PR title and description from your branch diff
 zaid pr-summary --base main
+
+# Rename a camera photo from what the image shows
+zaid rename-image DCIM/IMG_2043.JPG
+
+# Rename a screenshot by what it shows
+zaid rename-image "Screenshot 2026-12-13 at 10.20.46 PM.png"
+
+# Preview the target name without touching the file
+zaid rename-image DCIM/IMG_2043.JPG --dry-run
 
 # Check a WordPress hook's signature and usage
 zaid function-info "wp_enqueue_script"

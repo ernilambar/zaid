@@ -65,6 +65,7 @@ type contractCase struct {
 	Stdin   string             `json:"stdin"`
 	Repo    string             `json:"repo"`
 	Config  string             `json:"config"`
+	Files   map[string]string  `json:"files"`
 	Lenient string             `json:"lenient"`
 }
 
@@ -239,7 +240,11 @@ func respond(w http.ResponseWriter, scenario, uri string, stream bool) {
 	case strings.HasSuffix(uri, "/models"):
 		send(http.StatusOK, "application/json", fixture("models.json"))
 	case strings.HasSuffix(uri, "/chat/completions") && !stream:
-		send(http.StatusOK, "application/json", fixture("chat.json"))
+		name := "chat.json"
+		if scenario == "rename" {
+			name = "chat-rename.json"
+		}
+		send(http.StatusOK, "application/json", fixture(name))
 	case strings.HasSuffix(uri, "/chat/completions"):
 		name := "stream.sse"
 		if scenario == "sse-edge" {
@@ -343,6 +348,17 @@ func runCase(t *testing.T, bin string, spec contractCase, id string, srv *mockSe
 	}
 	if spec.Repo != "" {
 		setupRepo(t, spec.Repo, cwd)
+	}
+
+	// Files maps a name in the case directory to a fixture copied there.
+	for name, fixtureName := range spec.Files {
+		path := filepath.Join(cwd, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, fixture(fixtureName), 0o644); err != nil {
+			t.Fatal(err)
+		}
 	}
 
 	base := srv.URL + "/c/" + id

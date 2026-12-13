@@ -78,6 +78,8 @@ go run ./cmd/zaid email-writer "tell client the deadline moved to friday"
 go run ./cmd/zaid regex "a date in YYYY-MM-DD format"
 go run ./cmd/zaid nepali-writer "Hello, how are you? Nice to meet you."
 go run ./cmd/zaid summarize https://example.com/article
+go run ./cmd/zaid rename-image DCIM/IMG_2043.JPG
+go run ./cmd/zaid rename-image "Screenshot 2026-12-13 at 10.20.46 PM.png" --dry-run
 go run ./cmd/zaid explain-error "npm ERR! code ENOENT"
 go run ./cmd/zaid man "git log"
 go run ./cmd/zaid status

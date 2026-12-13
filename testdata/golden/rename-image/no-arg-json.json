@@ -1,0 +1,6 @@
+{
+  "exitCode": 0,
+  "stdout": "{\"error\":\"Usage: zaid rename-image <file> [--model <name>] [--temperature <n>] [--reasoning-effort <level>] [--json]\"}\n",
+  "stderr": "",
+  "requests": []
+}
