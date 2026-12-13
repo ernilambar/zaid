@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"error\":\"rename-image: unsupported image type: notes.txt (text/plain)\"}\n",
+  "stderr": "",
+  "requests": []
+}

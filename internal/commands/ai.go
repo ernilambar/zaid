@@ -19,7 +19,7 @@ import (
 func All(s *cli.IO) []*cobra.Command {
 	return []*cobra.Command{
 		Ask(s), ShellCmd(s), FunctionInfo(s), PRSummary(s), Proofread(s), EmailWriter(s),
-		Regex(s), NepaliWriter(s), Summarize(s), ExplainError(s), Man(s), Status(s),
+		Regex(s), NepaliWriter(s), Summarize(s), ExplainError(s), Man(s), RenameImage(s), Status(s),
 	}
 }
 

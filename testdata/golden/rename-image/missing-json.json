@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "stdout": "{\"error\":\"rename-image: not a valid file: missing.png\"}\n",
+  "stderr": "",
+  "requests": []
+}

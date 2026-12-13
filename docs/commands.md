@@ -4,7 +4,7 @@ All commands run through the single `zaid` binary: `zaid <command> ...`. All AI 
 
 `--reasoning-effort` is passed through as `reasoning_effort`; `ZAID_REASONING_EFFORT` provides the default, and the flag overrides it. When an effort is set, the command's default temperature is not sent; an explicit `--temperature` is still sent. `status` reads `ZAID_MODEL` and `ZAID_REASONING_EFFORT` from the environment or the config file (`model`, `reasoning_effort`) and has no `--model`, `--temperature`, or `--reasoning-effort` flag.
 
-Free-text commands (`ask`, `email-writer`, `explain-error`, `function-info`, `man`, `nepali-writer`, `proofread`, `regex`, `shell-cmd`) also accept input piped via stdin when no argument is given. `summarize` reads a URL, a file, or positional text — not stdin.
+Free-text commands (`ask`, `email-writer`, `explain-error`, `function-info`, `man`, `nepali-writer`, `proofread`, `regex`, `shell-cmd`) also accept input piped via stdin when no argument is given. `summarize` reads a URL, a file, or positional text — not stdin. `rename-image` takes one image path, or a path piped via stdin.
 
 ## `--json` field reference
 
@@ -174,6 +174,27 @@ zaid regex "a valid email address"
 { "input": "...", "output": "...", "model": "gpt-4o-mini", "usage": { "prompt_tokens": 12, "completion_tokens": 34, "total_tokens": 46 } }
 ```
 
+## rename-image
+
+Rename an image file to a kebab-case name suggested by a vision-capable model.
+
+```bash
+zaid rename-image photo.jpg
+zaid rename-image screenshot.png --json
+```
+
+The new name keeps the original extension and stays in the same directory. If the name is taken, `-2`, `-3`, and so on is appended; an existing file is never replaced. Requires a model that accepts images.
+
+**JSON output:**
+
+```json
+{ "path": "photo.jpg", "target": "golden-gate-sunset.jpg", "output": "golden-gate-sunset", "model": "gpt-4o-mini", "usage": { "prompt_tokens": 12, "completion_tokens": 5, "total_tokens": 17 } }
+```
+
+`path` — the original file path.
+`target` — the final path, with the original extension and any conflict suffix.
+`output` — the filename stem returned by the model.
+
 ## shell-cmd
 
 Convert a plain-English description into a shell command. Targets the OS you're running on by default; override with `--os <macos|linux|windows>`.
@@ -287,5 +308,7 @@ This contract covers errors raised *after* argv has parsed successfully (inside 
 ## Exit code 0 with an `error`-shaped payload
 
 One deliberate exception: if a free-text command (`ask`, `email-writer`, `explain-error`, `function-info`, `man`, `nepali-writer`, `proofread`, `regex`, `shell-cmd`) is invoked with no positional args and no piped stdin, it prints `{ "error": "<usage string>" }` and exits **0**. This is usage-hint behavior (equivalent to `--help`), not a failure — the command was not given enough to run, but nothing went wrong. Don't treat exit code 0 as proof the `error` key is absent; check the key itself.
+
+`rename-image` also uses this path: with no path argument and no piped stdin it prints the usage payload and exits **0**.
 
 `pr-summary` and `summarize` do not use this path: with no usable input they emit a normal command error and exit **1** (`pr-summary: no diff found.` in an empty repo; `summarize: no readable text found.`).

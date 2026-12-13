@@ -19,7 +19,7 @@ func run(t *testing.T, args ...string) (int, string, string) {
 
 var names = []string{
 	"ask", "shell-cmd", "function-info", "pr-summary", "proofread", "email-writer",
-	"regex", "nepali-writer", "summarize", "explain-error", "man", "status",
+	"regex", "nepali-writer", "summarize", "explain-error", "man", "rename-image", "status",
 }
 
 func TestEveryCommandHelpAndJSONFlag(t *testing.T) {

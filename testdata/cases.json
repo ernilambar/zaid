@@ -150,5 +150,14 @@
   { "name": "status/unauthorized-text", "args": ["status"], "env": { "ZAID_BASE_URL": "{{BASE}}/unauthorized" } },
   { "name": "status/refused-json", "args": ["status", "--json"], "env": { "ZAID_BASE_URL": "{{REFUSED}}" } },
   { "name": "status/no-base-url-json", "args": ["status", "--json"], "env": { "ZAID_BASE_URL": null } },
-  { "name": "status/no-base-url-text", "args": ["status"], "env": { "ZAID_BASE_URL": null } }
+  { "name": "status/no-base-url-text", "args": ["status"], "env": { "ZAID_BASE_URL": null } },
+
+  { "name": "rename-image/text", "args": ["rename-image", "photo.png"], "env": { "ZAID_BASE_URL": "{{BASE}}/rename" }, "files": { "photo.png": "pixel.png" } },
+  { "name": "rename-image/json", "args": ["rename-image", "photo.png", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/rename" }, "files": { "photo.png": "pixel.png" } },
+  { "name": "rename-image/conflict-json", "args": ["rename-image", "photo.png", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/rename" }, "files": { "photo.png": "pixel.png", "golden-gate-sunset.png": "pixel.png" } },
+  { "name": "rename-image/stdin-json", "args": ["rename-image", "--json"], "env": { "ZAID_BASE_URL": "{{BASE}}/rename" }, "stdin": "photo.png\n", "files": { "photo.png": "pixel.png" } },
+  { "name": "rename-image/missing-json", "args": ["rename-image", "missing.png", "--json"] },
+  { "name": "rename-image/not-image-json", "args": ["rename-image", "notes.txt", "--json"], "files": { "notes.txt": "notes.txt" } },
+  { "name": "rename-image/invalid-name-json", "args": ["rename-image", "photo.png", "--json"], "files": { "photo.png": "pixel.png" } },
+  { "name": "rename-image/no-arg-json", "args": ["rename-image", "--json"] }
 ]
