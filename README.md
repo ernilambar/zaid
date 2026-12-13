@@ -64,6 +64,9 @@ zaid rename-image "Screenshot 2026-12-13 at 10.20.46 PM.png"
 # Preview the target name without touching the file
 zaid rename-image DCIM/IMG_2043.JPG --dry-run
 
+# Use a vision-capable model when the configured one is text-only
+zaid rename-image DCIM/IMG_2043.JPG --model deepseek-v4.1-flash
+
 # Check a WordPress hook's signature and usage
 zaid function-info "wp_enqueue_script"
 

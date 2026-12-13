@@ -182,9 +182,10 @@ Rename an image file to a kebab-case name suggested by a vision-capable model.
 zaid rename-image DCIM/IMG_2043.JPG
 zaid rename-image DCIM/IMG_2043.JPG --dry-run
 zaid rename-image "Screenshot 2026-12-13 at 10.20.46 PM.png" --json
+zaid rename-image DCIM/IMG_2043.JPG --model deepseek-v4.1-flash
 ```
 
-The new name keeps the original extension and stays in the same directory. If the name is taken, `-2`, `-3`, and so on is appended; an existing file is never replaced. Requires a model that accepts images.
+The new name keeps the original extension and stays in the same directory. If the name is taken, `-2`, `-3`, and so on is appended; an existing file is never replaced. Requires a model that accepts images; when the configured model is text-only, pass a vision-capable one with `--model`.
 
 `--dry-run` prints the target path and exits without renaming; the model is still called.
 
