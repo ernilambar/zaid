@@ -5,8 +5,9 @@ AI-powered CLI toolkit for everyday tasks, using any OpenAI-compatible model.
 ## Requirements
 
 - An OpenAI-compatible endpoint: OpenAI, Ollama, LM Studio, OpenRouter, or similar.
-- macOS Apple Silicon for the prebuilt binary and Homebrew formula.
-- [Go](https://go.dev) — the version pinned in `go.mod` — to build from source on any platform.
+- macOS Apple Silicon for the prebuilt binary and Homebrew formula; any platform when building from source.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md#requirements) for build toolchain requirements.
 
 ## Quick start
 
@@ -48,17 +49,10 @@ The official release artifact is `zaid-darwin-arm64` only. On Linux, Windows, or
 ### From source
 
 ```bash
-git clone https://github.com/ernilambar/zaid.git
-cd zaid
-make build
-sudo mv zaid /usr/local/bin/
-```
-
-`make build` stamps the binary with the version from `git describe`. To install with `go install` instead:
-
-```bash
 go install github.com/ernilambar/zaid/cmd/zaid@latest
 ```
+
+To clone and build with `make` instead, see [CONTRIBUTING.md](CONTRIBUTING.md#setup).
 
 ### Verify
 
@@ -206,15 +200,9 @@ Every `--json` run prints exactly one compact JSON line. Fields that recur acros
 
 Anything command-specific is called out under that command below.
 
-Any command that fails validation before hitting the network emits `{ "error": "..." }` and exits with status **1**. This is the universal error shape — always exactly `{ "error": string }`, no other keys. The one exception is `status`: once config resolves, its failures use the full status payload below.
+Any command that fails validation before hitting the network emits `{ "error": "..." }` and exits with status **1** — always exactly `{ "error": string }`, no other keys. The exception is `status`, whose failures use the full payload below once config resolves. Parse-time failures — an unknown command, an unknown flag, or an invalid choice value (e.g. `--os bogus`) — print plain text to stderr and exit **1** regardless of `--json`.
 
-This contract covers errors raised *after* argv has parsed successfully (inside a command's handler). It does not cover argument-syntax errors — an unknown command, an unknown flag, or an invalid choice value (e.g. `--os bogus`) — which are parse-time failures, not command-level errors. Those print a plain-text error to stderr and exit **1** regardless of `--json`, matching how other `--json` CLIs (`gh`, `aws`) behave.
-
-**Exit code 0 with an `error`-shaped payload:** if a free-text command (`ask`, `email-writer`, `explain-error`, `function-info`, `man`, `nepali-writer`, `proofread`, `regex`, `shell-cmd`) is invoked with no positional args and no piped stdin, it prints `{ "error": "<usage string>" }` and exits **0**. This is usage-hint behavior (equivalent to `--help`), not a failure — don't treat exit code 0 as proof the `error` key is absent; check the key itself.
-
-`rename-image` also uses this path: with no path argument and no piped stdin it prints the usage payload and exits **0**.
-
-`pr-summary` and `summarize` do not use this path: with no usable input they emit a normal command error and exit **1** (`pr-summary: no diff found.` in an empty repo; `summarize: no readable text found.`).
+**Usage hints exit 0:** a free-text command (listed above) or `rename-image` invoked with no argument and no piped stdin prints `{ "error": "<usage string>" }` and exits **0** — equivalent to `--help`, not a failure. `pr-summary` and `summarize` instead emit a normal error and exit **1**. See [testdata/CONTRACT.md](testdata/CONTRACT.md) for the full error contract.
 
 ### Command reference
 
