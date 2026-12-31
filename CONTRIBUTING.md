@@ -35,7 +35,7 @@ make lint && make test
 | `make lint` | `go vet`, `gofmt -l` check, `golangci-lint run` |
 | `make fmt` | `gofmt -w` on tracked Go files |
 | `make tools` | Install pinned `golangci-lint` into `.bin/` |
-| `make changelog` | Validate `CHANGELOG.md` via `npx @nilambar/flatlog` |
+| `make changelog` | Validate `CHANGELOG.md` via `npx @nilambar/flatlog@3.3.0` |
 | `make check` | `make lint && make test` |
 
 CI runs the same checks plus a version-injection smoke test (`-ldflags "-X main.version=v9.9.9"` must produce `zaid --version` output of `v9.9.9`).
