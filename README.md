@@ -2,10 +2,10 @@
 
 AI-powered CLI toolkit for everyday tasks, using any OpenAI-compatible model.
 
-[![Latest release](https://img.shields.io/github/v/release/ernilambar/zaid?style=flat&logo=github&label=release&color=007ec6)](https://github.com/ernilambar/zaid/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/ernilambar/zaid/ci.yml?branch=main&style=flat&logo=github&label=CI)](https://github.com/ernilambar/zaid/actions/workflows/ci.yml)
-[![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-007ec6?style=flat&logo=apple)](#requirements)
-[![License](https://img.shields.io/github/license/ernilambar/zaid?style=flat&label=License&color=007ec6)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/ernilambar/zaid?label=release&color=blue)](https://github.com/ernilambar/zaid/releases/latest)
+[![CI status](https://img.shields.io/github/actions/workflow/status/ernilambar/zaid/ci.yml?branch=main&label=CI)](https://github.com/ernilambar/zaid/actions/workflows/ci.yml)
+[![Supported platforms](https://img.shields.io/badge/platform-macOS-blue?logo=apple)](#requirements)
+[![License](https://img.shields.io/github/license/ernilambar/zaid?label=license&color=blue)](LICENSE)
 
 ## Requirements
 
