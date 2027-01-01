@@ -27,16 +27,16 @@ Run this before opening a pull request; it must exit 0:
 make lint && make test
 ```
 
-| Target | What it runs |
-| --- | --- |
-| `make build` | Build `./zaid`, version from `git describe` |
-| `make test` | `go test ./...`, including the golden contract suite |
-| `make contract` | `cmd/zaid` only: contract, spinner, and TTY tests |
-| `make lint` | `go vet`, `gofmt -l` check, `golangci-lint run` |
-| `make fmt` | `gofmt -w` on tracked Go files |
-| `make tools` | Install pinned `golangci-lint` into `.bin/` |
-| `make changelog` | Validate `CHANGELOG.md` via `npx @nilambar/flatlog@3.3.0` |
-| `make check` | `make lint && make test` |
+| Target           | What it runs                                              |
+| ---------------- | --------------------------------------------------------- |
+| `make build`     | Build `./zaid`, version from `git describe`               |
+| `make test`      | `go test ./...`, including the golden contract suite      |
+| `make contract`  | `cmd/zaid` only: contract, spinner, and TTY tests         |
+| `make lint`      | `go vet`, `gofmt -l` check, `golangci-lint run`           |
+| `make fmt`       | `gofmt -w` on tracked Go files                            |
+| `make tools`     | Install pinned `golangci-lint` into `.bin/`               |
+| `make changelog` | Validate `CHANGELOG.md` via `npx @nilambar/flatlog@3.4.0` |
+| `make check`     | `make lint && make test`                                  |
 
 CI runs the same checks plus a version-injection smoke test (`-ldflags "-X main.version=v9.9.9"` must produce `zaid --version` output of `v9.9.9`).
 
@@ -91,6 +91,7 @@ Add user-facing changes to `CHANGELOG.md` under the current unreleased version, 
 
 ```markdown
 ## 3.1.0 - 2026-12-01
+
 - Added: what is new
 - Changed: what behaves differently
 - Fixed: what was broken

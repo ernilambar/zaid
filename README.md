@@ -79,12 +79,12 @@ Manual binary: `sudo rm /usr/local/bin/zaid`.
 
 Settings resolve in three layers, highest priority first: a command flag, an environment variable, then the config file. Per setting, the first non-empty value wins; an empty value counts as unset at every layer.
 
-| Setting | Flag | Environment variable | Config file key | Default |
-| --- | --- | --- | --- | --- |
-| Base URL | — | `ZAID_BASE_URL` | `base_url` | required |
-| API key | — | `ZAID_API_KEY` | `api_key` | `local` |
-| Model | `--model` | `ZAID_MODEL` | `model` | required by AI commands; `status` only reports it |
-| Reasoning effort | `--reasoning-effort` | `ZAID_REASONING_EFFORT` | `reasoning_effort` | unset |
+| Setting          | Flag                 | Environment variable    | Config file key    | Default                                           |
+| ---------------- | -------------------- | ----------------------- | ------------------ | ------------------------------------------------- |
+| Base URL         | —                    | `ZAID_BASE_URL`         | `base_url`         | required                                          |
+| API key          | —                    | `ZAID_API_KEY`          | `api_key`          | `local`                                           |
+| Model            | `--model`            | `ZAID_MODEL`            | `model`            | required by AI commands; `status` only reports it |
+| Reasoning effort | `--reasoning-effort` | `ZAID_REASONING_EFFORT` | `reasoning_effort` | unset                                             |
 
 ### Config file
 
@@ -124,13 +124,13 @@ chmod 600 ~/.config/zaid/config.toml
 
 Still supported, useful for one-off overrides and CI:
 
-| Variable | Required | Meaning |
-| --- | --- | --- |
-| `ZAID_CONFIG` | No | Path to the config file. Replaces the default lookup, and the file must exist. |
-| `ZAID_BASE_URL` | Yes | Base URL of the OpenAI-compatible endpoint. No `/v1` is added — include it if your endpoint uses one. |
-| `ZAID_API_KEY` | No | Sent as `Authorization: Bearer <key>`. Defaults to `local`. |
-| `ZAID_MODEL` | No | Default model. Pass `--model` per AI command to override it; `zaid status` has no `--model` flag and reads the configured model directly. |
-| `ZAID_REASONING_EFFORT` | No | Default reasoning effort (e.g. `low`, `medium`, `high`), sent as `reasoning_effort`. Applies to every AI command and the `status` probe; `--reasoning-effort` overrides it per command. |
+| Variable                | Required | Meaning                                                                                                                                                                                 |
+| ----------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ZAID_CONFIG`           | No       | Path to the config file. Replaces the default lookup, and the file must exist.                                                                                                          |
+| `ZAID_BASE_URL`         | Yes      | Base URL of the OpenAI-compatible endpoint. No `/v1` is added — include it if your endpoint uses one.                                                                                   |
+| `ZAID_API_KEY`          | No       | Sent as `Authorization: Bearer <key>`. Defaults to `local`.                                                                                                                             |
+| `ZAID_MODEL`            | No       | Default model. Pass `--model` per AI command to override it; `zaid status` has no `--model` flag and reads the configured model directly.                                               |
+| `ZAID_REASONING_EFFORT` | No       | Default reasoning effort (e.g. `low`, `medium`, `high`), sent as `reasoning_effort`. Applies to every AI command and the `status` probe; `--reasoning-effort` overrides it per command. |
 
 ```bash
 export ZAID_BASE_URL="<endpoint-url>"
@@ -172,21 +172,21 @@ zaid status
 
 All commands run through the single `zaid` binary: `zaid <command> ...`. Run `zaid --help` to list them, or `zaid <command> --help` for usage and examples.
 
-| Command | Description |
-| --- | --- |
-| `zaid ask "<question>" [--system "<prompt>"]` | Ask a general question, optionally overriding the system prompt |
+| Command                                                         | Description                                                              |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `zaid ask "<question>" [--system "<prompt>"]`                   | Ask a general question, optionally overriding the system prompt          |
 | `zaid shell-cmd "<description>" [--os <macos\|linux\|windows>]` | Convert plain English into a shell command, targeting your OS by default |
-| `zaid man "<command>"` | Explain a shell command and its common flags |
-| `zaid function-info <name>` | Explain a PHP function or WordPress hook/action/filter |
-| `zaid pr-summary [diff-file]` | Generate a PR title and summary from a git diff |
-| `zaid rename-image <file> [--dry-run]` | Rename an image file to an AI-suggested kebab-case name |
-| `zaid proofread "<text>" [--style <style>]` | Proofread text and return corrected output, preserving format |
-| `zaid email-writer "<notes or draft>"` | Compose a formal email from notes or a rough draft |
-| `zaid regex "<description>"` | Convert a plain-English description into a regex pattern |
-| `zaid nepali-writer "<text>"` | Translate text into Nepali (Devanagari script) |
-| `zaid summarize <url\|file\|"text">` | Summarize a URL, local text file, or direct text as bullet points |
-| `zaid explain-error "<error output>"` | Analyze error output and get a concise explanation with a fix |
-| `zaid status` | Check that the configured endpoint and model work |
+| `zaid man "<command>"`                                          | Explain a shell command and its common flags                             |
+| `zaid function-info <name>`                                     | Explain a PHP function or WordPress hook/action/filter                   |
+| `zaid pr-summary [diff-file]`                                   | Generate a PR title and summary from a git diff                          |
+| `zaid rename-image <file> [--dry-run]`                          | Rename an image file to an AI-suggested kebab-case name                  |
+| `zaid proofread "<text>" [--style <style>]`                     | Proofread text and return corrected output, preserving format            |
+| `zaid email-writer "<notes or draft>"`                          | Compose a formal email from notes or a rough draft                       |
+| `zaid regex "<description>"`                                    | Convert a plain-English description into a regex pattern                 |
+| `zaid nepali-writer "<text>"`                                   | Translate text into Nepali (Devanagari script)                           |
+| `zaid summarize <url\|file\|"text">`                            | Summarize a URL, local text file, or direct text as bullet points        |
+| `zaid explain-error "<error output>"`                           | Analyze error output and get a concise explanation with a fix            |
+| `zaid status`                                                   | Check that the configured endpoint and model work                        |
 
 All AI commands accept `--model <name>`, `--temperature <n>`, `--reasoning-effort <level>`, and `--json` (single-line JSON output, no spinner/streaming); `status` accepts only `--json`.
 
@@ -279,7 +279,15 @@ The base branch is auto-detected from `origin/HEAD` (falling back to `origin/mai
 Extra JSON fields:
 
 ```json
-{ "input": "...", "source": "git", "base": "origin/main", "compare": "origin/main..HEAD", "output": "...", "model": "gpt-4o-mini", "usage": { "prompt_tokens": 12, "completion_tokens": 34, "total_tokens": 46 } }
+{
+  "input": "...",
+  "source": "git",
+  "base": "origin/main",
+  "compare": "origin/main..HEAD",
+  "output": "...",
+  "model": "gpt-4o-mini",
+  "usage": { "prompt_tokens": 12, "completion_tokens": 34, "total_tokens": 46 }
+}
 ```
 
 - `input` — the diff actually sent, truncated to 12000 chars.
@@ -303,7 +311,14 @@ The new name keeps the original extension and stays in the same directory. If th
 Extra JSON fields:
 
 ```json
-{ "path": "DCIM/IMG_2043.JPG", "target": "DCIM/golden-gate-sunset.JPG", "renamed": true, "output": "golden-gate-sunset", "model": "gpt-4o-mini", "usage": { "prompt_tokens": 12, "completion_tokens": 5, "total_tokens": 17 } }
+{
+  "path": "DCIM/IMG_2043.JPG",
+  "target": "DCIM/golden-gate-sunset.JPG",
+  "renamed": true,
+  "output": "golden-gate-sunset",
+  "model": "gpt-4o-mini",
+  "usage": { "prompt_tokens": 12, "completion_tokens": 5, "total_tokens": 17 }
+}
 ```
 
 - `path` — the original file path.
@@ -362,7 +377,13 @@ zaid summarize "paste your text here"
 Extra JSON fields:
 
 ```json
-{ "input": "...", "source": "https://example.com/article", "output": "...", "model": "gpt-4o-mini", "usage": { "prompt_tokens": 12, "completion_tokens": 34, "total_tokens": 46 } }
+{
+  "input": "...",
+  "source": "https://example.com/article",
+  "output": "...",
+  "model": "gpt-4o-mini",
+  "usage": { "prompt_tokens": 12, "completion_tokens": 34, "total_tokens": 46 }
+}
 ```
 
 - `input` — the extracted text actually sent, truncated to 8000 chars.
@@ -406,37 +427,52 @@ The checklist also shows how long each request took, as whole units with no deci
 
 **Exit code:**
 
-| `/models` | `ZAID_MODEL` set | Exit |
-|---|---|---|
-| 2xx | no | 0 |
-| any failure | no | 1 |
-| any failure | yes | 0 if the completion works, else 1 |
+| `/models`   | `ZAID_MODEL` set | Exit                              |
+| ----------- | ---------------- | --------------------------------- |
+| 2xx         | no               | 0                                 |
+| any failure | no               | 1                                 |
+| any failure | yes              | 0 if the completion works, else 1 |
 
 Anything `/models` does — a connection error, timeout, HTTP error (401, 404, …), or a non-JSON body — is only a warning when `ZAID_MODEL` is set, because some providers omit the endpoint or protect it with an API key. The completion probe decides. Without a model, `/models` is the only check and its failure is fatal.
 
 **JSON output:**
 
 ```json
-{ "baseUrl": "http://localhost:1234/v1", "baseUrlSource": "env", "configuredModel": "gpt-4o-mini", "configuredModelSource": "file", "apiKey": "set", "apiKeySource": "env", "configPath": "/home/you/.config/zaid/config.toml", "configExists": true, "connected": true, "modelCount": 12, "modelListed": true, "generationWorks": true, "serverLatency": 12.3, "generationLatency": 48.7 }
+{
+  "baseUrl": "http://localhost:1234/v1",
+  "baseUrlSource": "env",
+  "configuredModel": "gpt-4o-mini",
+  "configuredModelSource": "file",
+  "apiKey": "set",
+  "apiKeySource": "env",
+  "configPath": "/home/you/.config/zaid/config.toml",
+  "configExists": true,
+  "connected": true,
+  "modelCount": 12,
+  "modelListed": true,
+  "generationWorks": true,
+  "serverLatency": 12.3,
+  "generationLatency": 48.7
+}
 ```
 
-| Field | Type | Meaning |
-|---|---|---|
-| `baseUrl` | string | `ZAID_BASE_URL`. |
-| `baseUrlSource` | string | Where `baseUrl` came from: `"env"` or `"file"`. |
-| `configuredModel` | string \| null | `ZAID_MODEL`, else `null`. |
-| `configuredModelSource` | string \| null | Where `configuredModel` came from: `"env"`, `"file"`, or `null` when no model is set. |
-| `apiKey` | string | `"set"` when `ZAID_API_KEY` is set, `"default"` when zaid sends `local`. Never the key itself. |
-| `apiKeySource` | string | Where the API key came from: `"env"`, `"file"`, or `"default"`. |
-| `configPath` | string | Resolved config file path. Empty when `HOME` is unset and no `ZAID_CONFIG`/`XDG_CONFIG_HOME` applies. |
-| `configExists` | boolean | Whether a regular file exists at `configPath`. |
-| `connected` | boolean | Whether `GET /models` returned 2xx. |
-| `modelCount` | number \| null | `null` when `connected: false`. |
-| `modelListed` | boolean \| null | Whether the model is in `/models`. `null` when no model is set or `connected: false`. |
-| `generationWorks` | boolean \| null | Whether the completion succeeded. `null` when not attempted. |
-| `serverLatency` | number \| null | Total elapsed milliseconds (one decimal, retries included) for `GET /models`. |
-| `generationLatency` | number \| null | Total elapsed milliseconds (one decimal, retries included) for the completion probe. `null` when not attempted. |
-| `error` | string | Only present when exit code is 1. |
+| Field                   | Type            | Meaning                                                                                                         |
+| ----------------------- | --------------- | --------------------------------------------------------------------------------------------------------------- |
+| `baseUrl`               | string          | `ZAID_BASE_URL`.                                                                                                |
+| `baseUrlSource`         | string          | Where `baseUrl` came from: `"env"` or `"file"`.                                                                 |
+| `configuredModel`       | string \| null  | `ZAID_MODEL`, else `null`.                                                                                      |
+| `configuredModelSource` | string \| null  | Where `configuredModel` came from: `"env"`, `"file"`, or `null` when no model is set.                           |
+| `apiKey`                | string          | `"set"` when `ZAID_API_KEY` is set, `"default"` when zaid sends `local`. Never the key itself.                  |
+| `apiKeySource`          | string          | Where the API key came from: `"env"`, `"file"`, or `"default"`.                                                 |
+| `configPath`            | string          | Resolved config file path. Empty when `HOME` is unset and no `ZAID_CONFIG`/`XDG_CONFIG_HOME` applies.           |
+| `configExists`          | boolean         | Whether a regular file exists at `configPath`.                                                                  |
+| `connected`             | boolean         | Whether `GET /models` returned 2xx.                                                                             |
+| `modelCount`            | number \| null  | `null` when `connected: false`.                                                                                 |
+| `modelListed`           | boolean \| null | Whether the model is in `/models`. `null` when no model is set or `connected: false`.                           |
+| `generationWorks`       | boolean \| null | Whether the completion succeeded. `null` when not attempted.                                                    |
+| `serverLatency`         | number \| null  | Total elapsed milliseconds (one decimal, retries included) for `GET /models`.                                   |
+| `generationLatency`     | number \| null  | Total elapsed milliseconds (one decimal, retries included) for the completion probe. `null` when not attempted. |
+| `error`                 | string          | Only present when exit code is 1.                                                                               |
 
 `connected: false` with exit 0 is valid: the endpoint lacks `/models` but completions work. Check the exit code or `generationWorks`, not `connected`.
 
